@@ -3,20 +3,9 @@ window.PORTFOLIO_CONTENT = {
     name: "雷鑫 / Xin Lei",
     cornerName: "雷鑫",
     displayName: "Leo",
-    statement: "寻找现实与 AI 之间的接口，把技术变成生活与工作中真正可用的东西。",
-    statementLines: [
-      "寻找现实与 AI 之间的接口，",
-      "把技术变成生活与工作中真正可用的东西。"
-    ],
-    englishStatement: "I look for the interfaces between real life and AI—and make the useful parts work.",
-    englishLine: "Real problems · AI systems · useful delivery.",
-    headline: "把问题带进真实场景，再把答案做成可以使用的东西。",
-    englishHeadline: "I bring problems into real contexts, then make the answer usable.",
-    location: "北京",
-    englishLocation: "Beijing",
-    focus: "AI 与现实 · 产品判断 · 工作系统",
-    englishFocus: "AI in the real world · product judgment · working systems",
-    avatar: "assets/profile.jpg",
+    statement: "我用 AI 做旅行和生活里的小工具，也研究如何让计算机看清心肌细胞。",
+    englishStatement: "I build AI tools for travel and daily life, and study how computers see individual heart cells.",
+    avatar: "assets/hero/portrait.webp",
     contacts: [
       {
         id: "wechat",
@@ -47,22 +36,26 @@ window.PORTFOLIO_CONTENT = {
   },
   copy: {
     zh: {
-      pageTitle: "Leo｜把想法做成可使用的东西",
-      pageDescription: "雷鑫的个人网站：关注 AI 如何进入真实生活、工作与研究现场，把模糊问题做成可使用的东西。",
-      ogDescription: "关注 AI 如何进入真实生活、工作与研究现场。代表项目：问山河、CellSAM 与糖宠照护。",
+      paperNews: "第一作者论文获 IEEE BIBM 2026 录用",
+      backTop: "回到顶部",
+      preview: "播放预览",
+      stop: "停止预览",
+      menu: "菜单",
+      pageTitle: "Leo 雷鑫｜作品与研究",
+      pageDescription: "雷鑫的作品与研究，包括问山河、糖宠照护和获 IEEE BIBM 2026 录用的心肌细胞分割论文。",
+      ogDescription: "问山河、糖宠照护与心肌细胞分割研究。第一作者论文获 IEEE BIBM 2026 录用。",
       brandAria: "雷鑫的个人网站首页",
       navLabel: "主导航",
-      journeyNavLabel: "页面旅程导航",
-      navProjects: "项目",
-      navSystem: "Skills / 工作系统",
+      navProjects: "作品",
+      navSystem: "工具",
       navAbout: "关于",
       navContact: "联系",
-      heroEyebrow: "OPEN CREATOR · BEIJING",
+      heroEyebrow: "北京 · BEIJING",
       heroAvatarAlt: "雷鑫个人照片",
       heroCharacterAlt: "原创卡通航海人物手持地图，露露自然坐在旅行帽上",
       heroCharacterCaption: "时刻在路上的探险家",
-      heroPrimary: "查看精选项目",
-      heroSecondary: "了解我的背景",
+      heroPrimary: "看作品",
+      heroSecondary: "关于我",
       orbitalEnter: "探索旅程",
       orbitalExit: "收起旅程",
       orbitalAnchorsLabel: "旅程锚点",
@@ -70,23 +63,19 @@ window.PORTFOLIO_CONTENT = {
       orbitalStatusEnter: "已进入旅程视图：拖动圆环或用方向键旋转，查看四个场景。",
       orbitalStatusExit: "已回到人物主视觉。",
       orbitalStatusCurrent: "当前：",
-      projectsEyebrow: "SELECTED WORK",
-      projectsTitle: "沿途做的东西",
-      projectsIntro: "从旅行变化、科研图像到长期照护，我更在意问题是否被说清楚、约束是否被看见，以及交付后能不能真的帮上忙。",
-      systemEyebrow: "SKILLS / WORKING SYSTEM",
+      projectsEyebrow: "01 / SELECTED WORK",
+      projectsTitle: "精选作品",
+      systemEyebrow: "02 / TOOLS",
       systemTitle: "随身工具",
-      systemIntro: "这里放的是我真正用过、能继续复用的工作系统：交接、协作、信息整理与用户研究。",
       workbenchLabel: "PERSONAL AI WORKBENCH",
-      workbenchTitle: "把信息、项目和交付放在同一张工作台上",
-      workbenchBody: "工作台把前沿信息收集、项目同步、知识沉淀和人工审核连接起来，方便我从发现问题走到做出可用产物。",
-      workbenchLink: "查看工作系统说明 ↗",
-      aboutEyebrow: "ABOUT",
+      workbenchTitle: "个人工作台",
+      workbenchBody: "我把不同对话里的任务放进同一条队列，记录进度，逐项验收。",
+      aboutEyebrow: "03 / ABOUT",
       aboutTitle: "经历与背景",
-      aboutIntro: "我在产品、人工智能研究与独立构建之间移动，保留对真实用户、真实数据和真实交付的敏感度。",
-      experienceLabel: "Experience",
-      educationLabel: "Education",
-      contactTitle: "聊聊一个真实问题",
-      contactBody: "如果你想讨论 AI 如何连接生活与工作、如何把复杂问题做成可用原型，欢迎联系。",
+      experienceLabel: "工作与研究",
+      educationLabel: "教育",
+      contactTitle: "来聊聊吧",
+      contactBody: "想聊聊项目，或是分享一条私藏的旅行路线？",
       languageGroupLabel: "语言选择",
       contactOpen: "联系我",
       contactDialogEyebrow: "CONTACT",
@@ -104,22 +93,26 @@ window.PORTFOLIO_CONTENT = {
       languageLabel: "切换到英文"
     },
     en: {
-      pageTitle: "Leo｜Make ideas usable",
-      pageDescription: "Xin Lei's personal website: exploring how AI enters real life, work, and research, and turning ambiguous problems into usable things.",
-      ogDescription: "Exploring how AI enters real life, work, and research. Featured work: 问山河, CellSAM, and Pet Diabetes Care.",
+      paperNews: "First-author paper accepted at IEEE BIBM 2026",
+      backTop: "Back to top",
+      preview: "Play preview",
+      stop: "Stop preview",
+      menu: "Menu",
+      pageTitle: "Leo · Xin Lei | Work and research",
+      pageDescription: "Projects by Xin Lei, including a first-author paper on cardiac cell segmentation accepted at IEEE BIBM 2026.",
+      ogDescription: "Travel, pet care and my first-author paper accepted at IEEE BIBM 2026.",
       brandAria: "Xin Lei's personal website home",
       navLabel: "Primary navigation",
-      journeyNavLabel: "Page journey navigation",
       navProjects: "Work",
-      navSystem: "Skills / System",
+      navSystem: "Tools",
       navAbout: "About",
       navContact: "Contact",
-      heroEyebrow: "OPEN CREATOR · BEIJING",
+      heroEyebrow: "BEIJING, CHINA",
       heroAvatarAlt: "Portrait of Xin Lei",
       heroCharacterAlt: "Original cartoon traveler holding a map, with Lulu sitting naturally on the hat",
       heroCharacterCaption: "An explorer, always on the road.",
-      heroPrimary: "See selected work",
-      heroSecondary: "Read my background",
+      heroPrimary: "See my work",
+      heroSecondary: "About me",
       orbitalEnter: "Explore the journey",
       orbitalExit: "Back to portrait",
       orbitalAnchorsLabel: "Journey anchors",
@@ -127,23 +120,19 @@ window.PORTFOLIO_CONTENT = {
       orbitalStatusEnter: "Journey view open: drag the ring or use arrow keys to rotate through four scenes.",
       orbitalStatusExit: "Back to the main portrait.",
       orbitalStatusCurrent: "Now at: ",
-      projectsEyebrow: "SELECTED WORK",
-      projectsTitle: "Things I have built",
-      projectsIntro: "From travel changes and biomedical research to long-term care, I care about making the problem legible, the constraints visible, and the delivery genuinely useful.",
-      systemEyebrow: "SKILLS / WORKING SYSTEM",
+      projectsEyebrow: "01",
+      projectsTitle: "Selected work",
+      systemEyebrow: "02",
       systemTitle: "Tools I use",
-      systemIntro: "These are working systems I have used and can reuse: handoff, collaboration, information synthesis, and user research.",
       workbenchLabel: "PERSONAL AI WORKBENCH",
-      workbenchTitle: "One workbench for information, projects, and delivery",
-      workbenchBody: "The workbench connects frontier research, project sync, knowledge capture, and human review so ideas can become usable outputs.",
-      workbenchLink: "Read the working-system notes ↗",
-      aboutEyebrow: "ABOUT",
+      workbenchTitle: "My workbench",
+      workbenchBody: "I keep tasks from different conversations in one queue and check each result before closing it.",
+      aboutEyebrow: "03",
       aboutTitle: "Experience & background",
-      aboutIntro: "I move between product work, AI research, and independent building—with attention to real users, real data, and real delivery.",
       experienceLabel: "Experience",
       educationLabel: "Education",
-      contactTitle: "Bring me a real problem",
-      contactBody: "If you want to discuss how AI can connect to life and work—or how to turn a complex problem into a usable prototype—say hello.",
+      contactTitle: "Say hello",
+      contactBody: "Have a project in mind or a favorite route to share?",
       languageGroupLabel: "Language",
       contactOpen: "Get in touch",
       contactDialogEyebrow: "CONTACT",
@@ -200,68 +189,48 @@ window.PORTFOLIO_CONTENT = {
       index: "01",
       title: "Context Bridge",
       enTitle: "Context Bridge",
-      summary: "把任务目标、当前进度、决策和下一步整理成一份可交接状态，让不同工作窗口可以直接继续。",
-      enSummary: "Turn goals, progress, decisions, and next steps into a handoff state that another work window can continue from.",
-      media: { poster: "assets/skills/context-bridge.svg" },
-      mediaAlt: "Context Bridge handoff flow from plan to state to next action",
-      enMediaAlt: "Context Bridge handoff flow from plan to state to next action",
-      link: { href: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/context-bridge-handoff", external: true },
-      github: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/context-bridge-handoff",
-      linkLabel: "查看说明",
-      enLinkLabel: "Read notes",
-      tags: ["任务状态", "决策记录", "交接"],
-      enTags: ["Task state", "Decision log", "Handoff"]
+      summary: "换个对话继续工作，把目标、已做的决定和下一步一起交接。",
+      enSummary: "Carry goals, decisions and next steps into a new chat.",
+      exampleLabel: "任务交接示例",
+      enExampleLabel: "Sample handoff",
+      example: "问山河的首页已换成摇签入口。下一步检查在手机上重复抽取同一张卡时，收藏数是否保持不变。",
+      enExample: "The home page now opens on the travel draw. Next, check that drawing the same card twice leaves the collection count unchanged on mobile."
     },
     {
       id: "ai-frontier-digest",
       index: "02",
       title: "AI Frontier Digest",
       enTitle: "AI Frontier Digest",
-      summary: "从官方实验室、产品团队和研究者渠道收集 AI 动态，整理成中文主题笔记、技术脉络和可以动手验证的产品启发。",
-      enSummary: "Collect AI updates from official labs, product teams, and researchers, then turn them into themed notes and experiments worth trying.",
-      media: { poster: "assets/skills/ai-frontier-digest.svg" },
-      mediaAlt: "AI frontier digest flow from sources to notes and experiments",
-      enMediaAlt: "AI frontier digest flow from sources to notes and experiments",
-      link: { href: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/ai-frontier-digest", external: true },
-      github: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/ai-frontier-digest",
-      linkLabel: "查看说明",
-      enLinkLabel: "Read notes",
-      tags: ["来源筛选", "主题整理", "行动清单"],
-      enTags: ["Source review", "Synthesis", "Action list"]
+      summary: "从实验室和开发者的原文里，整理一份带出处的中文 AI 简报。",
+      enSummary: "Read a Chinese digest of AI updates linked to the original sources.",
+      exampleLabel: "简报结构",
+      enExampleLabel: "Digest format",
+      example: "一条更新保留原文链接、发布日期和具体变化，再附一个可以自己验证的问题。",
+      enExample: "Each item keeps the original source, date and specific change, followed by a question I can test myself."
     },
     {
       id: "persona-research-lab",
       index: "03",
       title: "Persona Research Lab",
       enTitle: "Persona Research Lab",
-      summary: "把目标用户、任务场景、访谈问题和证据记录整理成结构化研究输入，先验证用户问题，再决定产品方向。",
-      enSummary: "Structure user segments, task scenarios, interview prompts, and evidence so the problem is tested before product direction is chosen.",
-      media: { poster: "assets/skills/persona-research-lab.svg" },
-      mediaAlt: "Persona Research Lab flow from persona hypothesis to evidence and decision",
-      enMediaAlt: "Persona Research Lab flow from persona hypothesis to evidence and decision",
-      link: { href: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/persona-research-lab", external: true },
-      github: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/persona-research-lab",
-      linkLabel: "查看最小实现",
-      enLinkLabel: "View minimal build",
-      tags: ["用户画像", "任务场景", "证据记录"],
-      enTags: ["Personas", "Task scenarios", "Evidence"]
+      summary: "把用户画像和使用场景写成访谈提纲，列出需要核实的假设。",
+      enSummary: "Turn user profiles and scenarios into interview questions and testable assumptions.",
+      exampleLabel: "访谈示例",
+      enExampleLabel: "Example interview question",
+      example: "与其问“你想要一个记录工具吗”，我会问“上次带宠物复诊时，你是从哪里找出前一周的记录的？”",
+      enExample: "When you took your pet to the vet last time, where did you look for the previous week’s records?"
     },
     {
       id: "project-motion-preview",
       index: "04",
       title: "Project Motion Preview",
       enTitle: "Project Motion Preview",
-      summary: "把真实项目流程压缩成卡片内的 5–10 秒轻量预览：事实、关键画面、poster、降级与验收一起交付。",
-      enSummary: "Turn a real project flow into a lightweight 5–10 second card preview, shipping facts, key frames, poster, fallback, and QA together.",
-      media: { poster: "assets/skills/project-motion-preview.svg" },
-      mediaAlt: "Project Motion Preview flow from facts to storyboard, poster, and QA",
-      enMediaAlt: "Project Motion Preview flow from facts to storyboard, poster, and QA",
-      link: { href: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/project-motion-preview", external: true },
-      github: "https://github.com/leoxin99/ai-productivity-skills/tree/main/skills/project-motion-preview",
-      linkLabel: "查看 Skill",
-      enLinkLabel: "View skill",
-      tags: ["真实流程", "Poster + WebM", "降级验收"],
-      enTags: ["Real flow", "Poster + WebM", "Fallback QA"]
+      summary: "从一段操作记录里挑出关键步骤，做成几秒钟的动效预览。",
+      enSummary: "Pick the key steps in a recording for a short animated preview.",
+      exampleLabel: "分镜示例",
+      enExampleLabel: "Sample storyboard",
+      example: "问山河的 8 秒预览分成四幕。摇签、揭晓地点、翻开山河卡、收入收藏。",
+      enExample: "The eight-second travel preview follows a draw, a destination reveal, a card flip and a new entry in the collection."
     }
   ],
   projects: [
@@ -270,12 +239,10 @@ window.PORTFOLIO_CONTENT = {
       category: "featured",
       featured: true,
       layout: "standard",
-      type: "问山河 · 旅行发现与集卡",
-      enType: "问山河 · Travel discovery and collection",
+      type: "旅行探索",
+      enType: "Travel",
       title: "问山河",
-      enTitle: "问山河",
-      role: "旅行发现、摇签、收藏与随行记录",
-      enRole: "Travel discovery, draw, collection, and itinerary notes",
+      enTitle: "Wenshanhe",
       image: "assets/wanshanhe-preview.png",
       imageAlt: "问山河真实首页：摇签发现、山河卡片与收藏入口",
       enImageAlt: "Real Wanshanhe home screen with draw discovery, travel cards, and collection entry points",
@@ -293,7 +260,7 @@ window.PORTFOLIO_CONTENT = {
           primary: true
         },
         {
-          label: "打开像素旅行助手模块",
+          label: "路线示例",
           href: "https://leoxin99.github.io/PixelTravelMap/dist/italy_france_switzerland_demo.html",
           external: true
         },
@@ -311,7 +278,7 @@ window.PORTFOLIO_CONTENT = {
           primary: true
         },
         {
-          label: "Open the Pixel Travel Assistant module",
+          label: "Sample route",
           href: "https://leoxin99.github.io/PixelTravelMap/dist/italy_france_switzerland_demo.html",
           external: true
         },
@@ -321,50 +288,18 @@ window.PORTFOLIO_CONTENT = {
           external: true
         }
       ],
-      summary:
-        "问山河从“想去哪里”出发，把地点做成可以抽取、揭晓、收藏和继续了解的旅行卡片；确定目的地后，可进入随行簿记录与整理行程。",
-      enSummary:
-        "Wanshanhe starts with the question of where to go and turns places into travel cards to draw, reveal, collect, and explore. After choosing a destination, travelers can continue in the travel notebook to record and organize the trip.",
-      tags: [
-        "用户问题重构",
-        "约束建模",
-        "Schema-first",
-        "Human-in-the-loop",
-        "Offline-first",
-        "网页部署"
-      ],
-      highlights: [
-        "问题：旅行灵感常停留在收藏夹里，用户缺少轻量、可持续的发现入口",
-        "设计：用摇签降低选择压力，用地点卡承载缘由、故事和收藏关系",
-        "当前闭环：抽签、揭晓、自动入册与重复保护；确定目的地后进入随行簿记录行程"
-      ],
-      enTags: [
-        "Problem reframing",
-        "Constraint modeling",
-        "Schema-first",
-        "Human-in-the-loop",
-        "Offline-first",
-        "Web delivery"
-      ],
-      enHighlights: [
-        "Problem: travel inspiration often stays in a saved list without a lightweight way to keep discovering",
-        "Design: use a draw to reduce choice pressure, with cards carrying the reason, story, and collection link",
-        "Current loop: draw, reveal, automatic album entry, and duplicate protection; the travel notebook records the trip after a destination is chosen"
-      ]
+      summary: "摇出下一站，收藏一张山河卡，再把旅途中的安排写进随行簿。",
+      enSummary: "Draw a destination, collect its travel card and plan your trip in a notebook."
     },
     {
       id: "cellsam",
       category: "featured",
       featured: true,
       layout: "standard",
-      type: "硕士毕业设计 / 研究项目",
-      enType: "Master's thesis / research project",
-      title: "CellSAM：hiPSC-CM 全细胞实例分割",
-      enTitle: "CellSAM: whole-cell instance segmentation for hiPSC-CMs",
-      role: "Leiden University 实验室 · 复杂 AI 项目实践",
-      enRole: "Leiden University lab · complex AI project practice",
-      visualFlow: ["显微图像", "候选生成", "CellSAM 分割", "Oracle / E2E 评估", "Agent 审计"],
-      enVisualFlow: ["Microscopy", "Candidate generation", "CellSAM segmentation", "Oracle / E2E evaluation", "Agent audit"],
+      type: "IEEE BIBM 2026 录用 · 第一作者",
+      enType: "IEEE BIBM 2026 · Accepted · First author",
+      title: "CellSAM 心肌细胞分割",
+      enTitle: "CellSAM for heart cells",
       image: "assets/cellsam-preview.webp",
       imageAlt: "CellSAM 论文项目素材：明场、细胞核与三通道显微图像缩略图",
       enImageAlt: "CellSAM paper-project material: brightfield, nuclei, and three-channel microscopy thumbnails",
@@ -388,34 +323,18 @@ window.PORTFOLIO_CONTENT = {
           primary: true
         }
       ],
-      summary:
-        "面向 hiPSC-CM 心肌细胞弱边界、粘连与多通道信息对齐问题，推进视觉 foundation model 的场景适配、候选生成、统一推理评估与实验审计。",
-      enSummary:
-        "A visual foundation-model adaptation project for weak boundaries, touching cells, and multi-channel alignment in hiPSC-CM microscopy, with candidate generation, unified inference evaluation, and experiment audit.",
-      tags: ["Transformer / ViT", "SAM / CellSAM", "Prompt Generation", "Evaluation", "AI Workflow"],
-      enTags: ["Transformer / ViT", "SAM / CellSAM", "Prompt generation", "Evaluation", "AI workflow"],
-      highlights: [
-        "问题：真实显微图像存在弱边界、细胞粘连、形态差异和标注边界差异",
-        "工程：把研究问题拆成实验矩阵、模型适配、训练评估、结果审计和论文交接，支持多路线并行探索",
-        "质量：区分 GT-box Oracle 与 fully automatic E2E，由独立审核角色确认结论后再进入论文材料"
-      ],
-      enHighlights: [
-        "Problem: real microscopy includes weak boundaries, touching cells, morphological variation, and annotation differences",
-        "Engineering: split the research question into an experiment matrix, model adaptation, training/evaluation, audit, and paper handoff",
-        "Quality: separate GT-box Oracle from fully automatic E2E, with independent review before conclusions enter the paper material"
-      ]
+      summary: "相邻的心肌细胞紧贴在一起，模型能分清每个细胞的边界吗？",
+      enSummary: "Can a model separate individual heart cells when their edges are barely visible?"
     },
     {
       id: "pet-diabetes",
       category: "featured",
       featured: true,
       layout: "standard",
-      type: "可运行 Web 产品",
-      enType: "Runnable web product",
-      title: "糖宠照护：犬猫糖尿病长期照护记录工具",
-      enTitle: "Pet Diabetes Care: a long-term care log for dogs and cats",
-      role: "独立产品与工程实现 · local-first Web App",
-      enRole: "Independent product and engineering build · local-first web app",
+      type: "宠物健康",
+      enType: "Pet health",
+      title: "糖宠照护",
+      enTitle: "Pet Diabetes Care",
       image: "assets/pet-diabetes-preview.png",
       imageAlt: "糖宠照护今日页，包含今日计划、快捷记录和照护时间线",
       enImageAlt: "Pet Diabetes Care today view with daily plan, quick logging, and care timeline",
@@ -447,70 +366,32 @@ window.PORTFOLIO_CONTENT = {
           href: "pet-diabetes.html"
         }
       ],
-      summary:
-        "面向初次面对犬猫糖尿病、需要长期照护的宠物家长，集中记录血糖、饮食、用药执行和症状观察，并生成可打印的复诊沟通材料。",
-      enSummary:
-        "A local-first care log for pet parents managing canine or feline diabetes, bringing glucose, food, medication execution, and symptom observations into a printable follow-up record.",
-      tags: ["用户同理心", "数据产品", "Local-first", "安全边界", "质量门禁"],
-      enTags: ["User empathy", "Data product", "Local-first", "Safety boundaries", "Quality gates"],
-      highlights: [
-        "问题：长期照护信息分散，新手家长复诊时难以完整回忆并向兽医准确说明",
-        "设计：多宠档案、结构化照护记录、趋势分析、CSV/报告导出与本地数据迁移",
-        "治理：只记录已执行行为，不提供诊断和剂量建议；混合单位、缺失字段与资料审核状态显式提示",
-        "进展：完成自动化网页测试、安全检查及本地数据导入导出验证"
-      ],
-      enHighlights: [
-        "Problem: long-term care data is scattered, making follow-up conversations hard to reconstruct",
-        "Design: multi-pet profiles, structured care logs, trends, CSV/report export, and local data migration",
-        "Governance: record executed actions only; show mixed units, missing fields, and review status explicitly",
-        "Progress: automated web tests, safety checks, and local import/export validation completed"
-      ]
+      summary: "记下猫狗每天的血糖、饮食和用药，复诊时带上一份按时间整理的报告。",
+      enSummary: "Track glucose, meals and medication for a cat or dog, then print a report for the next vet visit."
     }
   ],
   experiences: [
     {
       organization: "北京小米移动软件有限公司",
-      title: "手机产品实习生（数据分析与上线支持方向）",
-      enTitle: "Mobile product intern (analytics and launch support)",
+      enOrganization: "Xiaomi",
+      title: "手机产品实习生",
+      enTitle: "Mobile product intern",
       period: "2022.09 - 2022.11",
       location: "北京",
       enLocation: "Beijing",
-      summary:
-        "面向 Xiaomi 12 Pro 等手机产品项目，参与需求沟通与上线支持，梳理业务目标、用户/业务反馈、核心指标、分析口径和交付范围，将模糊问题转化为可执行的分析任务与推进事项。",
-      enSummary:
-        "Supported Xiaomi 12 Pro and related mobile product projects by translating goals, user/business feedback, metrics, analytical definitions, and delivery scope into executable analysis and launch tasks.",
-      highlights: [
-        "围绕产品效果判断和迭代讨论，输出数据分析材料与实施方案",
-        "协助团队定位问题、对齐优化优先级，积累数据驱动决策、跨团队沟通和项目节奏管理经验"
-      ],
-      enHighlights: [
-        "Produced analysis materials and implementation proposals for product-effect decisions and iteration discussions",
-        "Helped locate issues and align priorities across teams, building experience in data-informed decisions and delivery cadence"
-      ],
-      tags: ["需求沟通", "指标口径", "数据分析", "上线支持", "跨团队协作"],
-      enTags: ["Requirement alignment", "Metric definitions", "Analytics", "Launch support", "Cross-team collaboration"]
+      summary: "参与小米 12 Pro 等机型的需求分析和上线支持，整理用户反馈并核对产品指标。",
+      enSummary: "Analyzed feedback and product metrics and supported launches for phones including the Xiaomi 12 Pro."
     },
     {
       organization: "Leiden University 实验室",
+      enOrganization: "Leiden University",
       title: "生物图像识别与分割科研实习",
       enTitle: "Research intern, biomedical image recognition and segmentation",
       period: "2025.09 - 2026.03",
       location: "荷兰莱顿",
       enLocation: "Leiden, Netherlands",
-      summary:
-        "围绕 hiPSC-CM 显微图像识别与实例分割开展实践，理解实验数据、图像质量、标注边界和模型输出之间的关系。",
-      enSummary:
-        "Worked on hiPSC-CM microscopy recognition and instance segmentation, connecting experimental data, image quality, annotation boundaries, and model outputs.",
-      highlights: [
-        "参与 CellSAM / SAM 类模型适配与评估",
-        "梳理数据预处理、候选生成、模型推理、结果复盘与论文材料整理链路"
-      ],
-      enHighlights: [
-        "Contributed to CellSAM / SAM-style model adaptation and evaluation",
-        "Mapped the chain from preprocessing and candidate generation to inference, review, and paper material"
-      ],
-      tags: ["科研协作", "计算机视觉", "模型评估", "证据整理"],
-      enTags: ["Research collaboration", "Computer vision", "Model evaluation", "Evidence synthesis"]
+      summary: "研究心肌细胞图像分割，相关第一作者论文获 IEEE BIBM 2026 录用。",
+      enSummary: "Studied cardiac cell segmentation. My first-author paper was accepted at IEEE BIBM 2026."
     }
   ],
   education: [
@@ -523,6 +404,7 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       school: "北京语言大学",
+      enSchool: "Beijing Language and Culture University",
       program: "计算机科学与技术，本科，2018.09 - 2022.06",
       enProgram: "BSc Computer Science and Technology, 2018.09 – 2022.06",
       details: "计算机基础、数据分析、算法与工程实践背景。",
@@ -530,173 +412,11 @@ window.PORTFOLIO_CONTENT = {
     },
     {
       school: "北京语言大学",
+      enSchool: "Beijing Language and Culture University",
       program: "国际贸易与政治，二学位，2022.09 - 2023.07",
       enProgram: "Second degree in International Trade and Politics, 2022.09 – 2023.07",
       details: "补充商业、国际视角与跨领域沟通能力。",
       enDetails: "Added business context, an international perspective, and cross-domain communication."
     }
-  ],
-  honors: [
-    {
-      title: "Leiden University Scholarship / 莱顿大学奖学金",
-      detail: "硕士阶段获得莱顿大学奖学金资助，支持人工智能方向学习与研究。"
-    },
-    {
-      title: "2022 美国大学生数学竞赛二等奖",
-      detail: "应用建模类竞赛奖项，体现问题建模、数据分析、方案表达与团队协作能力。"
-    }
-  ],
-  cellsamDetail: {
-    title: "CellSAM：面向 hiPSC-CM 生物影像的实例分割项目",
-    intro:
-      "这个项目展示的是如何把科研问题拆解为模型适配、训练调优、自动候选生成、推理评估和 Agent 辅助科研工作流。",
-    sections: [
-      {
-        title: "问题背景",
-        body:
-          "项目面向 human hiPSC-derived cardiomyocyte whole-cell instance segmentation。该场景存在弱边界、细胞粘连、形态差异和标注不完整等挑战，需要针对显微图像特征适配通用视觉模型。"
-      },
-      {
-        title: "主要创新贡献",
-        body:
-          "围绕 CellSAM / SAM 类 foundation model 的场景适配，使用 [BF, Actn2, DAPI] 三通道显微图像作为输入，引入 DAPI / Actn2 生物学先验做候选生成和身份过滤，并把检测、提示、分割、后处理和评估整合成可复盘的工作流。"
-      },
-      {
-        title: "底层模型理解",
-        body:
-          "CellSAM 继承了 SAM 系列的 Transformer / Vision Transformer 思路：图像编码器用自注意力建模全局上下文，prompt encoder 接收 box 等提示信息，mask decoder 根据图像特征和提示生成分割结果。对非生物 AI 面试官来说，这个项目本质上是一次 Transformer-based 视觉 foundation model 的领域适配与工程落地。"
-      },
-      {
-        title: "模型与技术路线",
-        body:
-          "技术上使用 CellSAM ViT-B backbone，采用 decoder-focused adaptation：冻结 image encoder 和 prompt encoder，重点调优 mask decoder；候选侧结合 DAPI-CM biology-prior prompt generation 与 CellFinder refinement 生成 box prompts，再由统一推理流程输出实例 mask。"
-      },
-      {
-        title: "工程、训练与调优能力",
-        body:
-          "项目体现了面向实际应用环境的工程能力：训练配置管理、通道策略对比、prompt source 对比、推理链路统一、后处理规则设计、结果复盘和失败案例分析。核心是结合数据噪声、标注边界、候选质量和部署链路约束稳定比较方案、定位瓶颈，并把科研探索沉淀为可维护流程。"
-      },
-      {
-        title: "评估设计",
-        body:
-          "评估上明确区分 GT-box Oracle 与 fully automatic E2E：前者用于判断分割分支能力，后者用于判断自动候选生成与真实部署链路。这个拆分帮助判断问题到底来自 mask decoder、prompt generation 还是 candidate generation。"
-      },
-      {
-        title: "Agent 辅助科研工作流",
-        body:
-          "在开发过程中，我将 Agent 用于实验规划、配置审查、训练监控、结果复盘、论文材料整理和多条技术路线推进。下面的 workflow 展示这套方法如何把复杂科研项目组织成可执行、可审核、可交付的工程流程。"
-      },
-      {
-        title: "我能展示的能力",
-        body:
-          "这个项目可展示 Transformer-based 视觉模型适配、训练与调优、科研代码工程化、多阶段推理链路设计、指标体系拆解、失败案例复盘，以及使用 Agent 辅助复杂科研任务规划和协作的能力。项目详情重点呈现模型进入真实问题环境后的工程取舍。"
-      },
-      {
-        title: "项目展示重点",
-        body:
-          "网站聚焦项目问题、技术路线、工程能力与 Agent 辅助科研方法；量化指标、baseline 和论文图表在论文及面试材料中结合评估口径展开。"
-      }
-    ],
-    stack: [
-      "Python",
-      "PyTorch",
-      "Transformer / ViT",
-      "CellSAM",
-      "SAM / ViT-B",
-      "CellFinder",
-      "Prompt Generation",
-      "OpenCV",
-      "scikit-image",
-      "pycocotools",
-      "Agent Skills / Workflows"
-    ],
-    agentResearchSystem: {
-      eyebrow: "Agent-assisted Research System",
-      title: "Agent 辅助科研工作流",
-      summary:
-        "这套 workflow 把复杂科研项目组织成有计划、有证据链、有审核、有交接和有决策记录的研究系统。",
-      resumeLine:
-        "Designed an agent-assisted research workflow for CellSAM, coordinating experiment planning, implementation, training monitoring, multi-agent audit, result consolidation, and paper / portfolio handoff for a complex biomedical segmentation project.",
-      flow: [
-        {
-          title: "Research Question",
-          body: "把模糊问题拆成可验证问题，例如瓶颈在 segmentation decoder，还是 prompt / box generation。"
-        },
-        {
-          title: "Experiment Matrix",
-          body: "把路线组织成实验矩阵，覆盖 segmentation adaptation、detector line、noisy-box adaptation 和 post-processing audit。"
-        },
-        {
-          title: "Implementation",
-          body: "用 Agent 辅助检查代码、配置、训练入口和评估入口，降低实验名正确但配置不一致的风险。"
-        },
-        {
-          title: "Training / Evaluation",
-          body: "跟踪本地与 HPC 训练评估任务，区分 Oracle evaluation 和 End-to-End evaluation。"
-        },
-        {
-          title: "Multi-agent Audit",
-          body: "通过交叉审核检查指标口径、路径一致性、后处理混杂、训练和推理是否对齐。"
-        },
-        {
-          title: "Paper / Portfolio Handoff",
-          body: "把通过审核的结论整理成论文叙事、图表说明和作品集案例。"
-        }
-      ],
-      roles: [
-        {
-          title: "Decision Owner",
-          body: "负责研究问题定义、路线取舍、论文叙事和最终结论审核。"
-        },
-        {
-          title: "Research Orchestrator",
-          body: "把想法转成可运行实验，负责实验设计、代码实现、配置检查、评估脚本和结果整理。"
-        },
-        {
-          title: "Experiment Reviewer",
-          body: "审核实验方案、运行训练和评估、回填结果，并检查指标口径或流程不一致问题。"
-        },
-        {
-          title: "Paper Writer",
-          body: "把通过审核的实验结论整合为论文正文、图表说明和 LaTeX 材料。"
-        },
-        {
-          title: "Branch Agents",
-          body: "针对 box refiner、biology-prior detector integration 等子路线并行推进，再通过 handover 汇总。"
-        }
-      ],
-      artifacts: [
-        {
-          title: "Agent Inbox",
-          body: "同步审核意见、实验结论、待办事项和论文写作交接。"
-        },
-        {
-          title: "Project Onboarding",
-          body: "新窗口或新 agent 先读 onboarding、backlog、实验文档和最新 handover，快速恢复上下文。"
-        },
-        {
-          title: "Experiment Docs",
-          body: "记录实验目标、配置、训练入口、评估入口、结果、失败原因和是否进入论文。"
-        },
-        {
-          title: "Handover Bundles",
-          body: "阶段性任务结束后整理交接材料，支持后续 agent 或论文写作继续推进。"
-        },
-        {
-          title: "Audit-first Writing",
-          body: "论文写作先经过实验审核、指标口径确认和对照关系确认，再进入公开叙事。"
-        },
-        {
-          title: "Dry-run Checks",
-          body: "清理、上传、训练提交和配置变更优先使用 dry-run、manifest、hash 和脚本检查。"
-        }
-      ],
-      why: [
-        "展示复杂 AI 项目管理能力：把研究问题拆成可执行路线，并保留决策记录。",
-        "展示工程落地能力：把训练、推理、评估、后处理和文档交接组织成稳定流程。",
-        "展示问题解决能力：通过多 agent audit 定位指标口径、配置、路径和推理链路问题。",
-        "展示交付意识：论文、网站和简历只使用通过审核、适合公开的材料。"
-      ]
-    }
-  }
+  ]
 };

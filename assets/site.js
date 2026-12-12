@@ -9,16 +9,6 @@
     if (el && value) el.textContent = value;
   };
 
-  const setLines = (selector, lines, root = document) => {
-    const el = qs(selector, root);
-    if (!el || !Array.isArray(lines) || !lines.length) return;
-    el.replaceChildren();
-    lines.forEach((line, index) => {
-      if (index) el.appendChild(document.createElement("br"));
-      el.appendChild(document.createTextNode(line));
-    });
-  };
-
   const languageStorageKey = "portfolio-language";
   const languageFromStorage = () => {
     try {
@@ -59,6 +49,7 @@
     });
     document.documentElement.lang = currentLanguage === "en" ? "en" : "zh-CN";
     document.documentElement.dataset.language = currentLanguage;
+    if (qs("[data-paper]")) return;
     document.title = copy("pageTitle");
     const description = qs('meta[name="description"]');
     const ogTitle = qs('meta[property="og:title"]');
@@ -68,17 +59,6 @@
     if (ogDescription) ogDescription.setAttribute("content", copy("ogDescription"));
     const ogLocale = qs('meta[property="og:locale"]');
     if (ogLocale) ogLocale.setAttribute("content", currentLanguage === "en" ? "en_US" : "zh_CN");
-  }
-
-  function createTagList(tags = []) {
-    const list = document.createElement("ul");
-    list.className = "tag-list";
-    tags.forEach((tag) => {
-      const item = document.createElement("li");
-      item.textContent = tag;
-      list.appendChild(item);
-    });
-    return list;
   }
 
   function isExternal(href) {
@@ -102,55 +82,6 @@
       anchor.setAttribute("aria-label", `${link.label}（${copy("externalHint")}）`);
     }
     return anchor;
-  }
-
-  function appendExpandableDetails(parent, options) {
-    const highlights = options.highlights || [];
-    const tags = options.tags || [];
-    const links = options.links || [];
-    if (!highlights.length && !tags.length && !links.length) return;
-
-    const panelId = `expandable-${options.id}`;
-    const panel = document.createElement("div");
-    panel.className = "expandable-details";
-    panel.id = panelId;
-    panel.hidden = true;
-
-    if (links.length) {
-      const linkGroup = document.createElement("div");
-      linkGroup.className = "project-links expandable-links";
-      links.forEach((link) => linkGroup.appendChild(createLink(link)));
-      panel.appendChild(linkGroup);
-    }
-
-    if (highlights.length) {
-      const list = document.createElement("ul");
-      list.className = "check-list";
-      highlights.forEach((highlight) => {
-        const item = document.createElement("li");
-        item.textContent = highlight;
-        list.appendChild(item);
-      });
-      panel.appendChild(list);
-    }
-    if (tags.length) panel.appendChild(createTagList(tags));
-
-    const button = document.createElement("button");
-    button.className = "expand-toggle";
-    button.type = "button";
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-controls", panelId);
-    button.innerHTML = `<span>${options.openLabel}</span><span class="expand-toggle-icon" aria-hidden="true">+</span>`;
-    button.addEventListener("click", () => {
-      const willOpen = button.getAttribute("aria-expanded") !== "true";
-      button.setAttribute("aria-expanded", String(willOpen));
-      button.querySelector("span:first-child").textContent = willOpen ? options.closeLabel : options.openLabel;
-      button.querySelector(".expand-toggle-icon").textContent = willOpen ? "−" : "+";
-      panel.hidden = !willOpen;
-      parent.closest("article")?.classList.toggle("is-expanded", willOpen);
-    });
-
-    parent.append(button, panel);
   }
 
   function renderProfile() {
@@ -220,203 +151,112 @@
     });
   }
 
-  function createProjectCard(project) {
-    const title = localized(project, "title");
-    const type = localized(project, "type");
-    const role = localized(project, "role");
-    const summary = localized(project, "summary");
-    const imageAlt = localized(project, "imageAlt");
-    const visualFlow = localizedArray(project, "visualFlow");
-    const article = document.createElement("article");
-    const layoutClass = project.layout ? ` project-card-${project.layout}` : "";
-    article.className = `project-card${layoutClass}`;
-    article.dataset.projectId = project.id;
-    article.dataset.motionCard = project.id;
-
-    const motionPreview = project.motionPreview || null;
-    if (project.image || motionPreview?.poster) {
-      const figure = document.createElement("figure");
-      figure.className = "project-media";
-      figure.dataset.motionMedia = project.id;
-      const image = document.createElement("img");
-      image.className = "project-poster";
-      image.src = project.image || motionPreview?.poster;
-      image.alt = project.image ? imageAlt || "" : motionPreview ? (currentLanguage === "en" ? motionPreview.enAlt || motionPreview.alt : motionPreview.alt) : "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      figure.appendChild(image);
-      if (motionPreview?.source) {
-        const motion = document.createElement("img");
-        motion.className = "project-motion";
-        motion.src = motionPreview.source;
-        motion.dataset.motionSource = motionPreview.source;
-        motion.alt = "";
-        motion.loading = "lazy";
-        motion.decoding = "async";
-        motion.setAttribute("aria-hidden", "true");
-        figure.appendChild(motion);
-      }
-      article.appendChild(figure);
-    } else if (visualFlow.length) {
-      const flow = document.createElement("div");
-      flow.className = "project-flow";
-      flow.setAttribute("role", "img");
-      flow.setAttribute("aria-label", `${title}流程：${visualFlow.join("到")}`);
-      visualFlow.forEach((step, index) => {
-        const node = document.createElement("span");
-        node.className = "project-flow-node";
-        node.textContent = step;
-        flow.appendChild(node);
-        if (index < visualFlow.length - 1) {
-          const arrow = document.createElement("span");
-          arrow.className = "project-flow-arrow";
-          arrow.setAttribute("aria-hidden", "true");
-          arrow.textContent = "→";
-          flow.appendChild(arrow);
-        }
-      });
-      article.appendChild(flow);
-    }
-
-    const body = document.createElement("div");
-    body.className = "project-card-body";
-    body.innerHTML = `<div class="project-card-head"><span>${type}</span><p>${role}</p></div><h3>${title}</h3><p>${summary}</p>`;
-    const links = (currentLanguage === "en" ? project.enLinks : project.links) || project.links || (project.href ? [{ label: copy("projectOpen"), href: project.href }] : []);
-    appendExpandableDetails(body, {
-      id: `project-${project.id}`,
-      openLabel: copy("projectOpen"),
-      closeLabel: copy("projectClose"),
-      highlights: localizedArray(project, "highlights"),
-      tags: localizedArray(project, "tags"),
-      links
-    });
-    article.appendChild(body);
-    return article;
-  }
-
   function renderProjects() {
-    qsa("[data-project-list]").forEach((list) => {
-      const category = list.dataset.category;
-      list.innerHTML = "";
-      content.projects.filter((project) => !category || project.category === category).forEach((project) => list.appendChild(createProjectCard(project)));
-    });
-  }
-
-  function renderExperiences() {
-    const list = qs("[data-experience-list]");
-    if (!list || !content.experiences) return;
-    list.innerHTML = "";
-    content.experiences.forEach((experience, index) => {
-      const article = document.createElement("article");
-      article.className = "experience-card";
-      article.innerHTML = `<div class="experience-meta"><span>${experience.period}</span><span>${localized(experience, "location", experience.location)}</span></div><p class="experience-org">${experience.organization}</p><h3>${localized(experience, "title")}</h3><p class="experience-summary">${localized(experience, "summary")}</p>`;
-      appendExpandableDetails(article, {
-        id: `experience-${index}`,
-        openLabel: copy("experienceOpen"),
-        closeLabel: copy("experienceClose"),
-        highlights: localizedArray(experience, "highlights"),
-        tags: localizedArray(experience, "tags")
-      });
-      list.appendChild(article);
-    });
-  }
-
-  function renderSimpleCards(selector, items, className, markup) {
-    const list = qs(selector);
-    if (!list || !items) return;
-    list.innerHTML = "";
-    items.forEach((entry) => {
-      const item = document.createElement("article");
-      item.className = className;
-      item.innerHTML = markup(entry);
-      list.appendChild(item);
-    });
-  }
-
-  function bindProjectMotion() {
+    const grid = qs("[data-project-list]");
+    if (!grid) return;
     projectMotionCleanup();
-    const cards = qsa("[data-motion-card]");
-    if (!cards.length) return;
-    const reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false, addEventListener: () => {}, removeEventListener: () => {} };
-    const cleanup = [];
-    const setActive = (card, active) => {
-      if (reducedMotion.matches) {
-        card.classList.remove("is-motion-active");
-        return;
-      }
-      card.classList.toggle("is-motion-active", active);
-      const motion = qs(".project-motion", card);
-      if (!motion) return;
-      const source = motion.dataset.motionSource;
-      if (active && source) motion.src = source;
+    grid.replaceChildren();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    let active;
+    const previewEvents = new AbortController();
+    const stop = () => {
+      if (!active) return;
+      active.classList.remove("playing");
+      active.querySelector("button").setAttribute("aria-pressed", "false");
+      active.querySelector(".project-motion")?.remove();
+      const button = active.querySelector("button");
+      button.setAttribute("aria-label", copy("preview") + " · " + qs("h3", active).textContent);
+      active = null;
     };
-
-    cards.forEach((card) => {
-      const onEnter = () => setActive(card, true);
-      const onLeave = () => setActive(card, false);
-      const onFocusIn = () => setActive(card, true);
-      const onFocusOut = (event) => {
-        if (!card.contains(event.relatedTarget)) onLeave();
-      };
-      card.addEventListener("mouseenter", onEnter);
-      card.addEventListener("mouseleave", onLeave);
-      card.addEventListener("focusin", onFocusIn);
-      card.addEventListener("focusout", onFocusOut);
-      cleanup.push(() => {
-        card.removeEventListener("mouseenter", onEnter);
-        card.removeEventListener("mouseleave", onLeave);
-        card.removeEventListener("focusin", onFocusIn);
-        card.removeEventListener("focusout", onFocusOut);
-      });
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(item => item.target === active && !item.isIntersecting)) stop();
     });
-
-    const observer = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) setActive(entry.target, false);
-      });
-    }, { threshold: 0.05 }) : null;
-    if (observer) {
-      cards.forEach((card) => observer.observe(card));
-      cleanup.push(() => observer.disconnect());
-    }
-    const onReducedMotionChange = () => cards.forEach((card) => setActive(card, false));
-    reducedMotion.addEventListener?.("change", onReducedMotionChange);
-    cleanup.push(() => reducedMotion.removeEventListener?.("change", onReducedMotionChange));
+    content.projects.forEach(project => {
+      const article = document.createElement("article");
+      article.dataset.projectId = project.id;
+      const title = localized(project, "title");
+      article.innerHTML = `
+        <button type="button" class="cover" aria-pressed="false" aria-label="${copy("preview")} · ${title}">
+          <img loading="lazy" src="${project.image}" alt="${localized(project,"imageAlt")}">
+          <span><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</svg></span>
+        </button>
+        <p class="category">${localized(project,"type")}</p>
+        <h3>${title}</h3><p>${localized(project,"summary")}</p>
+        <div class="project-links"></div>`;
+      const links = localizedArray(project, "links");
+      links.forEach(link => qs(".project-links",article).append(createLink(link)));
+      const cover = qs("button", article);
+      const play = () => {
+        if (active === article || reduce.matches) return;
+        stop();
+        active = article;
+        cover.setAttribute("aria-pressed","true");
+        cover.setAttribute("aria-label", copy("stop") + " · " + title);
+        const preview = new Image();
+        preview.className = "project-motion";
+        preview.alt = "";
+        preview.onload = () => {
+          if (preview.isConnected) article.classList.add("playing");
+        };
+        preview.onerror = () => { if (active === article) stop(); };
+        cover.append(preview);
+        preview.src = project.motionPreview.source;
+      };
+      const reset = () => { if (active === article) stop(); };
+      const reflectMotion = () => { cover.disabled = reduce.matches; reset(); };
+      reflectMotion();
+      reduce.addEventListener("change", reflectMotion, { signal: previewEvents.signal });
+      cover.onclick = () => active === article ? stop() : play();
+      article.onpointerenter = event => { if (event.pointerType === "mouse") play(); };
+      article.onpointerleave = event => { if (event.pointerType === "mouse") reset(); };
+      cover.onfocus = () => { if (cover.matches(":focus-visible") && !matchMedia("(pointer: coarse)").matches) play(); };
+      cover.onblur = reset;
+      grid.append(article);
+      observer.observe(article);
+    });
     projectMotionCleanup = () => {
-      cleanup.forEach((dispose) => dispose());
-      projectMotionCleanup = () => {};
+      stop();
+      observer.disconnect();
+      previewEvents.abort();
     };
   }
 
   function renderSkills() {
-    const list = qs("[data-skill-list]");
-    if (!list || !content.skills) return;
-    list.innerHTML = "";
-    content.skills.forEach((skill) => {
-      const card = document.createElement("article");
-      card.className = "skill-card";
-      const tags = localizedArray(skill, "tags").map((tag) => `<span>${tag}</span>`).join("");
-      const media = skill.media || {};
-      const mediaMarkup = media.poster ? `<div class="skill-media"><img src="${media.poster}" alt="${localized(skill, "mediaAlt")}" loading="lazy" decoding="async"></div>` : "";
-      const skillLink = skill.link || (skill.github ? { href: skill.github, external: true } : null);
-      const linkText = skillLink ? localized(skill, "linkLabel", skill.github ? "GitHub" : "链接") : "";
-      const linkMarkup = skillLink
-        ? `<a class="skill-link text-link" href="${skillLink.href}"${skillLink.external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${linkText}${skillLink.external ? " ↗" : ""}</a>`
-        : "";
-      card.innerHTML = `${mediaMarkup}<div class="skill-card-copy"><div class="skill-index">${skill.index}</div><h3>${localized(skill, "title")}</h3><p>${localized(skill, "summary")}</p><div class="skill-tags">${tags}</div><div class="skill-links">${linkMarkup}</div></div>`;
-      list.appendChild(card);
-    });
+    const grid = qs("[data-skill-list]");
+    if (!grid) return;
+    grid.replaceChildren();
+    for (const skill of content.skills) {
+      const entry = document.createElement("details");
+      entry.innerHTML = `<summary><small>${skill.index}</small>
+        <strong>${localized(skill,"title")}</strong>${localized(skill,"summary")}</summary>
+        <p><b>${localized(skill,"exampleLabel")}</b> · ${localized(skill,"example")}</p>`;
+      grid.append(entry);
+    }
   }
 
   function renderLocalizedHome() {
     applyStaticCopy();
+    if (qs("[data-paper]")) {
+      document.title = qs("[data-paper-title]").textContent + " | IEEE BIBM 2026";
+      return;
+    }
     renderProfile();
+    qs("[data-character-image]").alt = copy("heroCharacterAlt");
+    qs(".workbench-shot img").alt = copy("workbenchTitle");
     renderContactItems();
     renderProjects();
-    bindProjectMotion();
     renderSkills();
-    renderExperiences();
-    renderSimpleCards("[data-education-list]", content.education, "education-item", (entry) => `<h3>${entry.school}</h3><p class="education-program">${localized(entry, "program")}</p><p>${localized(entry, "details")}</p>`);
+    qs("[data-experience-list]").innerHTML = [...content.experiences].reverse().map(entry =>
+      `<details><summary><small>${entry.period} · ${localized(entry,"location")}</small>
+      <strong>${localized(entry,"organization")}</strong>${localized(entry,"title")}</summary>
+      <p>${localized(entry,"summary")}</p></details>`).join("");
+    qs("[data-education-list]").innerHTML = content.education.map(entry =>
+      `<div><h3>${localized(entry,"school")}</h3><p>${localized(entry,"program")}</p></div>`).join("");
     orbitalCopyRefresh();
   }
 
@@ -449,47 +289,19 @@
     });
   }
 
-  function renderCellSamDetail() {
-    const detail = content.cellsamDetail;
-    if (!detail) return;
-    setText("[data-cellsam-title]", detail.title);
-    setText("[data-cellsam-intro]", detail.intro);
-    renderSimpleCards("[data-cellsam-sections]", detail.sections, "detail-section", (section) => `<h2>${section.title}</h2><p>${section.body}</p>`);
-    const stack = qs("[data-cellsam-stack]");
-    if (stack) { stack.innerHTML = ""; stack.appendChild(createTagList(detail.stack)); }
-  }
-
-  function renderCellSamAgentSystem() {
-    const system = content.cellsamDetail && content.cellsamDetail.agentResearchSystem;
-    if (!system) return;
-    setText("[data-cellsam-agent-eyebrow]", system.eyebrow);
-    setText("[data-cellsam-agent-title]", system.title);
-    setText("[data-cellsam-agent-summary]", system.summary);
-    setText("[data-cellsam-agent-resume]", system.resumeLine);
-    const renderCollection = (selector, items, className, markup) => renderSimpleCards(selector, items, className, markup);
-    renderCollection("[data-cellsam-workflow]", system.flow, "workflow-step", (step) => `<span class="workflow-index">${String(system.flow.indexOf(step) + 1).padStart(2, "0")}</span><h3>${step.title}</h3><p>${step.body}</p>`);
-    renderCollection("[data-cellsam-agent-roles]", system.roles, "agent-role-card", (role) => `<h4>${role.title}</h4><p>${role.body}</p>`);
-    renderCollection("[data-cellsam-artifacts]", system.artifacts, "artifact-card", (artifact) => `<h4>${artifact.title}</h4><p>${artifact.body}</p>`);
-    const why = qs("[data-cellsam-why]");
-    if (why) {
-      why.innerHTML = "";
-      system.why.forEach((text) => { const item = document.createElement("li"); item.textContent = text; why.appendChild(item); });
-    }
-  }
-
   function bindMobileNav() {
     const button = qs("[data-nav-toggle]");
     const nav = qs("[data-nav-menu]");
     if (!button || !nav) return;
-    const close = () => { button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-label", "打开导航"); nav.dataset.open = "false"; };
+    const close = () => { button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-label", copy("menu")); nav.dataset.open = "false"; };
     button.addEventListener("click", () => {
       const willOpen = button.getAttribute("aria-expanded") !== "true";
       button.setAttribute("aria-expanded", String(willOpen));
-      button.setAttribute("aria-label", willOpen ? "关闭导航" : "打开导航");
+      button.setAttribute("aria-label", copy("menu"));
       nav.dataset.open = String(willOpen);
     });
     qsa("a", nav).forEach((link) => link.addEventListener("click", close));
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape") { close(); button.focus(); } });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && nav.dataset.open === "true") { close(); button.focus(); } });
   }
 
   function bindContactDialog() {
@@ -504,21 +316,10 @@
       });
     };
 
-    const restoreFocus = (target = lastFocused) => {
-      if (target && target.isConnected) target.focus();
-      if (lastFocused === target) lastFocused = null;
-    };
-
     const closeDialog = () => {
-      const focusTarget = lastFocused;
       setStatus("");
-      if (dialog.open) dialog.close();
-      restoreFocus(focusTarget);
-      window.requestAnimationFrame(() => restoreFocus(focusTarget));
-      window.setTimeout(() => restoreFocus(focusTarget), 0);
-      window.setTimeout(() => {
-        if (focusTarget && focusTarget.isConnected) focusTarget.focus();
-      }, 50);
+      dialog.close();
+      lastFocused?.focus({preventScroll:true});
     };
 
     const openDialog = () => {
@@ -538,7 +339,7 @@
       textarea.setAttribute("readonly", "true");
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
+      dialog.appendChild(textarea);
       textarea.select();
       const copied = document.execCommand("copy");
       textarea.remove();
@@ -574,7 +375,7 @@
   function bindHeroParallax() {
     const visual = qs("[data-gaze-root]") || qs(".hero-v4-visual") || qs(".hero-visual");
     const stage = qs("[data-gaze-layer='character']") || qs(".character-v4") || qs(".hero-stage");
-    const portrait = qs(".portrait-dock img");
+
     if (!visual || !stage || !window.matchMedia) return;
     const area = qs(".hero-v4") || visual;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -584,7 +385,6 @@
     const followers = [
       { el: stage, varX: "--hero-pointer-x", varY: "--hero-pointer-y", ampX: 3.5, ampY: 2.5 }
     ];
-    if (portrait) followers.push({ el: portrait, varX: "--portrait-pointer-x", varY: "--portrait-pointer-y", ampX: 2, ampY: 1.4 });
     let frame = 0;
     let targetX = 0;
     let targetY = 0;
@@ -859,7 +659,7 @@
       mode = next;
       root.dataset.orbitalMode = next;
       toggle.setAttribute("aria-expanded", String(next === "journey"));
-      toggle.textContent = next === "journey" ? copy("orbitalExit") : copy("orbitalEnter");
+      qs("[data-scene-label]", toggle).textContent = next === "journey" ? copy("orbitalExit") : copy("orbitalEnter");
       window.clearTimeout(collapseTimer);
       if (next === "journey") {
         journey.hidden = false;
@@ -983,7 +783,7 @@
     });
 
     orbitalCopyRefresh = () => {
-      toggle.textContent = mode === "journey" ? copy("orbitalExit") : copy("orbitalEnter");
+      qs("[data-scene-label]", toggle).textContent = mode === "journey" ? copy("orbitalExit") : copy("orbitalEnter");
       journey.setAttribute("aria-label", copy("orbitalAnchorsLabel"));
       anchorsBox.setAttribute("aria-label", copy("orbitalAnchorsLabel"));
       anchors.forEach((anchor) => {
@@ -1039,8 +839,16 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    renderLocalizedHome();
-    renderSimpleCards("[data-honor-list]", content.honors, "honor-card", (honor) => `<h3>${honor.title}</h3><p>${honor.detail}</p>`);
-    renderCellSamDetail(); renderCellSamAgentSystem(); bindMobileNav(); bindLanguageControl(); bindImageFallbacks(); bindContactDialog(); bindHeroParallax(); bindOrbitalJourney(); bindJourneyNav(); loadAnalytics();
+    bindMobileNav();
+    if (qs("[data-language-control]")) {
+      renderLocalizedHome();
+      bindLanguageControl();
+      bindImageFallbacks();
+      bindContactDialog();
+      bindHeroParallax();
+      bindOrbitalJourney();
+      bindJourneyNav();
+    }
+    loadAnalytics();
   });
 })();

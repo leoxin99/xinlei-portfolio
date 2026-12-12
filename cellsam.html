@@ -1,126 +1,86 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-language="zh">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>CellSAM 项目详情 | Xin Lei / 雷鑫</title>
-    <meta
-      name="description"
-      content="CellSAM 项目详情：展示面向 hiPSC-CM 全细胞实例分割的问题拆解、候选生成、统一评估与 Agent 辅助科研工作流。"
-    >
+    <title>CellSAM 心肌细胞分割 | IEEE BIBM 2026</title>
+    <meta name="description" content="雷鑫在莱顿大学的硕士研究。相关论文获 IEEE BIBM 2026 录用，第一作者 Xin Lei，合作者 Lu Cao。">
     <link rel="canonical" href="https://xinlei99.com/cellsam.html">
     <meta property="og:type" content="article">
-    <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="CellSAM 项目详情｜雷鑫">
-    <meta property="og:description" content="从显微图像、候选生成、CellSAM 分割到 Oracle/E2E 评估和 Agent 审计。">
-    <meta property="og:url" content="https://xinlei99.com/cellsam.html">
-    <meta property="og:image" content="https://xinlei99.com/assets/og-card.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/favicon-512.png">
-    <link rel="stylesheet" href="assets/site.css">
+    <meta property="og:title" content="CellSAM · IEEE BIBM 2026 | Xin Lei">
+    <meta property="og:description" content="Biology-Prior Prompt Generation and Decoder Adaptation for hiPSC-CM Instance Segmentation">
+    <meta property="og:image" content="https://xinlei99.com/assets/cellsam-preview.webp">
+    <link rel="icon" href="assets/favicon-32.png">
+    <link rel="stylesheet" href="assets/journal.css?v=1213">
   </head>
-  <body>
-    <div class="site-shell">
+  <body data-paper>
       <header class="site-header">
-        <div class="nav-wrap">
-          <a class="brand" href="index.html" aria-label="Back to homepage">
-            <span class="brand-mark">XL</span>
-            <span>Xin Lei</span>
-          </a>
-          <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="site-navigation" data-nav-toggle>
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <nav class="nav-menu" id="site-navigation" aria-label="主导航" data-nav-menu data-open="false">
-            <a href="index.html#projects">代表项目</a>
-            <a href="index.html#experience">实践经历</a>
-            <a href="index.html#education">教育</a>
-            <a href="index.html#contact">联系</a>
+        <div class="container nav-wrap">
+          <a class="brand" href="index.html" data-copy-aria="brandAria" aria-label="雷鑫首页"><svg class="icon compass" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+</svg> Leo <span data-profile-name-corner>雷鑫</span></a>
+          <nav id="site-navigation" data-nav-menu  data-copy-aria="navLabel" aria-label="主导航">
+            <a href="index.html#projects" data-journey-section="projects" data-copy="navProjects">作品</a>
+            <a href="index.html#system" data-journey-section="system" data-copy="navSystem">工具</a>
+            <a href="index.html#about" data-journey-section="about" data-copy="navAbout">关于</a>
+            <a href="index.html#contact" data-journey-section="contact" data-copy="navContact">联系</a>
           </nav>
+          <div class="languages" role="group" aria-label="语言" data-language-control>
+            <button type="button" data-language-option="zh" aria-pressed="true">中</button>
+            <button type="button" data-language-option="en" aria-pressed="false">EN</button>
+          </div>
+          <button class="nav-toggle" data-nav-toggle data-copy-aria="menu" type="button" aria-label="菜单" aria-expanded="false" aria-controls="site-navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg></button>
         </div>
       </header>
-
-      <main>
-        <section class="detail-hero">
-          <div class="container">
-            <p class="eyebrow">Project Case Study</p>
-            <h1 data-cellsam-title>CellSAM：面向 hiPSC-CM 生物影像的实例分割项目</h1>
-            <p data-cellsam-intro>
-              这个项目展示的是如何把科研问题拆解为模型适配、训练调优、自动候选生成、推理评估和 Agent 辅助科研工作流。
-            </p>
-            <div class="detail-actions">
-              <a class="button button-primary" href="index.html#projects">返回项目列表</a>
-              <a class="button" href="index.html#contact">联系我</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="section section-alt">
-          <div class="container detail-shell">
-            <div class="detail-sections" data-cellsam-sections></div>
-            <aside class="detail-aside">
-              <h2>技术栈与关键词</h2>
-              <div data-cellsam-stack></div>
-            </aside>
-          </div>
-        </section>
-
-        <section class="section" id="agent-workflow">
-          <div class="container">
-            <div class="section-head">
-              <p class="eyebrow" data-cellsam-agent-eyebrow>Agent-assisted Research System</p>
-              <h2 data-cellsam-agent-title>Agent 辅助科研工作流</h2>
-              <p data-cellsam-agent-summary></p>
-            </div>
-
-            <div class="workflow-strip" data-cellsam-workflow></div>
-
-            <div class="agent-system-layout">
-              <div>
-                <div class="section-mini-head">
-                  <p class="eyebrow">Multi-agent Roles</p>
-                  <h3>角色分工</h3>
-                </div>
-                <div class="agent-role-grid" data-cellsam-agent-roles></div>
-              </div>
-
-              <aside class="resume-callout">
-                <p class="eyebrow">Resume Line</p>
-                <p data-cellsam-agent-resume></p>
-              </aside>
-            </div>
-
-            <div class="artifact-block">
-              <div class="section-mini-head">
-                <p class="eyebrow">Workflow Artifacts</p>
-                <h3>过程产物</h3>
-              </div>
-              <div class="artifact-grid" data-cellsam-artifacts></div>
-            </div>
-
-            <div class="why-panel">
-              <div>
-                <p class="eyebrow">Why It Matters</p>
-                <h3>这套 workflow 展示的能力</h3>
-              </div>
-              <ul class="check-list" data-cellsam-why></ul>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <div class="container">
-          <span>© 2026 Xin Lei</span>
-          <a href="index.html">返回首页</a>
+    <main class="container paper">
+      <a class="back" href="index.html#projects"><svg class="icon arrow-left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg><span lang="zh-CN">返回作品</span><span lang="en">Back to work</span></a>
+      <article>
+        <p class="kicker">Leiden University · <span lang="zh-CN">人工智能硕士论文</span><span lang="en">MSc thesis in Artificial Intelligence</span></p>
+        <h1 data-paper-title>CellSAM</h1>
+        <p class="paper-lead"><span lang="zh-CN">心肌细胞紧紧挨在一起时，怎样看清每个细胞的边界？</span><span lang="en">How do we find the boundary of each heart cell when neighboring cells touch?</span></p>
+        <div class="citation">
+          <p class="category">IEEE BIBM 2026 · <span lang="zh-CN">已录用</span><span lang="en">Accepted</span> · B2378</p>
+          <h2 lang="en">Biology-Prior Prompt Generation and Decoder Adaptation for hiPSC-CM Instance Segmentation</h2>
+          <p><strong>Xin Lei</strong><span lang="zh-CN">（第一作者）、</span><span lang="en"> (first author), </span>Lu Cao</p>
+          <a class="text-link" href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html#:~:text=B2378" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">查看官方录用名单</span><span lang="en">Official acceptance list</span> <svg class="icon arrow-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a>
         </div>
-      </footer>
-    </div>
-
+        <div class="research">
+          <img src="assets/cellsam-preview.webp" alt="CellSAM · Brightfield / DAPI / α-Actinin2">
+          <div>
+            <h2><span lang="zh-CN">从细胞位置到轮廓</span><span lang="en">From location to outline</span></h2>
+            <p><span lang="zh-CN">我的硕士课题研究人诱导多能干细胞来源的心肌细胞（hiPSC-CM）。在显微图像里，它们形状各异，边缘模糊。两个细胞靠在一起时，模型很容易把它们看成一个。</span><span lang="en">My thesis focused on cardiomyocytes derived from human induced pluripotent stem cells (hiPSC-CMs). Their shapes vary and their boundaries can be faint, so a model can mistake two adjacent cells for one.</span></p>
+            <p><span lang="zh-CN">我把这个问题拆成两步。先看给定正确位置时，CellSAM 能否画准轮廓。再让模型自己寻找细胞，观察定位误差对最终结果的影响。</span><span lang="en">I tested CellSAM first with the correct cell locations supplied, then with automatically detected locations. This let me see how localization errors affected the final outlines.</span></p>
+          </div>
+        </div>
+        <h2><span lang="zh-CN">位置已知时，分割更准确</span><span lang="en">Knowing the location made a difference</span></h2>
+        <div class="scores">
+          <div><strong>0.691</strong> PQ<p><span lang="zh-CN">给定真实标注框</span><span lang="en">Ground-truth boxes supplied</span></p></div>
+          <div><strong>0.417</strong> PQ<p><span lang="zh-CN">全自动定位与分割</span><span lang="en">Automatic detection and segmentation</span></p></div>
+        </div>
+        <p><span lang="zh-CN">两项结果来自留出的测试集。PQ（全景质量）同时衡量细胞是否被正确识别、轮廓与标注是否吻合。给定标注框的结果反映了定位准确时的表现，全自动场景还需要考虑漏检和误检。</span><span lang="en">Both results are from the held-out test set. Panoptic quality (PQ) reflects both recognition and mask overlap. With supplied boxes, the model already knows where to look. The automatic system also has to contend with missed and incorrect detections.</span></p>
+        <h2 id="agent-workflow"><span lang="zh-CN">我怎样核对实验</span><span lang="en">How I checked the results</span></h2>
+        <p><span lang="zh-CN">我用 AI 助手整理实验配置和评估记录，再逐项核对数据划分、定位条件和指标定义。这样，写论文时就能追溯每个数字对应的实验。</span><span lang="en">I used AI assistants to organize configurations and evaluation records, then checked the data splits, localization conditions and metric definitions so I could trace each number back to an experiment.</span></p>
+        <a class="back" href="index.html#contact"><span lang="zh-CN">联系我</span><span lang="en">Get in touch</span> <svg class="icon chevron-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m9 18 6-6-6-6" />
+</svg></a>
+      </article>
+    </main>
     <script src="assets/config.js"></script>
-    <script src="assets/content.js"></script>
-    <script src="assets/site.js"></script>
+    <script src="assets/content.js?v=20261213"></script>
+    <script src="assets/site.js?v=20261213"></script>
   </body>
 </html>
