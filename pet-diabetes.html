@@ -3,86 +3,100 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>糖宠照护 | 产品案例 | Xin Lei / 雷鑫</title>
-    <meta name="description" content="糖宠照护产品案例：面向初次照护糖尿病犬猫的家长，提供本地记录、数据分析、复诊报告与明确的安全边界。">
+    <title data-en="Pet Diabetes Care · Xin Lei">糖宠照护 · 雷鑫</title>
+    <meta name="description" content="糖尿病犬猫日常记录与复诊沟通工具。记录血糖、进食、用药和日常观察，在浏览器内生成复诊材料。">
     <link rel="canonical" href="https://xinlei99.com/pet-diabetes.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="糖宠照护 Web MVP｜雷鑫">
-    <meta property="og:description" content="从用户问题、产品边界到 local-first Web MVP、自动测试和复诊报告。">
+    <meta property="og:title" content="糖宠照护 · 雷鑫">
+    <meta property="og:description" content="糖尿病犬猫日常记录与复诊沟通工具。记录血糖、进食、用药和日常观察，在浏览器内生成复诊材料。">
     <meta property="og:url" content="https://xinlei99.com/pet-diabetes.html">
-    <meta property="og:image" content="https://xinlei99.com/assets/pet-diabetes-preview.png">
+    <meta property="og:image" content="https://xinlei99.com/assets/studio/pet.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/favicon-512.png">
-    <link rel="stylesheet" href="assets/site.css">
+    <link rel="icon" type="image/png" href="assets/studio/logo.png">
+    <link rel="apple-touch-icon" href="assets/studio/logo.png">
+    <link rel="stylesheet" href="assets/studio.css?v=studio1">
+    <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
   </head>
-  <body>
-    <div class="site-shell">
-      <header class="site-header">
-        <div class="nav-wrap">
-          <a class="brand" href="index.html" aria-label="返回作品集首页"><span class="brand-mark">XL</span><span>Xin Lei</span></a>
-          <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="site-navigation" data-nav-toggle><span></span><span></span><span></span></button>
-          <nav class="nav-menu" id="site-navigation" aria-label="主导航" data-nav-menu data-open="false">
-            <a href="index.html#projects">代表项目</a>
-            <a href="#progress">产品进展</a>
-            <a href="#validation">验证证据</a>
-            <a href="index.html#contact">联系</a>
-          </nav>
+  <body id="top">
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="identity" href="index.html" aria-label="Xin Lei · Leo"><i class="monogram"></i>Xin Lei<span>雷鑫</span></a>
+        <nav id="nav" aria-label="主导航" data-en-aria="Main navigation">
+          <a href="index.html#research" data-en="Research">研究</a>
+          <a href="index.html#projects" data-en="Products">产品</a>
+          <a href="index.html#system" data-en="Tools">工具</a>
+          <a href="index.html#about" data-en="Journey">经历</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="lang" role="group" aria-label="Language">
+            <button data-lang="zh" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button><span>/</span>
+            <button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          </div>
+          <button class="ink-button" data-contact-open><span data-en="Contact">联系我</span><i data-icon="arrow-up-right"></i></button>
+          <button class="round menu" aria-controls="nav" aria-expanded="false" aria-label="菜单" data-en-aria="Menu"><i data-icon="menu"></i><i data-icon="x"></i></button>
         </div>
-      </header>
-
-      <main>
-        <section class="detail-hero">
-          <div class="container">
-            <p class="eyebrow">Product Case Study</p>
-            <h1>糖宠照护：从照护焦虑到可运行的记录闭环</h1>
-            <p>面向初次面对犬猫糖尿病、需要长期照护的宠物家长，用 local-first Web App 组织今日安排、已经发生的照护事实、趋势回顾和复诊沟通材料。</p>
-            <div class="detail-actions">
-              <a class="button button-primary" href="pet-diabetes-care-log/index.html">打开在线 Demo</a>
-              <a class="button" href="index.html#projects">返回项目列表</a>
+      </div>
+    </header>
+    <main>
+      <section class="pet-head">
+        <div class="wrap">
+          <a class="back line-link" href="index.html#projects"><i data-icon="arrow-left"></i><span data-en="Back to products">返回产品</span></a>
+          <div class="feature">
+            <div class="feature-text">
+              <div class="section-no"><span>01</span> PRODUCT DESIGN</div>
+              <h1 data-en="Pet Diabetes Care">糖宠照护</h1>
+              <h3 data-en="What happened between visits?">两次复诊之间，发生了什么？</h3>
+              <p data-en="A diary for dog and cat owners that turns everyday observations into a timeline for the vet.">我为照护糖尿病犬猫的家长做了一本日记，把平时零散的血糖、饮食和用药记录按时间排好，复诊时带给兽医。</p>
+              <a class="accent-button" href="pet-diabetes-care-log/index.html"><span data-en="Open the app">打开糖宠照护</span><i data-icon="arrow-up-right"></i></a>
             </div>
+            <img class="app-shot" src="assets/pet-diabetes-preview.png" alt="糖宠照护今日页" data-en-alt="Pet Diabetes Care daily dashboard">
           </div>
+        </div>
+      </section>
+      <article class="article">
+        <section id="progress">
+          <div class="section-no"><span>02</span> INTERACTION</div>
+          <h2 data-en="Keep plans and observations separate">把计划和实际记录分开</h2>
+          <p data-en="Scheduling a dose does not mean it was given. The dashboard keeps plans separate from what the owner confirms. Food, glucose, medication and symptoms go on a dated timeline for one pet at a time.">计划里有一条用药提醒，不代表这次用药已经完成。今日页把安排和已发生的事实分开，家长确认后才留下记录。每只宠物有自己的时间线，切换宠物时记录和报告一起切换。</p>
         </section>
-
-        <section class="section section-alt">
-          <div class="container">
-            <figure class="case-preview"><img src="assets/pet-diabetes-preview.png" alt="糖宠照护桌面端今日页"></figure>
-            <div class="case-facts">
-              <article><span>当前状态</span><strong>可运行 Web MVP</strong><p>已完成核心功能、测试、截图和 GitHub Pages 构建。</p></article>
-              <article><span>产品定位</span><strong>记录与沟通辅助</strong><p>产品整理照护事实与复诊材料，诊疗判断和治疗方案由执业兽医负责。</p></article>
-              <article><span>数据策略</span><strong>Local-first</strong><p>无账号和后端，记录保存在当前浏览器并支持 JSON 备份恢复。</p></article>
-            </div>
-          </div>
+        <section id="validation">
+          <div class="section-no"><span>03</span> REPORT</div>
+          <h2 data-en="Missing data is not a zero">没记的那一天，不能算成零</h2>
+          <p data-en="I designed 7, 30 and 90-day summaries to show coverage and incomplete fields. Mixed units stay separate. The owner can export CSV or print a report with the original entries and questions for the vet.">我把记录覆盖了多少天、哪些字段缺失放在趋势旁边。可以按 7、30 或 90 天回看，不同单位分开统计。复诊前，家长能导出 CSV，也能打印带有原始记录和问题的报告。</p>
         </section>
-
-        <section class="section" id="progress">
-          <div class="container">
-            <div class="section-head"><p class="eyebrow">Product Progress</p><h2>产品进展</h2><p>围绕犬猫多宠长期照护，已完成记录、分析、报告和本地数据可靠性闭环，并为资料审核、社区治理和微信小程序建立验证原型。</p></div>
-            <div class="progress-grid">
-              <article class="detail-section"><h2>01 犬猫记录闭环</h2><p>支持犬猫多宠建档与切换，所有计划、记录、趋势、分析和报告按宠物隔离；治疗只记录用户确认已经执行的事实。</p></article>
-              <article class="detail-section"><h2>02 分析与报告</h2><p>支持 7/30/90 天记录覆盖、类型/时段分布、字段完整性、单位一致性和按单位描述性统计，并可导出 CSV；复诊报告聚焦原始记录、趋势和用户问题。</p></article>
-              <article class="detail-section"><h2>03 数据可靠性</h2><p>使用版本化数据 schema、引用与重复 ID 检查和本地存储。旧数据先校验再迁移，新旧存储键分离并保留回滚入口。</p></article>
-              <article class="detail-section"><h2>04 资料与社区原型</h2><p>资料通过来源、审核人与复审日期共同管理；社区内容采用发布前审核。资料与社区模块和本地照护记录保持数据隔离。</p></article>
-            </div>
-          </div>
+        <section>
+          <div class="section-no"><span>04</span> ENGINEERING</div>
+          <h2 data-en="Why a local-first app?">为什么把记录留在本地？</h2>
+          <p data-en="There is no account to create or server to send health records to. Clearing the browser can erase the data, so I added JSON backup and restore, with schema checks and duplicate detection. The app organizes observations; treatment decisions stay with the veterinarian.">不需要注册账号，也不需要上传健康数据。但清理浏览器可能丢失记录，所以我加入 JSON 备份和恢复，导入前先检查格式和重复记录。产品只整理事实，诊疗决定由兽医负责。</p>
+          <p class="stack">React · TypeScript · Vite · Zod · Chart.js</p>
+          <a class="accent-button" href="pet-diabetes-care-log/index.html"><span data-en="Open the app">开始记录</span><i data-icon="arrow-up-right"></i></a>
         </section>
-
-        <section class="section section-alt" id="validation">
-          <div class="container detail-shell">
-            <div class="detail-sections">
-              <article class="detail-section"><h2>验证证据</h2><ul class="check-list"><li>Vitest：7 个文件、26 个单元测试通过</li><li>Playwright：5 个场景在 375px、768px、1440px 共执行 15 次并通过</li><li>Web 生产依赖审计为 0 漏洞，安全文案扫描、ESLint 和生产构建通过</li><li>Taro 小程序 TypeScript 检查与微信端编译通过</li><li>小程序版本以依赖安全问题修复和真机复测为发布前置条件</li></ul></article>
-              <article class="detail-section"><h2>下一阶段</h2><p>下一步先完成犬猫家长的真实任务测试与兽医字段审核，再依据表单负担、数据理解和安全反馈决定猫专属字段、正式资料和社区邀请测试是否进入发布。</p></article>
-            </div>
-            <aside class="detail-aside"><h2>技术栈</h2><ul class="tag-list"><li>React</li><li>TypeScript</li><li>Vite</li><li>Zod</li><li>Chart.js</li><li>Vitest</li><li>Playwright</li><li>GitHub Pages</li></ul><a class="button button-primary case-cta" href="pet-diabetes-care-log/index.html">体验产品</a></aside>
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer"><div class="container"><span>© 2026 Xin Lei</span><a href="index.html">返回首页</a></div></footer>
-    </div>
+      </article>
+    </main>
+    <footer id="contact">
+      <div class="wrap foot-row">
+        <div><h2 data-en="Get in touch">联系我</h2><a href="https://github.com/leoxin99" target="_blank" rel="noopener">github.com/leoxin99 <i data-icon="arrow-up-right"></i></a></div>
+        <button class="email copy" data-copy="leixin.lx99@gmail.com">leixin.lx99@gmail.com <i data-icon="copy"></i></button>
+        <a href="#top" class="round up" aria-label="回到顶部" data-en-aria="Back to top"><i data-icon="arrow-up"></i></a>
+      </div>
+    </footer>
+    <dialog class="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div class="contact-head">
+          <h2 id="contact-title" data-en="Get in touch">联系我</h2>
+          <button class="round" data-close aria-label="关闭" data-en-aria="Close" autofocus><i data-icon="x"></i></button>
+        </div>
+        <div class="contact-item"><div><small data-en="WeChat">微信</small>18957124638</div><button class="round copy" data-copy="18957124638" aria-label="复制微信" data-en-aria="Copy WeChat"><i data-icon="copy"></i></button></div>
+        <div class="contact-item"><div><small data-en="Email">邮箱</small>leixin.lx99@gmail.com</div><button class="round copy" data-copy="leixin.lx99@gmail.com" aria-label="复制邮箱" data-en-aria="Copy email"><i data-icon="copy"></i></button></div>
+        <div class="contact-item"><div><small>GitHub</small>github.com/leoxin99</div><a href="https://github.com/leoxin99" target="_blank" rel="noopener" class="round" aria-label="GitHub"><i data-icon="arrow-up-right"></i></a></div>
+        <div role="status"></div>
+      </div>
+    </dialog>
+    <div class="toast" role="status"></div>
     <script src="assets/config.js"></script>
-    <script src="assets/content.js"></script>
-    <script src="assets/site.js"></script>
+    <script src="assets/studio/icons.js"></script>
+    <script src="assets/content.js?v=studio1"></script>
+    <script src="assets/site.js?v=studio1"></script>
   </body>
 </html>

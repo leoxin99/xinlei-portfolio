@@ -1,213 +1,227 @@
 <!doctype html>
-<html lang="zh-CN" data-language="zh">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Leo 雷鑫｜作品与研究</title>
-    <meta name="description" content="雷鑫的作品与研究，包括问山河、糖宠照护和获 IEEE BIBM 2026 录用的心肌细胞分割论文。">
+    <title data-en="Xin Lei · Research & Products">雷鑫 Xin Lei · 研究与产品</title>
+    <meta name="description" content="雷鑫，莱顿大学人工智能硕士。IEEE BIBM 2026 第一作者论文、问山河、糖宠照护与我的开发工具。">
     <link rel="canonical" href="https://xinlei99.com/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:title" content="Leo 雷鑫｜作品与研究">
-    <meta property="og:description" content="问山河、糖宠照护与心肌细胞分割研究。第一作者论文获 IEEE BIBM 2026 录用。">
+    <meta property="og:title" content="雷鑫 Xin Lei · 研究与产品">
+    <meta property="og:description" content="雷鑫，莱顿大学人工智能硕士。IEEE BIBM 2026 第一作者论文、问山河、糖宠照护与我的开发工具。">
     <meta property="og:url" content="https://xinlei99.com/">
-    <meta property="og:image" content="https://xinlei99.com/assets/og-card.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="雷鑫的个人网站，展示问山河、CellSAM 与糖宠照护项目">
+    <meta property="og:image" content="https://xinlei99.com/assets/studio/cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-    <link rel="apple-touch-icon" href="assets/favicon-512.png">
-    <link rel="stylesheet" href="assets/journal.css?v=1213">
+    <link rel="icon" type="image/png" href="assets/studio/logo.png">
+    <link rel="apple-touch-icon" href="assets/studio/logo.png">
+    <link rel="stylesheet" href="assets/studio.css?v=studio1">
+    <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "雷鑫",
-        "alternateName": "Xin Lei",
-        "url": "https://xinlei99.com/",
-        "image": "https://xinlei99.com/assets/profile.jpg",
-        "email": "mailto:leixin.lx99@gmail.com",
-        "sameAs": ["https://github.com/leoxin99"],
-        "knowsAbout": ["AI systems", "product thinking", "computer vision", "agent-assisted workflows", "web delivery"]
-      }
+      {"@context":"https://schema.org","@type":"Person","name":"雷鑫","alternateName":["Xin Lei","Leo"],"url":"https://xinlei99.com/","image":"https://xinlei99.com/assets/profile.jpg","alumniOf":["Leiden University","Beijing Language and Culture University"],"sameAs":["https://github.com/leoxin99"],"knowsAbout":["Computer vision","AI products","Microscopy image analysis"]}
     </script>
   </head>
-  <body class="home-page" id="top">
-    <div class="site-shell">
-      <header class="site-header">
-        <div class="container nav-wrap">
-          <a class="brand" href="index.html" data-copy-aria="brandAria" aria-label="雷鑫首页"><svg class="icon compass" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="12" cy="12" r="10" />
-  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
-</svg> Leo <span data-profile-name-corner>雷鑫</span></a>
-          <nav id="site-navigation" data-nav-menu data-journey-nav data-copy-aria="navLabel" aria-label="主导航">
-            <a href="#projects" data-journey-section="projects" data-copy="navProjects">作品</a>
-            <a href="#system" data-journey-section="system" data-copy="navSystem">工具</a>
-            <a href="#about" data-journey-section="about" data-copy="navAbout">关于</a>
-            <a href="#contact" data-journey-section="contact" data-copy="navContact">联系</a>
-          </nav>
-          <div class="languages" role="group" aria-label="语言" data-language-control>
-            <button type="button" data-language-option="zh" aria-pressed="true">中</button>
-            <button type="button" data-language-option="en" aria-pressed="false">EN</button>
+  <body id="top">
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="identity" href="#top" aria-label="Xin Lei · Leo"><i class="monogram"></i>Xin Lei<span>雷鑫</span></a>
+        <nav id="nav" aria-label="主导航" data-en-aria="Main navigation">
+          <a href="#research" data-en="Research">研究</a>
+          <a href="#projects" data-en="Products">产品</a>
+          <a href="#system" data-en="Tools">工具</a>
+          <a href="#about" data-en="Journey">经历</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="lang" role="group" aria-label="Language">
+            <button data-lang="zh" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button><span>/</span>
+            <button data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
           </div>
-          <button class="nav-toggle" data-nav-toggle data-copy-aria="menu" type="button" aria-label="菜单" aria-expanded="false" aria-controls="site-navigation"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 5h16" />
-  <path d="M4 12h16" />
-  <path d="M4 19h16" />
-</svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M18 6 6 18" />
-  <path d="m6 6 12 12" />
-</svg></button>
+          <button class="ink-button" data-contact-open><span data-en="Contact">联系我</span><i data-icon="arrow-up-right"></i></button>
+          <button class="round menu" aria-controls="nav" aria-expanded="false" aria-label="菜单" data-en-aria="Menu"><i data-icon="menu"></i><i data-icon="x"></i></button>
         </div>
-      </header>
-      <main>
-        <section class="hero-v4" aria-labelledby="hero-title">
-          <img class="coast" src="assets/hero/coast.webp" fetchpriority="high" alt="">
-          <div class="container hero-grid">
-            <img class="portrait" src="assets/hero/portrait.webp" alt="雷鑫" data-profile-avatar width="80" height="100">
-            <div class="intro">
-              <p class="kicker"><svg class="icon map-pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-  <circle cx="12" cy="10" r="3" />
-</svg><span data-copy="heroEyebrow">北京 · BEIJING</span></p>
-              <h1 id="hero-title">Leo<span>.</span></h1>
-              <p class="signature" data-copy="heroCharacterCaption">时刻在路上的探险家</p>
-              <p class="statement" data-profile-statement>我用 AI 做旅行和生活里的小工具，也研究如何让计算机看清心肌细胞。</p>
-              <div class="actions">
-                <a class="primary" href="#projects"><span data-copy="heroPrimary">看作品</span><svg class="icon arrow-down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M12 5v14" />
-  <path d="m19 12-7 7-7-7" />
-</svg></a>
-                <a href="#about"><span data-copy="heroSecondary">关于我</span><svg class="icon chevron-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="m9 18 6-6-6-6" />
-</svg></a>
-              </div>
-              <a href="cellsam.html" class="paper-link"><svg class="icon file-text" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M10 9H8" />
-  <path d="M16 13H8" />
-  <path d="M16 17H8" />
-</svg><span data-copy="paperNews">第一作者论文获 IEEE BIBM 2026 录用</span><svg class="icon arrow-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a>
+      </div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="hero-title">
+        <div class="wrap intro-grid">
+          <div class="intro-copy">
+            <p class="kick"><i></i> AI RESEARCH &amp; PRODUCT</p>
+            <h1 id="hero-title">Leo<span>.</span><strong data-en="Xin Lei">雷鑫</strong></h1>
+            <p class="lead" data-en="I study computer vision and build tools for everyday life.">做计算机视觉研究，<br>也做日常用得上的产品。</p>
+            <p class="blurb" data-en="MSc in AI from Leiden University. I research heart cell segmentation and build tools for travelers and pet owners.">莱顿大学人工智能硕士。研究心肌细胞分割，也为旅行者和养宠人做工具。</p>
+            <a class="headline-news" href="cellsam.html"><i data-icon="file-check-2"></i><span data-en="IEEE BIBM 2026 · First-author paper accepted">IEEE BIBM 2026 · 第一作者论文录用</span><i data-icon="arrow-up-right"></i></a>
+            <div class="hero-actions">
+              <a class="accent-button" href="#research"><i data-icon="microscope"></i><span data-en="Research">探索研究</span><i data-icon="arrow-down"></i></a>
+              <a class="line-link" href="#projects"><span data-en="Products">体验产品</span><i data-icon="arrow-down-right"></i></a>
             </div>
-            <div class="stage" data-orbital-root data-orbital-mode="solo" data-gaze-root>
-              <div class="orbital" data-orbital>
-                <figure class="character-v4" data-orbital-solo data-gaze-layer="character">
-                  <img src="assets/hero/character-lulu-v5.webp" alt="Leo 和露露" data-character-image width="1023" height="1537" fetchpriority="high">
-                </figure>
-                <div class="orbital-journey" id="orbital-journey" data-orbital-journey role="group" aria-label="旅程锚点" hidden>
-                    <div class="orbital-scenes is-loading" data-orbital-scenes aria-hidden="true"></div>
-                    <div class="orbital-compass" data-orbital-compass aria-hidden="true"></div>
-                    <div class="orbital-anchors" data-orbital-anchors role="group"></div>
-                  </div>
-                  <p class="orbital-status" data-orbital-status aria-live="polite"></p>
-                <div class="orbital-actions" data-orbital-actions>
-                  <button type="button" data-orbital-toggle aria-expanded="false" aria-controls="orbital-journey"><svg class="icon rotate-3d" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="m15.194 13.707 3.814 1.86-1.86 3.814" />
-  <path d="M16.472 7.528A5 10 0 1 0 13 21.798" />
-  <path d="M21.798 11A10 5 0 1 0 19 15.57" />
-</svg><span data-scene-label>探索旅程</span></button>
+          </div>
+          <div class="world">
+            <div class="world-controls">
+              <button class="round" data-music aria-label="背景音乐 · Canal, 06:40" data-en-aria="Music · Canal, 06:40" aria-pressed="false"><i data-icon="volume-x"></i><i data-icon="volume-2"></i></button>
+              <button class="round" data-render aria-label="启动 3D" data-en-aria="Start 3D"><i data-icon="box"></i></button>
+              <button class="round" data-reset aria-label="重置视角" data-en-aria="Reset view" hidden><i data-icon="rotate-ccw"></i></button>
+              <button class="round" data-expand aria-label="全屏场景" data-en-aria="Full screen scene" aria-pressed="false"><i data-icon="maximize"></i><i data-icon="minimize"></i></button>
+            </div>
+            <audio loop preload="none" data-track="assets/studio/canal.mp3"></audio>
+            <div class="scene" tabindex="0" role="group" aria-label="Leo 和露露的 3D 工作室" data-en-aria="Leo and Lulu’s 3D studio" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home">
+              <img src="assets/studio/lab.webp" alt="Leo 和露露在研究室" width="1152" height="912" fetchpriority="high">
+            </div>
+            <div class="world-caption">
+              <span class="place" aria-live="polite"></span>
+              <p class="world-story"></p>
+              <div class="stops" role="group" aria-label="经历时间轴" data-en-aria="Career timeline"></div>
+            </div>
+          </div>
+          <img class="photo" src="assets/hero/portrait.webp" alt="雷鑫 · Xin Lei" width="60" height="75">
+        </div>
+      </section>
+
+      <section id="research" class="night">
+        <div class="wrap feature">
+          <div class="feature-text">
+            <div class="section-no"><span>01</span> RESEARCH</div>
+            <div class="pub"><i data-icon="file-check-2"></i>IEEE BIBM 2026 <span data-en="Accepted · First author">已录用 · 第一作者</span></div>
+            <h2>CellSAM</h2>
+            <h3 data-en="Where does one heart cell end and the next begin?">两颗心肌细胞紧挨着，边界在哪？</h3>
+            <p data-en="I adapted CellSAM to read three microscopy channels. Testing with and without labeled positions revealed where cells went missing.">我用明场、心肌结构和细胞核三路图像改进模型。再把“找到细胞”和“画出轮廓”拆开测试，看看细胞是在哪一步被漏掉的。</p>
+            <div class="research-actions">
+              <a class="accent-button" href="cellsam.html"><span data-en="Read the study">查看研究详情</span><i data-icon="arrow-up-right"></i></a>
+              <a class="line-link" href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html#:~:text=B2378" target="_blank" rel="noopener"><span data-en="Acceptance list">录用名单</span><i data-icon="arrow-up-right"></i></a>
+            </div>
+          </div>
+          <figure class="viewer" data-viewer>
+            <div class="viewer-top">
+              <div role="group" class="regime" aria-label="实验条件" data-en-aria="Experimental setup">
+                <button data-setup="oracle" data-en="Given boxes" aria-pressed="true">给定标注框</button>
+                <button data-setup="e2e" data-en="Automatic" aria-pressed="false">全自动</button>
+              </div>
+              <div class="counter"><button aria-label="上一视野" data-en-aria="Previous field" data-step="-1"><i data-icon="chevron-left"></i></button><span>01 / 03</span><button aria-label="下一视野" data-en-aria="Next field" data-step="1"><i data-icon="chevron-right"></i></button></div>
+            </div>
+            <div class="slideview">
+              <img data-base src="assets/studio/oracle-0-0.webp" loading="lazy" alt="明场显微图">
+              <img data-mask src="assets/studio/oracle-0-2.webp" loading="lazy" alt="三通道模型结果">
+              <span class="divider"><i data-icon="chevrons-left-right"></i></span>
+              <input type="range" min="0" max="100" value="43" aria-label="对照分界线" data-en-aria="Comparison divider">
+              <span class="image-label"></span><span class="image-label right"></span>
+            </div>
+            <figcaption>
+              <div class="options" role="group" aria-label="左侧对照图" data-en-aria="Reference image">
+                <button data-compare="0" aria-pressed="true" data-en="Input">原图</button>
+                <button data-compare="1" aria-pressed="false" data-en="Labels">人工标注</button>
+                <button data-compare="3" aria-pressed="false" data-en="Baseline">原版模型</button>
+              </div>
+              <span class="metric"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="projects" class="wrap band">
+        <div class="section-no"><span>02</span> PRODUCTS</div>
+        <h2 data-en="Products">产品实践</h2>
+        <div class="products">
+          <article>
+            <div class="travel sandbox">
+              <div class="fan" aria-hidden="true">
+                <div class="card-peek"><img loading="lazy" src="assets/studio/zhangye.webp" alt=""></div>
+                <div class="card-peek"><img loading="lazy" src="assets/studio/mogao.webp" alt=""></div>
+                <div class="destination">
+                  <img loading="lazy" src="assets/studio/mt-siguniang.webp" alt="">
+                  <div><span data-region></span><strong data-destination></strong></div>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section section-projects section-v4" id="projects">
-          <div class="container">
-            <div class="section-head">
-              <p class="eyebrow" data-copy="projectsEyebrow">SELECTED WORK</p>
-              <h2 data-copy="projectsTitle">精选作品</h2>
-
-            </div>
-            <div class="project-grid project-grid-featured" data-project-list data-category="featured"></div>
-          </div>
-        </section>
-
-        <section class="section section-system section-v4" id="system">
-          <div class="container">
-            <div class="section-head section-head-v4">
-              <p class="eyebrow" data-copy="systemEyebrow">SKILLS / WORKING SYSTEM</p>
-              <h2 data-copy="systemTitle">随身工具</h2>
-
-            </div>
-            <div class="skills-grid" data-skill-list></div>
-            <div class="workbench-feature">
-              <figure class="workbench-shot">
-                <img src="assets/workbench-home.webp?v=20260814-taskboard" alt="个人工作台任务面板，展示待执行、设计、执行、验收与完成任务" loading="lazy" decoding="async" width="1600" height="800">
-              </figure>
-              <div class="workbench-copy">
-                <p class="about-label" data-copy="workbenchLabel">Personal AI Workbench</p>
-                <h3 data-copy="workbenchTitle">个人工作台</h3>
-                <p data-copy="workbenchBody">工作台把前沿信息收集、项目同步、知识沉淀和人工审核连接起来，方便我从发现问题走到做出可用产物。</p>
+              <div class="demo-bar">
+                <button data-draw><i data-icon="shuffle"></i><span data-en="Draw a place">摇一签</span></button>
+                <button data-collect aria-pressed="false"><i data-icon="bookmark"></i><span data-en="Save">收卡</span><small>0/4</small></button>
               </div>
+              <p class="visually-hidden" role="status"></p>
             </div>
-          </div>
-        </section>
-
-        <section class="section section-about section-v4" id="about">
-          <div class="container">
-            <div class="section-head section-head-v4">
-              <p class="eyebrow" data-copy="aboutEyebrow">ABOUT</p>
-              <h2 data-copy="aboutTitle">经历与背景</h2>
-
+            <h3 data-en="Wenshanhe">问山河</h3>
+            <p data-en="Draw a destination before making a plan. Save the places you like as illustrated cards, then use the travel notebook to build an itinerary.">还没想好去哪儿？摇出一个目的地，先收下喜欢的山河卡，等决定出发，再用随行簿安排行程。</p>
+            <div class="links">
+              <a class="line-link" href="https://wenshanhe.xinlei99.com/" target="_blank" rel="noopener"><span data-en="Open Wenshanhe">打开问山河</span><i data-icon="arrow-up-right"></i></a>
+              <a href="https://leoxin99.github.io/PixelTravelMap/dist/italy_france_switzerland_demo.html" target="_blank" rel="noopener" data-en="Sample itinerary">路线示例</a>
+              <a href="https://github.com/leoxin99/PixelTravelMap" target="_blank" rel="noopener" data-en="Planner code">行程助手源码</a>
             </div>
-            <div class="about-layout-v4">
-              <div class="about-column-v4">
-                <p class="about-label" data-copy="experienceLabel">Experience</p>
-                <div class="experience-grid" data-experience-list></div>
+          </article>
+          <article>
+            <div class="diary sandbox">
+              <div class="notebook">
+                <div class="page-title"><i data-icon="paw-print"></i><strong data-en="Pet diary">照护日记</strong><small data-en="Example · 7 days">示例 · 7 天</small></div>
+                <div class="entries">
+                  <p><time>08:00</time><i data-icon="utensils"></i><span data-en="Breakfast">早餐</span><b>42 g</b></p>
+                  <p><time>08:30</time><i data-icon="droplets"></i><span data-en="Glucose">血糖</span><b>9.2 mmol/L</b></p>
+                  <p><time>09:10</time><i data-icon="footprints"></i><span data-en="Walk">散步</span><b>15 min</b></p>
+                </div>
+                <div class="report" hidden>
+                  <div class="mini-bars" aria-hidden="true"></div>
+                  <p data-en="6 of 7 days logged · 1 gap">记录 6 天，缺 1 天</p>
+                  <small data-en="Entries per day · 17 in total">每日记录数，共 17 条</small>
+                </div>
               </div>
-              <div class="about-column-v4">
-                <p class="about-label" data-copy="educationLabel">Education</p>
-                <div class="education-grid" data-education-list></div>
+              <div class="demo-bar">
+                <button data-report aria-pressed="false"><i data-icon="chart-no-axes-column"></i><span data-en="Review week">看复诊摘要</span></button>
               </div>
+              <span class="visually-hidden" role="status"></span>
             </div>
-          </div>
-        </section>
+            <h3 data-en="Pet Diabetes Care">糖宠照护</h3>
+            <p data-en="Pet owners can log food, glucose and medication as they happen, then bring a timeline to the vet. Their records stay in the browser.">养宠人平时随手记下血糖、饮食和用药，复诊时可以带给医生一份按时间整理的记录。数据保存在自己的浏览器里。</p>
+            <div class="links">
+              <a class="line-link" href="pet-diabetes-care-log/index.html"><span data-en="Open the app">体验糖宠照护</span><i data-icon="arrow-up-right"></i></a>
+              <a href="pet-diabetes.html" data-en="Product decisions">产品设计思路</a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-        <section class="contact-band contact-band-v4" id="contact">
-          <div class="container contact-grid">
-            <div>
-              <p class="eyebrow">CONTACT</p>
-              <h2 data-copy="contactTitle">来聊聊吧</h2>
-              <p data-copy="contactBody">如果你想讨论 AI 如何连接生活与工作、如何把复杂问题做成可用原型，欢迎联系。</p>
-            </div>
-            <div class="contact-action">
-              <button class="primary contact-trigger" type="button" data-contact-open><span data-copy="contactOpen">联系我</span><svg class="icon mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-  <rect x="2" y="4" width="20" height="16" rx="2" />
-</svg></button>
-              <a href="#top" data-copy-aria="backTop"><svg class="icon arrow-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="m5 12 7-7 7 7" />
-  <path d="M12 19V5" />
-</svg></a>
-              <p class="contact-status" data-contact-status aria-live="polite"></p>
-            </div>
+      <section id="system" class="tools band">
+        <div class="wrap divided">
+          <div>
+            <div class="section-no"><span>03</span> TOOLKIT</div>
+            <h2 data-en="My toolkit">工具与工作台</h2>
+            <button class="workbench" aria-label="放大个人工作台截图" data-en-aria="Enlarge my workbench">
+              <img loading="lazy" src="assets/workbench-home.webp" alt="个人工作台 · 任务面板" data-en-alt="Personal workbench · Task board">
+              <i data-icon="expand"></i>
+            </button>
+            <p data-en="My workbench brings tasks from different AI conversations into one queue. I track the next step and verify the work myself.">不同 AI 对话里产生的任务，我都放进个人工作台，按优先级排队，逐项验收。</p>
           </div>
-        </section>
-
-        <dialog class="contact-dialog" data-contact-dialog aria-labelledby="contact-dialog-title">
-          <div class="contact-dialog-header">
-            <div>
-              <p class="eyebrow" data-copy="contactDialogEyebrow">CONTACT</p>
-              <h2 id="contact-dialog-title" data-copy="contactDialogTitle">联系我</h2>
-            </div>
-            <button class="dialog-close" type="button" data-contact-close data-copy-aria="dialogCloseLabel" aria-label="关闭联系弹层"><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M18 6 6 18" />
-  <path d="m6 6 12 12" />
-</svg></button>
-          </div>
-          <div class="contact-dialog-body" data-contact-items></div>
-          <p class="contact-dialog-status" data-contact-dialog-status aria-live="polite"></p>
+          <div class="skills"></div>
+        </div>
+        <dialog class="lightbox">
+          <button class="round" autofocus data-close aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+          <img loading="lazy" alt="个人工作台" data-en-alt="My workbench" src="assets/workbench-home.webp">
         </dialog>
-      </main>
-    </div>
+      </section>
+
+      <section id="about" class="band wrap divided">
+        <div><div class="section-no"><span>04</span> JOURNEY</div><h2 data-en="My path">学习与经历</h2></div>
+        <div class="experience"></div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap foot-row">
+        <div><h2 data-en="Get in touch">联系我</h2><a href="https://github.com/leoxin99" target="_blank" rel="noopener">github.com/leoxin99 <i data-icon="arrow-up-right"></i></a></div>
+        <button class="email copy" data-copy="leixin.lx99@gmail.com">leixin.lx99@gmail.com <i data-icon="copy"></i></button>
+        <a href="#top" class="round up" aria-label="回到顶部" data-en-aria="Back to top"><i data-icon="arrow-up"></i></a>
+      </div>
+    </footer>
+    <dialog class="contact" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div class="contact-head">
+          <h2 id="contact-title" data-en="Get in touch">联系我</h2>
+          <button class="round" data-close aria-label="关闭" data-en-aria="Close" autofocus><i data-icon="x"></i></button>
+        </div>
+        <div class="contact-item"><div><small data-en="WeChat">微信</small>18957124638</div><button class="round copy" data-copy="18957124638" aria-label="复制微信" data-en-aria="Copy WeChat"><i data-icon="copy"></i></button></div>
+        <div class="contact-item"><div><small data-en="Email">邮箱</small>leixin.lx99@gmail.com</div><button class="round copy" data-copy="leixin.lx99@gmail.com" aria-label="复制邮箱" data-en-aria="Copy email"><i data-icon="copy"></i></button></div>
+        <div class="contact-item"><div><small>GitHub</small>github.com/leoxin99</div><a href="https://github.com/leoxin99" target="_blank" rel="noopener" class="round" aria-label="GitHub"><i data-icon="arrow-up-right"></i></a></div>
+        <div role="status"></div>
+      </div>
+    </dialog>
+    <div class="toast" role="status"></div>
     <script src="assets/config.js"></script>
-    <script src="assets/content.js?v=20261213"></script>
-    <script src="assets/site.js?v=20261213"></script>
+    <script src="assets/studio/icons.js"></script>
+    <script src="assets/content.js?v=studio1"></script>
+    <script src="assets/site.js?v=studio1"></script>
+    <script src="assets/room.js?v=studio1"></script>
   </body>
 </html>

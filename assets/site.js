@@ -1,854 +1,414 @@
-(function () {
-  const content = window.PORTFOLIO_CONTENT;
-  if (!content) return;
-
-  const qs = (selector, root = document) => root.querySelector(selector);
-  const qsa = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const setText = (selector, value, root = document) => {
-    const el = qs(selector, root);
-    if (el && value) el.textContent = value;
-  };
-
-  const languageStorageKey = "portfolio-language";
-  const languageFromStorage = () => {
-    try {
-      return window.localStorage.getItem(languageStorageKey) === "en" ? "en" : "zh";
-    } catch (error) {
-      return document.documentElement.dataset.language === "en" ? "en" : "zh";
-    }
-  };
-  let currentLanguage = languageFromStorage();
-  let projectMotionCleanup = () => {};
-  let orbitalCopyRefresh = () => {};
-
-  const capitalize = (value) => value ? `${value.charAt(0).toUpperCase()}${value.slice(1)}` : value;
-  const localized = (entry, key, fallback = "") => {
-    if (!entry) return fallback;
-    if (currentLanguage === "en") return entry[`en${capitalize(key)}`] ?? entry[key] ?? fallback;
-    return entry[key] ?? fallback;
-  };
-  const localizedArray = (entry, key) => {
-    const value = localized(entry, key, []);
-    return Array.isArray(value) ? value : [];
-  };
-  const copy = (key) => (content.copy && content.copy[currentLanguage] && content.copy[currentLanguage][key]) || key;
-
-  function applyStaticCopy() {
-    qsa("[data-copy]").forEach((element) => {
-      const value = copy(element.dataset.copy);
-      if (value !== element.dataset.copy) element.textContent = value;
-    });
-    qsa("[data-copy-aria]").forEach((element) => {
-      const value = copy(element.dataset.copyAria);
-      if (value !== element.dataset.copyAria) element.setAttribute("aria-label", value);
-    });
-    const languageControl = qs("[data-language-control]");
-    if (languageControl) languageControl.setAttribute("aria-label", copy("languageGroupLabel"));
-    qsa("[data-language-option]").forEach((option) => {
-      option.setAttribute("aria-pressed", String(option.dataset.languageOption === currentLanguage));
-    });
-    document.documentElement.lang = currentLanguage === "en" ? "en" : "zh-CN";
-    document.documentElement.dataset.language = currentLanguage;
-    if (qs("[data-paper]")) return;
-    document.title = copy("pageTitle");
-    const description = qs('meta[name="description"]');
-    const ogTitle = qs('meta[property="og:title"]');
-    const ogDescription = qs('meta[property="og:description"]');
-    if (description) description.setAttribute("content", copy("pageDescription"));
-    if (ogTitle) ogTitle.setAttribute("content", copy("pageTitle"));
-    if (ogDescription) ogDescription.setAttribute("content", copy("ogDescription"));
-    const ogLocale = qs('meta[property="og:locale"]');
-    if (ogLocale) ogLocale.setAttribute("content", currentLanguage === "en" ? "en_US" : "zh_CN");
-  }
-
-  function isExternal(href) {
-    return /^https?:\/\//i.test(href || "");
-  }
-
-  function createLink(link) {
-    const anchor = document.createElement("a");
-    anchor.className = `text-link${link.primary ? " text-link-primary" : ""}`;
-    anchor.href = link.href;
-    anchor.textContent = link.label;
-    if (link.external || isExternal(link.href)) {
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-      anchor.classList.add("external-link");
-      const hint = document.createElement("span");
-      hint.className = "external-hint";
-      hint.setAttribute("aria-hidden", "true");
-      hint.textContent = "↗";
-      anchor.append(" ", hint);
-      anchor.setAttribute("aria-label", `${link.label}（${copy("externalHint")}）`);
-    }
-    return anchor;
-  }
-
-  function renderProfile() {
-    const profile = content.profile;
-    setText("[data-profile-name]", profile.cornerName || profile.name);
-    setText("[data-profile-name-corner]", profile.cornerName || profile.name);
-    setText("[data-profile-display-name]", profile.displayName || profile.name);
-    setText("[data-profile-statement]", currentLanguage === "en" ? profile.englishStatement : profile.statement);
-    setText("[data-profile-headline]", currentLanguage === "en" ? profile.englishHeadline : profile.headline);
-    setText("[data-profile-english]", profile.englishLine);
-    setText("[data-profile-location]", currentLanguage === "en" ? profile.englishLocation : profile.location);
-    setText("[data-profile-focus]", currentLanguage === "en" ? profile.englishFocus : profile.focus);
-    const avatar = qs("[data-profile-avatar]");
-    if (avatar) {
-      avatar.src = profile.avatar;
-      avatar.alt = copy("heroAvatarAlt");
+(() => {
+  'use strict';
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const { scenes, charts, skills, destinations } = window.PORTFOLIO_CONTENT;
+  const t = (zh, en) => document.documentElement.lang === 'en' ? en : zh;
+  const icons = window.studioIcons;
+  const svg = name => icons[name];
+  const press = (el, yes) => el.setAttribute('aria-pressed', String(yes));
+  const asset = name => 'assets/studio/' + name + '.webp';
+  const switchers = [];
+  const mobile = $('.menu');
+  const nav = $('#nav');
+  // ES modules in the standalone demo require HTTP, even for a local preview.
+  if (location.protocol === 'file:') {
+    for(const a of $$('a[href^="pet-diabetes-care-log/"]')) {
+      a.href = new URL(a.getAttribute('href'), 'https://xinlei99.com/').href;
     }
   }
-
-  function contactLabel(contact) {
-    return currentLanguage === "en" ? contact.enLabel || contact.label : contact.label;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Jump to deep links before enabling smooth in-page navigation. Otherwise
+  // the initial animated scroll can start the 3D module on a product visit.
+  window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+    document.documentElement.classList.add('navigable');
+  }),{once:true});
+  const animate = (el,frames,duration) => {
+    if (!motion.matches) el.animate(frames,{duration,easing:'cubic-bezier(.22,.74,.2,1)'});
+  };
+  $$('[data-icon]').forEach(el=>el.outerHTML=svg(el.dataset.icon));
+  const translations = $$('[data-en],[data-en-aria],[data-en-alt]').map(el => ({
+    el,
+    html:el.innerHTML,
+    label:el.getAttribute('aria-label'),
+    alt:el.alt
+  }));
+  function localize(lang) {
+    const en = lang === 'en';
+    document.documentElement.lang=en?'en':'zh-CN';
+    for(const {el,html,label,alt} of translations) {
+      if (el.dataset.en) el.innerHTML = en ? el.dataset.en : html;
+      if (el.dataset.enAria) el.setAttribute('aria-label', en?el.dataset.enAria:label);
+      if (el.dataset.enAlt) el.alt = en?el.dataset.enAlt:alt;
+    }
+    $$('[data-lang]').forEach(btn=>press(btn,btn.dataset.lang===lang));
+    $$('button[aria-label],a.round').forEach(el=>{el.title=el.getAttribute('aria-label');});
+    switchers.forEach(refresh=>refresh());
   }
-
-  function renderContactItems() {
-    const list = qs("[data-contact-items]");
-    if (!list || !content.profile?.contacts) return;
-    list.replaceChildren();
-    content.profile.contacts.filter((contact) => contact.value).forEach((contact) => {
-      const item = document.createElement("article");
-      item.className = "contact-dialog-item";
-
-      const details = document.createElement("div");
-      details.className = "contact-dialog-details";
-      const label = document.createElement("p");
-      label.className = "contact-dialog-label";
-      label.textContent = contactLabel(contact);
-      const value = document.createElement("p");
-      value.className = "contact-dialog-value";
-      value.textContent = contact.value;
-      details.append(label, value);
-
-      const actions = document.createElement("div");
-      actions.className = "contact-dialog-actions";
-      if (contact.kind === "github" && contact.href) {
-        const link = document.createElement("a");
-        link.className = "contact-dialog-link";
-        link.href = contact.href;
-        link.textContent = copy("contactOpenGithub");
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.setAttribute("aria-label", `${contactLabel(contact)}（${copy("externalHint")}）`);
-        actions.appendChild(link);
+  $$('[data-lang]').forEach(b=> b.onclick = () => {
+    localize(b.dataset.lang);
+    try { localStorage.setItem('portfolio-language',b.dataset.lang); } catch {}
+  });
+  function menu(open) {
+    mobile.setAttribute('aria-expanded',String(open));
+    nav.classList.toggle('open',open);
+  }
+  mobile.onclick=()=>menu(!nav.classList.contains('open'));
+  document.addEventListener('click',e=>{if(!mobile.contains(e.target))menu(false);});
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))menu(false);});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && nav.classList.contains('open')) { menu(false); mobile.focus(); }
+  });
+  const sections=$$('main > section[id]');
+  if (sections.length) {
+    let requested=false;
+    const paintNav=()=>{
+      requested=false;
+      const active=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.41).pop();
+      for(const a of $$('a',nav)) {
+        if(active && a.hash==='#'+active.id)a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
       }
-
-      if (contact.copyValue) {
-        const copyButton = document.createElement("button");
-        copyButton.className = "contact-copy-button";
-        copyButton.type = "button";
-        copyButton.dataset.contactCopy = contact.id;
-        copyButton.textContent = copy("contactCopy");
-        copyButton.setAttribute("aria-label", `${copy("contactCopy")} ${contactLabel(contact)}`);
-        actions.appendChild(copyButton);
-      }
-
-      item.append(details, actions);
-      list.appendChild(item);
-    });
-  }
-
-  function renderProjects() {
-    const grid = qs("[data-project-list]");
-    if (!grid) return;
-    projectMotionCleanup();
-    grid.replaceChildren();
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let active;
-    const previewEvents = new AbortController();
-    const stop = () => {
-      if (!active) return;
-      active.classList.remove("playing");
-      active.querySelector("button").setAttribute("aria-pressed", "false");
-      active.querySelector(".project-motion")?.remove();
-      const button = active.querySelector("button");
-      button.setAttribute("aria-label", copy("preview") + " · " + qs("h3", active).textContent);
-      active = null;
     };
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(item => item.target === active && !item.isIntersecting)) stop();
-    });
-    content.projects.forEach(project => {
-      const article = document.createElement("article");
-      article.dataset.projectId = project.id;
-      const title = localized(project, "title");
-      article.innerHTML = `
-        <button type="button" class="cover" aria-pressed="false" aria-label="${copy("preview")} · ${title}">
-          <img loading="lazy" src="${project.image}" alt="${localized(project,"imageAlt")}">
-          <span><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
-</svg><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <rect x="14" y="3" width="5" height="18" rx="1" />
-  <rect x="5" y="3" width="5" height="18" rx="1" />
-</svg></span>
-        </button>
-        <p class="category">${localized(project,"type")}</p>
-        <h3>${title}</h3><p>${localized(project,"summary")}</p>
-        <div class="project-links"></div>`;
-      const links = localizedArray(project, "links");
-      links.forEach(link => qs(".project-links",article).append(createLink(link)));
-      const cover = qs("button", article);
-      const play = () => {
-        if (active === article || reduce.matches) return;
-        stop();
-        active = article;
-        cover.setAttribute("aria-pressed","true");
-        cover.setAttribute("aria-label", copy("stop") + " · " + title);
-        const preview = new Image();
-        preview.className = "project-motion";
-        preview.alt = "";
-        preview.onload = () => {
-          if (preview.isConnected) article.classList.add("playing");
-        };
-        preview.onerror = () => { if (active === article) stop(); };
-        cover.append(preview);
-        preview.src = project.motionPreview.source;
-      };
-      const reset = () => { if (active === article) stop(); };
-      const reflectMotion = () => { cover.disabled = reduce.matches; reset(); };
-      reflectMotion();
-      reduce.addEventListener("change", reflectMotion, { signal: previewEvents.signal });
-      cover.onclick = () => active === article ? stop() : play();
-      article.onpointerenter = event => { if (event.pointerType === "mouse") play(); };
-      article.onpointerleave = event => { if (event.pointerType === "mouse") reset(); };
-      cover.onfocus = () => { if (cover.matches(":focus-visible") && !matchMedia("(pointer: coarse)").matches) play(); };
-      cover.onblur = reset;
-      grid.append(article);
-      observer.observe(article);
-    });
-    projectMotionCleanup = () => {
-      stop();
-      observer.disconnect();
-      previewEvents.abort();
+    window.addEventListener('scroll',()=>{
+      if(!requested) {requested=true;requestAnimationFrame(paintNav);}
+    },{passive:true});
+    paintNav();
+  }
+  const contact=$('.contact');
+  $('[data-contact-open]').onclick=()=>{menu(false);contact.showModal();};
+  if($('.workbench'))$('.workbench').onclick=()=>$('.lightbox').showModal();
+  $$('dialog').forEach(dialog=>{
+    $('[data-close]',dialog).onclick=()=>dialog.close();
+    dialog.onclick=e=>{
+      if(e.target!==dialog)return;
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
     };
+  });
+  let noticeTimeout;
+  function notify(message) {
+    const area = contact.open ? $('[role=status]',contact) : $('.toast');
+    area.textContent=message;
+    clearTimeout(noticeTimeout);
+    noticeTimeout=setTimeout(()=>$$('.toast,.contact [role=status]').forEach(el=>el.textContent=''),2600);
   }
-
-  function renderSkills() {
-    const grid = qs("[data-skill-list]");
-    if (!grid) return;
-    grid.replaceChildren();
-    for (const skill of content.skills) {
-      const entry = document.createElement("details");
-      entry.innerHTML = `<summary><small>${skill.index}</small>
-        <strong>${localized(skill,"title")}</strong>${localized(skill,"summary")}</summary>
-        <p><b>${localized(skill,"exampleLabel")}</b> · ${localized(skill,"example")}</p>`;
-      grid.append(entry);
-    }
-  }
-
-  function renderLocalizedHome() {
-    applyStaticCopy();
-    if (qs("[data-paper]")) {
-      document.title = qs("[data-paper-title]").textContent + " | IEEE BIBM 2026";
-      return;
-    }
-    renderProfile();
-    qs("[data-character-image]").alt = copy("heroCharacterAlt");
-    qs(".workbench-shot img").alt = copy("workbenchTitle");
-    renderContactItems();
-    renderProjects();
-    renderSkills();
-    qs("[data-experience-list]").innerHTML = [...content.experiences].reverse().map(entry =>
-      `<details><summary><small>${entry.period} · ${localized(entry,"location")}</small>
-      <strong>${localized(entry,"organization")}</strong>${localized(entry,"title")}</summary>
-      <p>${localized(entry,"summary")}</p></details>`).join("");
-    qs("[data-education-list]").innerHTML = content.education.map(entry =>
-      `<div><h3>${localized(entry,"school")}</h3><p>${localized(entry,"program")}</p></div>`).join("");
-    orbitalCopyRefresh();
-  }
-
-  function setLanguage(language) {
-    currentLanguage = language === "en" ? "en" : "zh";
+  $$('.copy').forEach(b=>b.onclick=async()=>{
     try {
-      window.localStorage.setItem(languageStorageKey, currentLanguage);
-    } catch (error) {
-      // Storage can be unavailable in privacy mode; the current page still updates.
+      if(!navigator.clipboard?.writeText)throw new Error();
+      await navigator.clipboard.writeText(b.dataset.copy);
+      notify(t('已复制','Copied'));
+    } catch {
+      const field=document.createElement('textarea');
+      field.value=b.dataset.copy;
+      field.className='visually-hidden';
+      (contact.open?contact:document.body).append(field);
+      field.select();
+      let success=false;
+      try { success=document.execCommand('copy'); } catch {}
+      field.remove();
+      b.focus({preventScroll:true});
+      notify(success?t('已复制','Copied'):t('请长按或选中内容复制','Select the text to copy it'));
     }
-    renderLocalizedHome();
-  }
-
-  function bindLanguageControl() {
-    qsa("[data-language-option]").forEach((option) => {
-      option.addEventListener("click", () => setLanguage(option.dataset.languageOption));
-    });
-  }
-
-  function bindImageFallbacks() {
-    qsa("img[data-character-image]").forEach((image) => {
-      const applyFallback = () => {
-        if (image.dataset.fallbackApplied) return;
-        image.dataset.fallbackApplied = "true";
-        image.src = "assets/hero/character-lulu-v4.png";
-        image.alt = currentLanguage === "en" ? "Illustrated traveler fallback" : "原创航海人物插图";
-      };
-      image.addEventListener("error", applyFallback);
-      if (image.complete && image.naturalWidth === 0) applyFallback();
-    });
-  }
-
-  function bindMobileNav() {
-    const button = qs("[data-nav-toggle]");
-    const nav = qs("[data-nav-menu]");
-    if (!button || !nav) return;
-    const close = () => { button.setAttribute("aria-expanded", "false"); button.setAttribute("aria-label", copy("menu")); nav.dataset.open = "false"; };
-    button.addEventListener("click", () => {
-      const willOpen = button.getAttribute("aria-expanded") !== "true";
-      button.setAttribute("aria-expanded", String(willOpen));
-      button.setAttribute("aria-label", copy("menu"));
-      nav.dataset.open = String(willOpen);
-    });
-    qsa("a", nav).forEach((link) => link.addEventListener("click", close));
-    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && nav.dataset.open === "true") { close(); button.focus(); } });
-  }
-
-  function bindContactDialog() {
-    const dialog = qs("[data-contact-dialog]");
-    const trigger = qs("[data-contact-open]");
-    if (!dialog || !trigger || typeof dialog.showModal !== "function") return;
-    let lastFocused = null;
-
-    const setStatus = (message) => {
-      qsa("[data-contact-dialog-status], [data-contact-status]").forEach((element) => {
-        element.textContent = message;
+  });
+  function setupWorld() {
+    const stage=$('.world');
+    let index=3;
+    const timeline=$('.stops');
+    const update = () => {
+      const entry=scenes[index];
+      $('.place').innerHTML=svg('map-pin')+t(...entry.place);
+      const story=$('.world-story');
+      story.textContent=t(...entry.story);
+      if(entry.url) {
+        const link=document.createElement('a');
+        link.href=entry.url;
+        link.innerHTML=(entry.url==='#projects'?t('体验产品','Try the products'):t('查看研究','Read the study'))+svg('arrow-up-right');
+        story.append(' ',link);
+      }
+      $('.scene img').alt=t('Leo 和露露 · ','Leo and Lulu · ')+t(...entry.place);
+      $$('button',timeline).forEach((btn,i)=>{
+        press(btn,i===index);
+        btn.title=scenes[i].year+' · '+t(...scenes[i].place);
+        btn.setAttribute('aria-label',btn.title);
       });
     };
-
-    const closeDialog = () => {
-      setStatus("");
-      dialog.close();
-      lastFocused?.focus({preventScroll:true});
+    scenes.forEach((entry,i)=>{
+      const btn=document.createElement('button');
+      btn.textContent=entry.year;
+      btn.onclick=()=>{
+        if(index===i)return;
+        index=i;
+        update();
+        stage.dispatchEvent(new CustomEvent('studio:select',{detail:i}));
+        animate($('.place'),[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],300);
+      };
+      timeline.append(btn);
+    });
+    switchers.push(update);
+    const audio=$('audio'), sound=$('[data-music]');
+    audio.volume=.33;
+    sound.onclick=async()=>{
+      if (!audio.paused) {audio.pause();press(sound,false);return;}
+      if (!audio.getAttribute('src'))audio.src=audio.dataset.track;
+      try {await audio.play();}
+      catch(e) { if(e.name!=='AbortError')notify(t('音乐暂时无法播放','Music is unavailable')); }
     };
-
-    const openDialog = () => {
-      lastFocused = trigger;
-      renderContactItems();
-      if (!dialog.open) dialog.showModal();
-      window.requestAnimationFrame(() => qs("[data-contact-close]", dialog)?.focus());
-    };
-
-    const copyText = async (value) => {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        await navigator.clipboard.writeText(value);
-        return true;
+    audio.onplay=()=>press(sound,true);
+    audio.onpause=()=>press(sound,false);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
+    addEventListener('pagehide',()=>audio.pause());
+    const list=$('.experience');
+    const toolkit=$('.skills');
+    function details(host,title,short,body,link='') {
+      const d=document.createElement('details');
+      d.innerHTML='<summary><small></small><strong></strong>'+svg('plus')+'</summary><div class="more"><p></p></div>';
+      if(link){
+        const a=document.createElement('a');
+        a.className='line-link';a.href=link;
+        $('.more',d).append(a);
       }
-      const textarea = document.createElement("textarea");
-      textarea.value = value;
-      textarea.setAttribute("readonly", "true");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      dialog.appendChild(textarea);
-      textarea.select();
-      const copied = document.execCommand("copy");
-      textarea.remove();
-      if (!copied) throw new Error("Copy command failed");
-      return true;
-    };
-
-    trigger.addEventListener("click", openDialog);
-    qsa("[data-contact-close]", dialog).forEach((button) => button.addEventListener("click", closeDialog));
-    dialog.addEventListener("cancel", (event) => {
-      event.preventDefault();
-      closeDialog();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && dialog.open) {
-        event.preventDefault();
-        closeDialog();
-      }
-    });
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) closeDialog();
-      const target = event.target;
-      const copyButton = target && target.closest ? target.closest("[data-contact-copy]") : null;
-      if (!copyButton) return;
-      const contact = content.profile.contacts.find((entry) => entry.id === copyButton.dataset.contactCopy);
-      if (!contact || !contact.copyValue) return;
-      copyText(contact.copyValue)
-        .then(() => setStatus(copy("contactCopied")))
-        .catch(() => setStatus(copy("contactCopyFailed")));
-    });
-  }
-
-  function bindHeroParallax() {
-    const visual = qs("[data-gaze-root]") || qs(".hero-v4-visual") || qs(".hero-visual");
-    const stage = qs("[data-gaze-layer='character']") || qs(".character-v4") || qs(".hero-stage");
-
-    if (!visual || !stage || !window.matchMedia) return;
-    const area = qs(".hero-v4") || visual;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    // 轻量视差：只在 rAF 中写 transform 变量，避免 pointermove 直接触发布局与跳变。
-    // 扁平人物素材不叠加假眼睛图层，先用自然的整体跟随保留真实画面。
-    const followers = [
-      { el: stage, varX: "--hero-pointer-x", varY: "--hero-pointer-y", ampX: 3.5, ampY: 2.5 }
-    ];
-    let frame = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    const render = () => {
-      frame = 0;
-      currentX += (targetX - currentX) * 0.14;
-      currentY += (targetY - currentY) * 0.14;
-      followers.forEach((follower) => {
-        follower.el.style.setProperty(follower.varX, (currentX * follower.ampX).toFixed(2));
-        follower.el.style.setProperty(follower.varY, (currentY * follower.ampY).toFixed(2));
+      d.ontoggle=()=>{if(d.open)animate($('.more',d),[{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],240);};
+      switchers.push(()=>{
+        $('small',d).textContent=t(...short);
+        $('strong',d).textContent=t(...title);
+        $('p',d).textContent=t(...body);
+        if(link)$('a',d).innerHTML=(link==='#projects'?t('体验产品','See products'):t('查看研究','See research'))+svg('arrow-up-right');
       });
-      // 归一化视线变量（-1..1）写在 data-gaze-root 上，未来独立的头部/眼睛图层
-      // （data-gaze-layer="head" / "eyes"）直接在 CSS calc 中读取，无需再改 JS。
-      visual.style.setProperty("--gaze-x", currentX.toFixed(3));
-      visual.style.setProperty("--gaze-y", currentY.toFixed(3));
-      if (Math.abs(targetX - currentX) > 0.01 || Math.abs(targetY - currentY) > 0.01) schedule();
-    };
-    const schedule = () => {
-      if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(render);
-    };
-    const update = (x, y) => {
-      targetX = Math.max(-1, Math.min(1, Number(x) || 0));
-      targetY = Math.max(-1, Math.min(1, Number(y) || 0));
-      schedule();
-    };
-    const reset = () => update(0, 0);
-    window.luluFollow = { update, reset };
-    area.addEventListener("pointermove", (event) => {
-      if (event.pointerType === "touch") return;
-      if (visual.dataset.orbitalMode === "journey") return;
-      const rect = area.getBoundingClientRect();
-      update(((event.clientX - rect.left) / rect.width) * 2 - 1, ((event.clientY - rect.top) / rect.height) * 2 - 1);
-    }, { passive: true });
-    area.addEventListener("pointerleave", reset, { passive: true });
-    reducedMotion.addEventListener("change", () => {
-      if (reducedMotion.matches) {
-        if (frame) {
-          cancelAnimationFrame(frame);
-          frame = 0;
-        }
-        followers.forEach((follower) => {
-          follower.el.style.removeProperty(follower.varX);
-          follower.el.style.removeProperty(follower.varY);
+      host.append(d);
+      return d;
+    }
+    for(const item of skills){
+      const d=details(toolkit,[item.title,item.enTitle],[item.exampleLabel,item.enExampleLabel],[item.example,item.enExample]);
+      const sentence=document.createElement('span');
+      $('summary',d).append(sentence);
+      switchers.push(()=>sentence.textContent=t(item.summary,item.enSummary));
+      if(item.sample) {
+        const sheet=$('.more',d);
+        const dl=document.createElement('dl');
+        sheet.append(dl);
+        switchers.push(()=>{
+          dl.replaceChildren();
+          for(const [zh,en,result,enResult] of item.sample){
+            const term=document.createElement('dt'),desc=document.createElement('dd');
+            term.textContent=t(zh,en);
+            desc.textContent=t(result,enResult);
+            dl.append(term,desc);
+          }
         });
-        visual.style.removeProperty("--gaze-x");
-        visual.style.removeProperty("--gaze-y");
-        targetX = 0;
-        targetY = 0;
-        currentX = 0;
-        currentY = 0;
-      } else {
-        schedule();
-      }
-    });
+        if(item.href) {
+          const source=document.createElement('a');
+          source.href=item.href;
+          source.target='_blank';
+          source.rel='noopener';
+          source.className='line-link';
+          sheet.append(source);
+          switchers.push(()=>source.innerHTML=t('论文原文','Original paper')+svg('arrow-up-right'));
+        }
+      } else if(item.id==='project-motion-preview') setupStoryboard(d);
+    }
+    for(const s of [...scenes].reverse()) details(list,s.title,[s.period,s.period],s.story,s.url);
   }
-
-  function bindOrbitalJourney() {
-    const root = qs("[data-orbital-root]");
-    const journey = qs("[data-orbital-journey]");
-    const scenesBox = qs("[data-orbital-scenes]");
-    const compass = qs("[data-orbital-compass]");
-    const anchorsBox = qs("[data-orbital-anchors]");
-    const actions = qs("[data-orbital-actions]");
-    const toggle = qs("[data-orbital-toggle]");
-    const status = qs("[data-orbital-status]");
-    const config = content.orbital;
-    if (!root || !journey || !scenesBox || !compass || !anchorsBox || !actions || !toggle || !status) return;
-    if (!config || !Array.isArray(config.anchors) || !config.anchors.length || !config.fallbackImage) return;
-
-    const reducedMotion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false, addEventListener: () => {} };
-    const HOLD = 20;
-    const WINDOW = 25;
-    const FADE_EDGE = 45 + WINDOW; // 过渡窗口以相邻锚点中点(45°)为中心，半宽 25°
-    const INERTIA_DECAY = 0.94;
-    const INERTIA_STOP = 0.02;
-    const ease = (t) => t * t * (3 - 2 * t);
-    const ringDistance = (theta, anchorAngle) => Math.abs((((theta - anchorAngle) % 360) + 540) % 360 - 180);
-    const sceneWeight = (theta, anchorAngle) => {
-      const distance = ringDistance(theta, anchorAngle);
-      if (distance <= HOLD) return 1;
-      if (distance >= FADE_EDGE) return 0;
-      return ease((FADE_EDGE - distance) / (2 * WINDOW));
+  function setupStoryboard(details) {
+    const preview=document.createElement('div');
+    preview.className='storyboard';
+    preview.innerHTML='<button class="round"></button><div class="shots"></div>';
+    $('.more',details).append(preview);
+    const control=$('button',preview);
+    const steps=[['摇签','Draw'],['揭晓','Reveal'],['翻卡','Flip'],['入册','Save']];
+    const frames=steps.map((_,i)=>{
+      const btn=document.createElement('button');
+      btn.innerHTML='<img loading="lazy" alt="" src="'+asset('mt-siguniang')+'"><span></span>';
+      btn.onclick=()=>{stop();set(i);};
+      $('.shots',preview).append(btn);
+      return btn;
+    });
+    let timer=0,index=0;
+    const set=i=>{
+      index=i;
+      frames.forEach((b,j)=>press(b,j===i));
     };
-    const anchorName = (anchor) => (currentLanguage === "en" ? anchor.enName || anchor.name : anchor.name);
-
-    let mode = "solo";
-    let theta = 0;
-    let velocity = 0;
-    let rafId = 0;
-    let lastFrameTime = 0;
-    let lastAppliedTheta = null;
-    let animTarget = null;
-    let animFrom = 0;
-    let animStart = 0;
-    let animDuration = 0;
-    let nearestIndex = -1;
-    let dragging = false;
-    let dragPointerId = null;
-    let dragStartTheta = 0;
-    let dragStartAngle = 0;
-    let dragCenterX = 0;
-    let dragCenterY = 0;
-    let moveSamples = [];
-    let collapseTimer = 0;
-
-    const anchors = config.anchors.map((entry, index) => ({
-      index,
-      angle: entry.angle,
-      name: entry.name,
-      enName: entry.enName,
-      src: entry.src,
-      state: "pending",
-      usedFallback: false,
-      img: null,
-      button: null
-    }));
-
-    // Compass ticks sit at -anchor.angle so tick i reaches the top marker exactly
-    // when theta === anchor.angle (the scene's full-opacity point).
-    anchors.forEach((anchor) => {
-      const tick = document.createElement("span");
-      tick.className = "orbital-tick";
-      tick.style.setProperty("--tick-angle", `${-anchor.angle}deg`);
-      compass.appendChild(tick);
-
-      const wrap = document.createElement("div");
-      wrap.className = "orbital-anchor";
-      wrap.style.setProperty("--anchor-angle", `${-anchor.angle}deg`);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "orbital-anchor-button";
-      button.style.setProperty("--anchor-counter", `${anchor.angle}deg`);
-      button.setAttribute("aria-pressed", "false");
-      button.addEventListener("pointerdown", (event) => event.stopPropagation());
-      button.addEventListener("click", () => {
-        loadScene(anchor.index);
-        goToAnchor(anchor);
-      });
-      wrap.appendChild(button);
-      anchorsBox.appendChild(wrap);
-      anchor.button = button;
-    });
-
-    const marker = document.createElement("div");
-    marker.className = "orbital-marker";
-    marker.setAttribute("aria-hidden", "true");
-    journey.insertBefore(marker, anchorsBox);
-
-    function updateSceneStyle(anchor) {
-      if (!anchor.img) return;
-      const weight = sceneWeight(theta, anchor.angle);
-      const depth = Math.min(ringDistance(theta, anchor.angle) / (HOLD + WINDOW), 1);
-      const farScale = anchor.angle === 180 ? 0.96 : 1;
-      anchor.img.style.opacity = weight.toFixed(3);
-      anchor.img.style.transform = `translateY(${(12 * depth).toFixed(2)}px) scale(${((1 - 0.05 * depth) * farScale).toFixed(4)})`;
-    }
-
-    function applyTheta() {
-      if (theta === lastAppliedTheta) return;
-      lastAppliedTheta = theta;
-      journey.style.setProperty("--ring-angle", `${theta.toFixed(2)}deg`);
-      let nearest = 0;
-      let nearestDistance = Infinity;
-      anchors.forEach((anchor) => {
-        if (ringDistance(theta, anchor.angle) <= HOLD + WINDOW) loadScene(anchor.index);
-        updateSceneStyle(anchor);
-        const distance = ringDistance(theta, anchor.angle);
-        if (distance < nearestDistance) {
-          nearestDistance = distance;
-          nearest = anchor.index;
-        }
-      });
-      if (nearest !== nearestIndex) {
-        nearestIndex = nearest;
-        anchors.forEach((anchor) => anchor.button.setAttribute("aria-pressed", String(anchor.index === nearest)));
-        if (mode === "journey") status.textContent = `${copy("orbitalStatusCurrent")}${anchorName(anchors[nearest])}`;
-      }
-    }
-
-    function wake() {
-      if (!rafId) rafId = requestAnimationFrame(frame);
-    }
-
-    function frame(now) {
-      rafId = 0;
-      const dt = lastFrameTime ? Math.min(now - lastFrameTime, 64) : 16.7;
-      lastFrameTime = now;
-      let active = false;
-      if (animTarget !== null) {
-        const t = animDuration > 0 ? Math.min((now - animStart) / animDuration, 1) : 1;
-        theta = animFrom + (animTarget - animFrom) * ease(t);
-        if (t >= 1) animTarget = null;
-        else active = true;
-      } else if (!dragging && Math.abs(velocity) > INERTIA_STOP && !reducedMotion.matches) {
-        theta += velocity * dt;
-        velocity *= Math.pow(INERTIA_DECAY, dt / 16.7);
-        active = true;
-      } else {
-        velocity = 0;
-      }
-      applyTheta();
-      if (active) wake();
-      else lastFrameTime = 0;
-    }
-
-    function animateTo(target, duration) {
-      animFrom = theta;
-      animTarget = target;
-      animStart = performance.now();
-      animDuration = reducedMotion.matches ? 0 : duration;
-      velocity = 0;
-      wake();
-    }
-
-    function goToAnchor(anchor) {
-      const current = ((theta % 360) + 360) % 360;
-      const delta = (((anchor.angle - current) % 360) + 540) % 360 - 180;
-      animateTo(theta + delta, Math.min(160 + Math.abs(delta) * 3, 520));
-    }
-
-    function loadScene(index) {
-      const anchor = anchors[index];
-      if (!anchor || anchor.state !== "pending") return;
-      anchor.state = "loading";
-      const img = document.createElement("img");
-      img.className = "orbital-scene";
-      img.alt = "";
-      img.width = 1023;
-      img.height = 1537;
-      img.decoding = "async";
-      img.draggable = false;
-      img.addEventListener("load", () => {
-        anchor.state = "ready";
-        scenesBox.classList.remove("is-loading");
-      });
-      img.addEventListener("error", () => {
-        if (!anchor.usedFallback) {
-          anchor.usedFallback = true;
-          img.src = config.fallbackImage;
-          return;
-        }
-        anchor.state = "dead";
-        if (anchor.img) anchor.img.remove();
-        anchor.img = null;
-        if (anchors.every((entry) => entry.state === "dead")) {
-          scenesBox.classList.remove("is-loading");
-          actions.hidden = true;
-          if (mode === "journey") setMode("solo");
-        }
-      });
-      anchor.img = img;
-      scenesBox.appendChild(img);
-      updateSceneStyle(anchor);
-      img.src = anchor.src;
-    }
-
-    function preloadPrimaryScenes() {
-      anchors.forEach((anchor) => {
-        if (anchor.angle !== 180) loadScene(anchor.index);
-      });
-    }
-
-    function idleLoadRemaining() {
-      const schedule = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 900));
-      schedule(() => anchors.forEach((anchor) => loadScene(anchor.index)));
-    }
-
-    function setMode(next, options = {}) {
-      if (mode === next) return;
-      mode = next;
-      root.dataset.orbitalMode = next;
-      toggle.setAttribute("aria-expanded", String(next === "journey"));
-      qs("[data-scene-label]", toggle).textContent = next === "journey" ? copy("orbitalExit") : copy("orbitalEnter");
-      window.clearTimeout(collapseTimer);
-      if (next === "journey") {
-        journey.hidden = false;
-        journey.tabIndex = 0;
-        void journey.offsetWidth;
-        journey.classList.add("is-open");
-        lastAppliedTheta = null;
-        applyTheta();
-        idleLoadRemaining();
-        status.textContent = copy("orbitalStatusEnter");
-      } else {
-        journey.classList.remove("is-open");
-        journey.classList.remove("is-dragging");
-        dragging = false;
-        velocity = 0;
-        animTarget = null;
-        status.textContent = copy("orbitalStatusExit");
-        const finish = () => {
-          if (mode !== "solo") return;
-          journey.hidden = true;
-          journey.removeAttribute("tabindex");
-        };
-        if (reducedMotion.matches) finish();
-        else collapseTimer = window.setTimeout(finish, 420);
-        if (options.focusToggle && toggle.isConnected) toggle.focus();
-      }
-    }
-
-    toggle.addEventListener("click", () => setMode(mode === "solo" ? "journey" : "solo"));
-    toggle.addEventListener("pointerenter", preloadPrimaryScenes, { once: true });
-    toggle.addEventListener("focus", preloadPrimaryScenes, { once: true });
-
-    journey.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      const step = (event.shiftKey ? 45 : 5) * (event.key === "ArrowRight" ? 1 : -1);
-      animateTo(theta + step, Math.min(160 + Math.abs(step) * 4, 420));
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || mode !== "journey") return;
-      if (qs("dialog[open]")) return;
-      setMode("solo", { focusToggle: true });
-    });
-
-    const polarAngle = (event) => (Math.atan2(event.clientY - dragCenterY, event.clientX - dragCenterX) * 180) / Math.PI;
-
-    journey.addEventListener("pointerdown", (event) => {
-      if (mode !== "journey" || dragging) return;
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      const rect = journey.getBoundingClientRect();
-      dragCenterX = rect.left + rect.width / 2;
-      dragCenterY = rect.top + rect.height / 2;
-      dragging = true;
-      dragPointerId = event.pointerId;
-      dragStartTheta = theta;
-      dragStartAngle = polarAngle(event);
-      moveSamples = [{ time: performance.now(), theta }];
-      velocity = 0;
-      animTarget = null;
-      journey.classList.add("is-dragging");
-      try {
-        journey.setPointerCapture(event.pointerId);
-      } catch (error) {
-        // Pointer capture can fail for synthetic events; dragging still works without it.
-      }
-      if (event.pointerType === "mouse") event.preventDefault();
-    });
-
-    journey.addEventListener("pointermove", (event) => {
-      if (!dragging || event.pointerId !== dragPointerId) return;
-      const delta = (((polarAngle(event) - dragStartAngle) % 360) + 540) % 360 - 180;
-      theta = dragStartTheta + delta;
-      const now = performance.now();
-      moveSamples.push({ time: now, theta });
-      moveSamples = moveSamples.filter((sample) => now - sample.time <= 120);
-      wake();
-    });
-
-    const endDrag = (event) => {
-      if (!dragging || (event.pointerId !== undefined && event.pointerId !== dragPointerId)) return;
-      dragging = false;
-      dragPointerId = null;
-      journey.classList.remove("is-dragging");
-      const now = performance.now();
-      const windowSamples = moveSamples.filter((sample) => now - sample.time <= 120);
-      if (windowSamples.length >= 2) {
-        const first = windowSamples[0];
-        const last = windowSamples[windowSamples.length - 1];
-        const span = last.time - first.time;
-        velocity = span > 0 ? (last.theta - first.theta) / span : 0;
-      } else {
-        velocity = 0;
-      }
-      if (reducedMotion.matches) velocity = 0;
-      moveSamples = [];
-      wake();
+    const refresh=()=>{
+      control.innerHTML=svg(timer?'pause':'play');
+      control.title=timer?t('暂停','Pause'):t('播放分镜','Play storyboard');
+      control.setAttribute('aria-label',control.title);
+      frames.forEach((btn,i)=>$('span',btn).textContent=t(...steps[i]));
     };
-    journey.addEventListener("pointerup", endDrag);
-    journey.addEventListener("pointercancel", endDrag);
-
-    if ("IntersectionObserver" in window) {
-      const hero = qs(".hero-v4");
-      if (hero) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting && mode === "journey") setMode("solo");
-          });
-        }, { threshold: 0.1 });
-        observer.observe(hero);
-      }
-    }
-
-    reducedMotion.addEventListener?.("change", () => {
-      velocity = 0;
-      if (reducedMotion.matches && animTarget !== null) {
-        theta = animTarget;
-        animTarget = null;
-        applyTheta();
-      }
-    });
-
-    orbitalCopyRefresh = () => {
-      qs("[data-scene-label]", toggle).textContent = mode === "journey" ? copy("orbitalExit") : copy("orbitalEnter");
-      journey.setAttribute("aria-label", copy("orbitalAnchorsLabel"));
-      anchorsBox.setAttribute("aria-label", copy("orbitalAnchorsLabel"));
-      anchors.forEach((anchor) => {
-        const name = anchorName(anchor);
-        anchor.button.textContent = name;
-        anchor.button.setAttribute("aria-label", `${copy("orbitalAnchorGo")} ${name}`);
-      });
+    const stop=()=>{clearInterval(timer);timer=0;refresh();};
+    control.onclick=()=>{
+      if(timer)return stop();
+      if(index===3)set(0);
+      timer=setInterval(()=>{if(index===3)stop();else set(index+1);},1250);
+      refresh();
     };
-    orbitalCopyRefresh();
+    details.addEventListener('toggle',()=>{if(!details.open)stop();});
+    set(0);
+    switchers.push(refresh);
   }
-
-  function loadAnalytics() {
-    const token = window.PORTFOLIO_CONFIG && window.PORTFOLIO_CONFIG.cloudflareAnalyticsToken;
-    if (!token) return;
-    const script = document.createElement("script");
-    script.defer = true;
-    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    script.dataset.cfBeacon = JSON.stringify({ token });
+  function setupViewer() {
+    const root=$('.viewer'), windowEl=$('.slideview'), boundary=$('input',root);
+    const original=$('[data-base]'), result=$('[data-mask]');
+    let setup='oracle', field=0, reference=0, revision=0, started=false;
+    const split = () => {
+      const value=Number(boundary.value);
+      windowEl.style.setProperty('--split',value+'%');
+      boundary.setAttribute('aria-valuetext',t('左图占比 ','Left image ')+value+'%');
+      windowEl.classList.toggle('left-out',value<29);
+      windowEl.classList.toggle('right-out',value>69);
+    };
+    boundary.oninput=split;
+    function refresh() {
+      const automatic=setup==='e2e';
+      const source=[t('明场','Input'),t('标注','Labels'),'',t('原版','Baseline')][reference];
+      const target=automatic?'DAPI-CM':t('三通道','3-channel');
+      const path=setup+'-'+field+'-';
+      const a=asset(path+reference), b=asset(path+'2');
+      if (original.getAttribute('src')!==a || result.getAttribute('src')!==b) {
+        const version=++revision;
+        const load=url=>{const img=new Image();img.src=url;return img.decode();};
+        root.setAttribute('aria-busy','true');
+        Promise.all([load(a),load(b)]).then(()=>{
+          if(version!==revision)return;
+          original.src=a;
+          result.src=b;
+          root.removeAttribute('aria-busy');
+          animate(windowEl,[{opacity:.48},{opacity:1}],280);
+        }).catch(()=>{
+          if(version!==revision)return;
+          root.removeAttribute('aria-busy');
+          windowEl.classList.add('unavailable');
+        });
+      } else { ++revision; root.removeAttribute("aria-busy"); }
+      windowEl.classList.remove('unavailable');
+      windowEl.dataset.failed=t('图像加载失败，请重新选择视野','Image unavailable. Choose a field to retry.');
+      original.alt=source;
+      result.alt=target;
+      $('.image-label').textContent=source;
+      $('.image-label.right').textContent=target;
+      $('.metric').textContent=t('测试集 PQ ','Test PQ ')+(automatic?'0.398':'0.691');
+      $('.counter span').textContent='0'+(field+1)+' / 03';
+      $$('[data-setup]').forEach(b=>press(b,b.dataset.setup===setup));
+      $$('[data-compare]').forEach(b=>press(b,Number(b.dataset.compare)===reference));
+      split();
+    }
+    switchers.push(refresh);
+    $$('[data-setup]').forEach(b=>b.onclick=()=>{setup=b.dataset.setup;refresh();});
+    $$('[data-step]').forEach(b=>b.onclick=()=>{field=(field+Number(b.dataset.step)+3)%3;refresh();});
+    $$('[data-compare]').forEach(b=>b.onclick=()=>{reference=Number(b.dataset.compare);refresh();});
+    const reveal = new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting||started)return;
+      started=true;reveal.disconnect();
+      if (motion.matches || root.matches(':focus-within'))return;
+      const anim=windowEl.animate([{'--split':'77%'},{'--split':'43%'}],{duration:1100,easing:'cubic-bezier(.32,.12,.13,1)'});
+      root.addEventListener('pointerdown',()=>anim.cancel(),{once:true});
+      root.addEventListener('keydown',()=>anim.cancel(),{once:true});
+    },{threshold:.54});
+    if (window.CSS?.registerProperty) reveal.observe(root);
+  }
+  function setupLab() {
+    const toggles=$$('[data-layer]');
+    function layer(btn,active) {
+      press(btn,active);
+      const image=$$('.light-table img')[Number(btn.dataset.layer)];
+      image.setAttribute('aria-hidden',String(!active));
+      const count=toggles.filter(t=>t.getAttribute('aria-pressed')==='true').length;
+      $('.light-table').classList.toggle('solo',count===1);
+      for(const t of toggles)t.disabled=count===1 && t.getAttribute('aria-pressed')==='true';
+    }
+    toggles.forEach(btn=>btn.onclick=()=>layer(btn,btn.getAttribute('aria-pressed')!=='true'));
+    $('[data-all]').onclick=()=>toggles.forEach(btn=>layer(btn,true));
+    for (const host of $$('[data-plot]')) {
+      const type=host.dataset.plot;
+      for (const [label,score] of charts[type]) {
+        const row=document.createElement('div');
+        row.className='bar-row';
+        row.innerHTML='<span>'+label+'</span><div><i></i></div><b>'+score.toFixed(3)+'</b>';
+        row.style.setProperty('--score',score);
+        if(label==='Three-channel CellSAM'||label==='DAPI-CM')row.classList.add('chosen');
+        host.append(row);
+      }
+      const obs=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){host.classList.add('draw');obs.disconnect();}});
+      obs.observe(host);
+    }
+    let index=1;
+    function scores() {
+      for(const host of $$('[data-plot]')) {
+        $('small',host).textContent=index===1?'PQ @ 0.5':'F1 @ 0.5';
+        $$('.bar-row',host).forEach((row,i)=>{
+          const val=charts[host.dataset.plot][i][index];
+          row.style.setProperty('--score',val);
+          $('b',row).textContent=val.toFixed(3);
+        });
+      }
+      $$('[data-metric]').forEach(b=>press(b,Number(b.dataset.metric)===index));
+      $('[data-explain]').textContent=index===1
+        ?t('PQ 同时衡量细胞有没有找对、轮廓画得准不准。','PQ measures recognition and contour overlap together.')
+        :t('F1 综合精确率和召回率，反映误检和漏检。','F1 balances precision and recall, reflecting extra and missed cells.');
+    }
+    $$('[data-metric]').forEach(b=>b.onclick=()=>{index=Number(b.dataset.metric);scores();});
+    switchers.push(scores);
+  }
+  function setupProducts() {
+    const card=$('.destination'), fan=$('.fan'), draw=$('[data-draw]'), collect=$('[data-collect]');
+    const saved=new Set();
+    let id=0, deck=[];
+    const display=()=>{
+      const [image,region,title,enRegion,enTitle]=destinations[id];
+      $('[data-region]').textContent=t(region,enRegion);
+      $('[data-destination]').textContent=t(title,enTitle);
+      $('img',card).src=asset(image);
+      $$('.card-peek img').forEach((img,i)=>img.src=asset(destinations[(id+2-i)%destinations.length][0]));
+      press(collect,saved.has(id));
+      $('span',collect).textContent=saved.has(id)?t('已收','Saved'):t('收卡','Save');
+      $('small',collect).textContent=saved.size+'/'+destinations.length;
+      $('.travel [role=status]').textContent=t(title,enTitle)+' · '+$('span',collect).textContent;
+    };
+    switchers.push(display);
+    draw.onclick=()=>{
+      if(!deck.length)deck=destinations.map((_,i)=>i).filter(i=>i!==id);
+      id=deck.splice(Math.floor(Math.random()*deck.length),1)[0];
+      display();
+      animate(card,[{transform:'translateY(24%) rotate(-9deg) rotateY(-93deg)',opacity:.28},{transform:'translateY(-5%) rotate(3deg)',offset:.68},{transform:'none',opacity:1}],660);
+      animate(fan,[{transform:'rotate(3deg)'},{transform:'rotate(-4deg)'},{transform:'none'}],500);
+    };
+    collect.onclick=()=>{
+      if(saved.has(id))saved.delete(id);else saved.add(id);
+      display();
+      animate(card,[{transform:'scale(1)'},{transform:'translateY(-6%) scale(.95)'},{transform:'scale(1)'}],340);
+    };
+    const report=$('.report'), reportBtn=$('[data-report]');
+    const counts=[3,2,4,0,2,3,3];
+    counts.forEach((n,j)=>{
+      const el=document.createElement('i');
+      el.style.setProperty('--count',n);
+      el.style.animationDelay=j*46+'ms';
+      $('.mini-bars').append(el);
+    });
+    function show() {
+      $('.entries').hidden=!report.hidden;
+      press(reportBtn,!report.hidden);
+      $('span',reportBtn).textContent=report.hidden?t('看复诊摘要','Review week'):t('返回日记','Back to diary');
+      $('.page-title strong').textContent=report.hidden?t('照护日记','Pet diary'):t('复诊摘要','Visit summary');
+      $('.diary [role=status]').textContent=report.hidden?$('.entries').innerText:report.innerText;
+    }
+    switchers.push(show);
+    reportBtn.onclick=()=>{
+      report.hidden=!report.hidden;
+      show();
+      animate($('.notebook'),[{opacity:.68,transform:'translateY(7px)'},{opacity:1,transform:'none'}],320);
+    };
+  }
+  if($('.world'))setupWorld();
+  if($('.viewer'))setupViewer();
+  if($('.channels'))setupLab();
+  if($('.travel'))setupProducts();
+  localize(document.documentElement.lang==='en'?'en':'zh');
+  const token=window.PORTFOLIO_CONFIG?.cloudflareAnalyticsToken;
+  if(token) {
+    const script=document.createElement('script');
+    script.defer=true;
+    script.src='https://static.cloudflareinsights.com/beacon.min.js';
+    script.dataset.cfBeacon=JSON.stringify({token});
     document.head.appendChild(script);
   }
-
-  function bindJourneyNav() {
-    const nav = qs("[data-journey-nav]");
-    if (!nav || !("IntersectionObserver" in window)) return;
-    const links = qsa("[data-journey-section]", nav);
-    if (!links.length) return;
-    const bySection = new Map();
-    links.forEach((link) => {
-      const section = document.getElementById(link.dataset.journeySection);
-      if (section) bySection.set(section, link);
-    });
-    if (!bySection.size) return;
-    const setCurrent = (active) => {
-      bySection.forEach((link) => {
-        if (link === active) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
-    };
-    const visible = new Map();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) visible.set(entry.target, entry.intersectionRatio);
-        else visible.delete(entry.target);
-      });
-      let best = null;
-      let bestRatio = 0;
-      visible.forEach((ratio, section) => {
-        if (ratio > bestRatio) { best = section; bestRatio = ratio; }
-      });
-      setCurrent(best ? bySection.get(best) : null);
-    }, { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.1, 0.35, 0.6] });
-    bySection.forEach((link, section) => observer.observe(section));
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    bindMobileNav();
-    if (qs("[data-language-control]")) {
-      renderLocalizedHome();
-      bindLanguageControl();
-      bindImageFallbacks();
-      bindContactDialog();
-      bindHeroParallax();
-      bindOrbitalJourney();
-      bindJourneyNav();
-    }
-    loadAnalytics();
-  });
 })();

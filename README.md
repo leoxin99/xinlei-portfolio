@@ -1,132 +1,36 @@
 # 雷鑫 / Xin Lei
 
-AI 产品经理与 AI 应用作品集，记录我如何从真实场景出发，将需求、AI 技术与工程实现组织成可体验、可验证的产品。
+[个人网站](https://xinlei99.com/) · [研究](https://xinlei99.com/cellsam.html) · [产品](https://xinlei99.com/#projects) · [工具](https://xinlei99.com/#system) · [经历](https://xinlei99.com/#about)
 
-**[访问个人网站](https://xinlei99.com/)**
+[![Leo 和露露的 3D 工作室](assets/studio/cover.jpg)](https://xinlei99.com/)
 
-## 精选项目
+## 研究
 
-### [像素旅行助手](https://leoxin99.github.io/PixelTravelMap/dist/index.html)
+**Biology-Prior Prompt Generation and Decoder Adaptation for hiPSC-CM Instance Segmentation**
 
-面向已有详细行程的自由行用户，在晚点、闭馆、天气或体力变化后保护固定预约，并局部调整当天后续安排。
+Xin Lei, Lu Cao · IEEE BIBM 2026 · Short Paper · [录用名单 B2378](https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html#:~:text=B2378)
 
-- 支持 Word / 文字行程导入、事件上报、差异预览、确认和撤销。
-- 调整结果同步到时间线、城市关系地图、每日简报和离线导出内容。
-- 核心流程采用可解释的确定性规则，模糊输入和固定安排冲突交由用户确认。
+[CellSAM 交互图解](https://xinlei99.com/cellsam.html)将问题拆成两部分：已知细胞位置，能否画准轮廓？模型自己找细胞时，又会漏掉哪些？页面可比较原图、人工标注、基线和适配结果，以及同一批测试图像上的 PQ 和 F1。对照图取自论文，数据源自 Allen Institute for Cell Science。
 
-[GitHub](https://github.com/leoxin99/PixelTravelMap) · [在线产品](https://leoxin99.github.io/PixelTravelMap/dist/index.html) · [示例行程](https://leoxin99.github.io/PixelTravelMap/dist/italy_france_switzerland_demo.html)
+## 产品与工具
 
-### [糖宠照护](https://xinlei99.com/pet-diabetes-care-log/)
+- [问山河](https://wenshanhe.xinlei99.com/)：摇签发现目的地，收藏山河卡，再用行程助手安排行程。[行程助手源码](https://github.com/leoxin99/PixelTravelMap)
+- [糖宠照护](https://xinlei99.com/pet-diabetes-care-log/)：记录宠物饮食、血糖、用药和日常观察，整理成复诊报告。[产品设计思路](https://xinlei99.com/pet-diabetes.html)
+- [工作台与工具](https://xinlei99.com/#system)：任务交接、AI 简报、用户调研及交互动效分镜示例。
 
-面向初次照护糖尿病犬猫的家长，用较少步骤记录进食、测量、治疗执行和日常观察，并整理为复诊沟通材料。
+## 站点实现
 
-- 支持多宠档案、结构化照护记录、趋势分析、CSV 和打印报告。
-- 健康数据默认保存在本地，混合单位、缺失字段和资料审核状态会被明确提示。
-- 产品聚焦事实记录与兽医沟通，治疗方案由执业兽医负责。
+静态 HTML、CSS 和 JavaScript，中文与英文共用页面和交互。GitHub Pages 从 `main` 根目录发布。首页可直接打开 `index.html`；本地运行独立的糖宠应用需使用 HTTP，例如 `python -m http.server 8000 --bind 127.0.0.1`。
 
-[在线产品](https://xinlei99.com/pet-diabetes-care-log/) · [产品案例](https://xinlei99.com/pet-diabetes.html)
+| 文件 | 用途 |
+| --- | --- |
+| `index.html`、`cellsam.html`、`pet-diabetes.html` | 首页、论文、产品案例 |
+| `assets/content.js` | 经历、产品卡片、工具示例与实验数据 |
+| `assets/site.js`、`assets/studio.css` | 双语、文章图解、产品交互与页面布局 |
+| `assets/room.js` | 3D 视角、角色联动、时间轴和静态回退 |
+| `assets/studio/` | Blender 网格和预渲染图、显微视野、卡面、原创音乐与本地字体 |
+| `pet-diabetes-care-log/` | 独立运行的糖宠照护应用 |
 
-### [CellSAM：心肌细胞显微图像实例分割](https://xinlei99.com/cellsam.html)
+工作室使用 Blender 制作、Three.js 渲染。首屏先显示静态渲染，浏览器空闲且场景可见时再加载实时模型。节流网络、减少动态效果或不支持 WebGL 2 时，仍可切换五个年份查看静态场景。配乐仅在主动开启后加载。
 
-针对 hiPSC-CM 心肌细胞弱边界、粘连、形态差异和多通道信息对齐问题，推进视觉基础模型的场景适配与实验评估。
-
-- 覆盖 Transformer / ViT / SAM 模型适配、候选生成、训练调优和统一推理。
-- 通过 Oracle 与端到端评估拆分定位分割模型和自动候选链路的瓶颈。
-- 使用 Agent 辅助组织实验规划、配置审查、训练监控、结果复盘和论文交接。
-
-## Site Structure
-
-```text
-index.html          Portfolio homepage
-cellsam.html        CellSAM case detail page
-pet-diabetes.html   糖宠照护 product progress page
-pet-diabetes-care-log/  Runnable 糖宠照护 Web MVP
-assets/content.js   Main content data source
-assets/config.js    Optional analytics configuration
-assets/site.js      Client-side rendering
-assets/site.css     Visual styling
-assets/files/       Public, sanitized resume PDF
-assets/             Images and static assets
-```
-
-Local preparation notes, resume drafts, and interview materials live under `local-notes/` and are not part of the public site strategy.
-
-## Local Preview
-
-Open `index.html` directly in a browser, or run a local static server:
-
-```powershell
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Then visit:
-
-```text
-http://127.0.0.1:8000/index.html
-```
-
-## Editing Content
-
-Most homepage content lives in:
-
-```text
-assets/content.js
-```
-
-The site is intentionally static:
-
-- no backend;
-- no database;
-- no public API;
-- all links are relative or public project links.
-
-## Deployment
-
-This repository is deployed through GitHub Pages from the `main` branch root.
-
-Public URL:
-
-```text
-https://xinlei99.com/
-```
-
-## Public Resume
-
-The website links to the sanitized one-page product-manager resume at:
-
-```text
-assets/files/xin-lei-ai-product-manager-resume.pdf
-```
-
-It intentionally excludes a phone number and public WeChat ID. Private application copies under `local-notes/` are not modified or published.
-
-## Cloudflare Web Analytics
-
-Analytics is disabled by default. With an empty token, the site does not request or load any analytics script.
-
-To enable Cloudflare Web Analytics later, set the token in `assets/config.js`:
-
-```js
-window.PORTFOLIO_CONFIG = {
-  cloudflareAnalyticsToken: "YOUR_TOKEN"
-};
-```
-
-Cloudflare Web Analytics provides aggregate traffic insights. Do not treat it as a visitor identity tool, and review the applicable privacy and disclosure requirements before enabling it.
-
-## Custom Domain Migration
-
-GitHub Pages can continue hosting this site with a custom domain; no migration to another host is required.
-
-1. Buy and configure the domain with the registrar or DNS provider.
-2. Add the custom domain in the repository's GitHub Pages settings and follow GitHub's DNS instructions.
-3. Replace the current GitHub Pages URL in `index.html`, `cellsam.html`, `robots.txt`, `sitemap.xml`, and `assets/content.js`.
-4. Add the resulting `CNAME` file to the repository root.
-5. Wait for DNS validation, enable HTTPS, and verify every canonical and Open Graph URL.
-
-## Content Principles
-
-- Project status is labeled as shipped, prototype, product research, or research project.
-- Public claims link back to project artifacts, tests, research notes, or user evidence.
-- Public pages focus on user problems, product decisions, working outputs, and evaluation.
-- Detailed risk logs, release gates, and interview preparation remain in local project documents.
+[Three.js](assets/studio/three-license.txt) · [Lucide](assets/lucide-license.txt) · [Manrope](assets/studio/manrope-license.txt) · [IBM Plex Mono](assets/studio/ibm-license.txt)
