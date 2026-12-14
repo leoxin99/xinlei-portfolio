@@ -13,7 +13,8 @@
     if (resume) music.pause();
     if (!video.hasAttribute('src')) {
       video.poster = new URL('poster.jpg', base).href;
-      video.src = link.href;
+      video.preload = 'auto';
+      video.src = new URL('wenshanhe-stream.mp4', base).href;
       const track = document.createElement('track');
       track.kind = 'subtitles';
       track.srclang = 'en';
