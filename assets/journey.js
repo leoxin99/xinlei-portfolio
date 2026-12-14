@@ -363,6 +363,7 @@
     pinGroup=document.createElement('div');
     pinGroup.className='pins';
     view.append(pinGroup);
+    if(!ready)fitPosterPins();
     pickList=[];
     scratch=null;
     clue(false);
@@ -574,8 +575,18 @@
     view.removeAttribute('role');
     view.removeAttribute('aria-keyshortcuts');
   }
+  // In full screen the 80:57 poster is letterboxed. Its hit targets use
+  // image coordinates, while the live renderer projects into the full view.
+  function fitPosterPins(){
+    if(!mode){pinGroup.style.inset='';return;}
+    const w=view.clientWidth,h=view.clientHeight;
+    const fittedWidth=Math.min(w,h*80/57);
+    const x=(w-fittedWidth)/2,y=(h-fittedWidth*57/80)/2;
+    pinGroup.style.inset=y+'px '+x+'px';
+  }
   function resize(){
-    if(!ready)return;
+    if(!ready){fitPosterPins();return;}
+    pinGroup.style.inset='';
     const w=view.clientWidth,h=view.clientHeight;
     if(!w||!h)return;
     renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.38),2,mode?2048/w:1520/w,Math.sqrt(1660000/(w*h))));
