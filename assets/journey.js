@@ -787,7 +787,7 @@
     }
     wake();
   }
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume();}).observe(view);
+  new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;resume();}).observe(view);
   document.addEventListener('visibilitychange',resume);
   motion.addEventListener('change',()=>{halt();resetView();resume();});
   window.addEventListener('load',()=>idle(()=>{canAutoStart=true;resume();}),{once:true});

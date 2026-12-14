@@ -5,7 +5,7 @@
   function load(file){
     if(!cache.has(file))cache.set(file,new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='assets/journey/'+file+'?v=field4';
+      script.src='assets/journey/'+file+'?v=field6';
       script.onload=resolve;
       script.onerror=()=>{cache.delete(file);reject(new Error(file));};
       document.head.append(script);
@@ -44,8 +44,8 @@
     // Stay on the image until requested on metered or reduced-motion connections.
     const manual=reduced.matches||navigator.connection?.saveData;
     if(!manual){
-      const obs=new IntersectionObserver(([e])=>{
-        if(e.isIntersecting){obs.disconnect();enable();}
+      const obs=new IntersectionObserver(entries=>{
+        if(entries.at(-1).isIntersecting){obs.disconnect();enable();}
       },{rootMargin:'125px'});
       obs.observe(watches);
     }

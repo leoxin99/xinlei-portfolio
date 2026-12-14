@@ -239,7 +239,7 @@
     signals.forEach((b,i)=>{
       const k=keys[i],meta=metricInfo[k],n=reading[k];
       press(b,k===metric);
-      b.querySelector('em').textContent=paired&&k==='total_min'?tr('当晚睡眠','Sleep after'):tr(...meta);
+      b.querySelector('em').textContent=paired&&k==='total_min'?tr('当晚睡眠','That night’s sleep'):tr(...meta);
       b.querySelector('b').textContent=fmt(n,k);
       b.querySelector('small').textContent=n==null?tr('无记录','No data'):tr(meta[2],meta[3]);
     });

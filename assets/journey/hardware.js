@@ -197,8 +197,9 @@ window.makeHardware=function(T,host,build,options){
   surface.append(canvas);
   host.dataset.mounted='yes';
   new ResizeObserver(resize).observe(surface);
-  new IntersectionObserver(([e])=>{
-    visible=e.isIntersecting;last=0;
+  // A fast jump can queue both the off-screen and visible states in one callback.
+  new IntersectionObserver(entries=>{
+    visible=entries.at(-1).isIntersecting;last=0;
     if(visible)update();
   }).observe(surface);
   document.addEventListener('visibilitychange',update);

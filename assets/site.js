@@ -278,8 +278,8 @@
     $$('[data-setup]').forEach(b=>b.onclick=()=>{setup=b.dataset.setup;refresh();});
     $$('[data-step]').forEach(b=>b.onclick=()=>{field=(field+Number(b.dataset.step)+3)%3;refresh();});
     $$('[data-compare]').forEach(b=>b.onclick=()=>{reference=Number(b.dataset.compare);refresh();});
-    const reveal = new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting||started)return;
+    const reveal = new IntersectionObserver(entries=>{
+      if(!entries.at(-1).isIntersecting||started)return;
       started=true;reveal.disconnect();
       if (motion.matches || root.matches(':focus-within'))return;
       const anim=windowEl.animate([{'--split':'77%'},{'--split':'43%'}],{duration:1100,easing:'cubic-bezier(.32,.12,.13,1)'});

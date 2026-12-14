@@ -1258,7 +1258,7 @@ SOFTWARE.
   }
   let inView=true;
   if(window.IntersectionObserver){
-    new IntersectionObserver(entries=>{inView=entries[0].isIntersecting}).observe(canvas);
+    new IntersectionObserver(entries=>{inView=entries.at(-1).isIntersecting}).observe(canvas);
   }
   function loop(t){
     if($("cabin").hidden||document.hidden){running=false;return;}
