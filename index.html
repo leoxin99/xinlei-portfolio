@@ -16,7 +16,7 @@
     <link rel="icon" type="image/png" href="assets/studio/logo.png">
     <link rel="apple-touch-icon" href="assets/studio/logo.png">
     <link rel="stylesheet" href="assets/studio.css?v=field4">
-    <link rel="stylesheet" href="assets/explore.css?v=field5">
+    <link rel="stylesheet" href="assets/explore.css?v=campus1">
     <link rel="stylesheet" href="assets/wenshanhe/player.css?v=4">
     <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
     <script type="application/ld+json">
@@ -50,7 +50,7 @@
             <p class="kick"><i></i> LEIDEN&nbsp; / &nbsp;BEIJING</p>
             <h1 id="hero-title">Leo<span>.</span><strong data-en="Xin Lei">雷鑫</strong></h1>
             <p class="blurb" data-en="I studied computer science at Beijing Language and Culture University, focusing on language intelligence. For my MSc in AI at Leiden University, I worked on visual foundation models for biological images.">本科在北京语言大学读计算机，方向是语言智能。后来去莱顿大学读人工智能硕士，研究怎么用视觉大模型分析生物图像。</p>
-            <p class="blurb" data-en="I use AI agents to build small tools for my day-to-day work and life. I made Wenshanhe to pick weekend trips and Watch Assistant to see how I slept after a run.">平时用 AI 智能体做些工作和生活里用得上的小工具。周末拿不定主意去哪儿，就做了问山河。想知道跑步那晚睡得怎么样，又做了手表助手。</p>
+            <p class="blurb" data-en="I like trying out the latest AI models and agents on real tasks, at work and at home. I’m interested in what they can handle on their own and where human judgment matters. A few of those experiments grew into the tools below.">我喜欢钻研最新的大模型和 AI 智能体，常拿工作和生活里的实际问题做实验，看看哪些环节可以自动化，哪些需要人来判断。下面的小产品都源于这些尝试。</p>
             <p class="blurb" data-en="I like working out, climbing and hiking. I have a British Longhair named Lulu.">喜欢健身、攀岩和徒步。养了一只英国长毛猫露露。</p>
             <a class="headline-news" href="cellsam.html"><i data-icon="file-check-2"></i><span data-en="IEEE BIBM 2026 · Short paper accepted">IEEE BIBM 2026 · 第一作者短论文录用</span><i data-icon="arrow-up-right"></i></a>
             <div class="hero-actions">
@@ -65,6 +65,10 @@
               <button class="round" data-distance="-1" aria-label="拉远" data-en-aria="Zoom out"><i data-icon="zoom-out"></i></button>
               <button class="round" data-distance="1" aria-label="拉近" data-en-aria="Zoom in"><i data-icon="zoom-in"></i></button>
               <button class="round" data-reset aria-label="重置视角" data-en-aria="Reset view" hidden><i data-icon="rotate-ccw"></i></button>
+              <button class="clue-ticket" type="button" aria-expanded="false" aria-controls="scene-clue" aria-label="揭开彩蛋线索">
+                <span id="scene-clue" aria-live="polite"></span>
+                <span class="clue-foil" aria-hidden="true"><span data-en="Clue">刮开彩蛋</span></span>
+              </button>
               <button class="round enter" data-expand aria-label="全屏场景" data-en-aria="Full screen scene" aria-pressed="false"><i data-icon="maximize"></i><i data-icon="minimize"></i><span>进入场景</span></button>
             </div>
             <audio loop preload="none" data-track="assets/studio/canal.mp3"></audio>
@@ -73,6 +77,12 @@
             </div>
             <div class="world-caption">
               <div class="where"><span class="place" aria-live="polite"></span><div class="activities"></div></div>
+              <div class="court-tools" id="court-tools" role="group" aria-label="课后球场" data-en-aria="After class" hidden>
+                <button data-sport="0" aria-pressed="true" data-en="Basketball">篮球</button>
+                <button data-sport="1" aria-pressed="false" data-en="Badminton">羽毛球</button>
+                <button data-sport="2" aria-pressed="false" data-en="Volleyball">排球</button>
+                <button class="round" data-shut-court aria-label="收起球场选项" data-en-aria="Close sports"><i data-icon="x"></i></button>
+              </div>
               <div class="mill" hidden>
                 <div><strong>De Valk · 1743</strong><p data-en="This flour mill is the last surviving windmill on Leiden’s old ramparts. Its sails once powered the stones that ground grain.">这是莱顿老城墙上仅存的风车。风帆带动磨盘，把谷物磨成面粉。</p><a href="https://gemeente.leiden.nl/over-gemeente-leiden/molen-de-valk/" target="_blank" rel="noopener"><span data-en="City of Leiden">莱顿市档案</span><i data-icon="arrow-up-right"></i></a></div>
                 <div class="wind"><button data-wind="0" aria-pressed="false" data-en="Still">无风</button><button data-wind="1" aria-pressed="false" data-en="Breeze">微风</button><button data-wind="2" aria-pressed="true" data-en="Gust">强风</button></div>
@@ -82,7 +92,7 @@
               <div class="track">
                 <button class="round" data-tour aria-label="播放旅程" data-en-aria="Play journey" aria-pressed="false"><i data-icon="play"></i><i data-icon="pause"></i></button>
                 <div class="rail">
-                  <div class="route"><input type="range" class="scrub" min="0" max="4" step=".001" value="0" aria-label="旅行时间轴" data-en-aria="Journey timeline"></div>
+                  <div class="route"><input type="range" class="scrub" min="0" max="5" step=".001" value="0" aria-label="旅行时间轴" data-en-aria="Journey timeline"></div>
                   <div class="stops" role="group" aria-label="经历年份" data-en-aria="Journey years"></div>
                 </div>
               </div>
@@ -167,7 +177,7 @@
                 <span data-en="Trailer">宣传片</span> <time datetime="PT38S">00:38</time>
               </a>
             </div>
-            <p data-en="Not sure where to go? Draw a destination, explore 100 places in 3D and solve visual clues to stamp your album. Start an editable itinerary from a place you love.">还没想好去哪儿？摇一签，飞进三维山河。看景猜地点，给集邮册盖印。遇见喜欢的地方，就从这里安排行程。</p>
+            <p data-en="On a break? Throw a dart at a map of China. Draw a destination and see where your luck lands this year. Save the card for later or let the trip planner sketch out an itinerary.">工作间隙，往中国地图上扔支飞镖？摇一签，随机抽个景点，看看今年的好运落在哪儿。喜欢就让随行簿帮你排个行程，暂时走不开，先收张山河卡。</p>
             <div class="links">
               <a class="line-link" href="https://wenshanhe.xinlei99.com/" target="_blank" rel="noopener"><span data-en="Open Wenshanhe">打开问山河</span><i data-icon="arrow-up-right"></i></a>
               <a href="https://leoxin99.github.io/PixelTravelMap/dist/italy_france_switzerland_demo.html" target="_blank" rel="noopener" data-en="Sample itinerary">路线示例</a>
@@ -195,7 +205,7 @@
               <span class="visually-hidden" role="status"></span>
             </div>
             <h3 data-en="Pet Diabetes Care">糖宠照护</h3>
-            <p data-en="I didn’t know dogs could get diabetes until a toy poodle close to me was diagnosed. I built this diary to keep track of meals and glucose readings, and to remember what to ask the vet.">身边的一只泰迪确诊后，我才知道狗也会得糖尿病。刚开始照护它，吃了多少、血糖测了几次，到了医院很难说全。我做了这本日记，平时随手记，复诊时带着去。</p>
+            <p data-en="When my toy poodle was diagnosed with diabetes, I had a lot to learn about daily care. I built this diary for people caring for diabetic dogs and cats. It brings together veterinary resources, a long-term log of meals, medication and blood glucose, and trend charts to review at the next vet visit.">我养的小泰迪确诊糖尿病后，我查了不少资料，才知道在家该怎么配合治疗。这本日记为糖尿病犬猫的家长整理了基础照护资料，支持长期记录饮食、用药和血糖，并生成血糖曲线和复诊摘要。</p>
             <div class="links">
               <a class="line-link" href="pet-diabetes-care-log/index.html"><span data-en="Open the app">体验糖宠照护</span><i data-icon="arrow-up-right"></i></a>
               <a href="pet-diabetes.html" data-en="The story behind it">这本日记的由来</a>
@@ -209,13 +219,14 @@
           <div class="watch-copy">
             <div class="section-no"><span>03</span> WATCH ASSISTANT</div>
             <h2 data-en="Watch Assistant">手表助手</h2>
-            <p class="watch-lead" data-en="Your workout. And the night that followed.">白天练了多久，夜里睡了多久。</p>
-            <p data-en="See a week of workouts and sleep from Garmin or Apple Watch in one chart. Pick a day for a closer look, or compare steps and resting heart rate with last week’s.">手表助手把佳明或 Apple Watch 记录的运动和当晚的睡眠自动配对，一张图看完一周。步数和静息心率，也能和上周比一比。</p>
+            <p class="watch-lead" data-en="How does today compare with your usual?">今天的状态，和平时比呢？</p>
+            <p data-en="Garmin and Apple Watch track training load. I built a private dashboard to put workouts, sleep and heart rate on one timeline. Charts update after each sync. In the private version, you can choose which stats to include in a shareable workout poster.">佳明和 Apple Watch 都能查看训练负荷。手表助手把每天的训练、睡眠和心率放在同一条时间线上，同步后自动更新图表。私人版还能选出想分享的数据，生成一张运动海报。</p>
+            <p data-en="Zoom in on a single split or set, or compare your resting heart rate with your own 28-day baseline. With enough records, the dashboard checks six weeks of data for a link between shorter nights and higher resting heart rate the next day.">跑步能细看每公里配速，力量训练能逐组回顾。静息心率以自己过去 28 天的记录为参照。数据充足时，还能对照近六周的记录，看睡得少的那几晚，第二天的静息心率是否也偏高。</p>
             <div class="links">
-              <a class="accent-button" href="watch.html#sleep"><i data-icon="activity"></i><span data-en="View chart">查看对照图</span></a>
+              <a class="accent-button" href="watch.html#week"><i data-icon="activity"></i><span data-en="Sample week">周报示例</span></a>
               <a class="line-link" href="watch.html#cabin"><span data-en="Aurora Cabin">极光小屋</span><i data-icon="arrow-up-right"></i></a>
             </div>
-            <a class="line-link watch-code" target="_blank" rel="noopener" href="https://github.com/leoxin99/watch-asistant"><span>GitHub</span><i data-icon="arrow-up-right"></i></a>
+            <a class="line-link watch-code" target="_blank" rel="noopener" href="https://github.com/leoxin99/watch-asistant"><span data-en="Set up your dashboard on GitHub">在 GitHub 查看接入方式</span><i data-icon="arrow-up-right"></i></a>
           </div>
           <figure class="preview-device">
             <div class="device-view" role="group" aria-label="手表 3D 模型" data-en-aria="3D watch models" tabindex="0"><img src="assets/journey/watches.webp" width="1152" height="900" loading="lazy" alt="Garmin · Apple Watch"></div>
@@ -235,6 +246,25 @@
         <div class="experience"></div>
       </section>
     </main>
+    <dialog id="corpus" class="campus-book" aria-labelledby="corpus-title">
+      <header>
+        <small data-en="BLCU / Undergraduate project">北京语言大学 / 本科毕业设计</small>
+        <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+      </header>
+      <h2 id="corpus-title" data-en="Reading a sentence">读懂一句话</h2>
+      <p data-en="For my computer science degree, I used a Chinese corpus from BLCU’s language intelligence lab to build a website that separates text into words and identifies sentiment.">本科读计算机科学与技术，方向是语言智能。毕业设计用北语语言智能实验室的汉语语料库做了一个网站，给中文文本分词，识别句子里的情感倾向。</p>
+      <div class="sentence-nav"><small data-en="Campus examples">校园例句</small>
+        <button data-sentence="-1" aria-label="上一句" data-en-aria="Previous example"><i data-icon="chevron-left"></i></button>
+        <output></output>
+        <button data-sentence="1" aria-label="下一句" data-en-aria="Next example"><i data-icon="chevron-right"></i></button>
+      </div>
+      <div class="sentence" aria-live="polite">
+        <blockquote lang="zh-CN"></blockquote>
+        <p class="translation" lang="en"></p>
+        <div class="tokens" lang="zh-CN"></div>
+        <div class="sentiment"><span data-en="Sentiment">情感倾向</span><strong></strong></div>
+      </div>
+    </dialog>
     <dialog class="history" aria-labelledby="history-title">
       <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
       <figure>
@@ -381,11 +411,11 @@
     </dialog>
     <div class="toast" role="status"></div>
     <script src="assets/config.js"></script>
-    <script src="assets/studio/icons.js?v=field4"></script>
-    <script src="assets/content.js?v=field4"></script>
-    <script src="assets/site.js?v=field6"></script>
-    <script src="assets/devices.js?v=field6"></script>
-    <script src="assets/journey.js?v=field6"></script>
+    <script src="assets/studio/icons.js?v=campus1"></script>
+    <script src="assets/content.js?v=campus1"></script>
+    <script src="assets/site.js?v=campus1"></script>
+    <script src="assets/devices.js?v=campus1"></script>
+    <script src="assets/journey.js?v=campus1"></script>
     <script src="assets/wenshanhe/player.js?v=5"></script>
   </body>
 </html>

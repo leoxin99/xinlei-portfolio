@@ -5,7 +5,8 @@
   function load(file){
     if(!cache.has(file))cache.set(file,new Promise((resolve,reject)=>{
       const script=document.createElement('script');
-      script.src='assets/journey/'+file+'?v=field6';
+      const set=file==='scenery.js'?'campus1':'field6';
+      script.src='assets/journey/'+file+'?v='+set;
       script.onload=resolve;
       script.onerror=()=>{cache.delete(file);reject(new Error(file));};
       document.head.append(script);

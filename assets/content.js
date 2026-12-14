@@ -1,11 +1,18 @@
 window.PORTFOLIO_CONTENT = {
   scenes: [
     {
-      year: "2018", period: "2018.09 – 2022.06",
+      year: "2018",
       stop: ["故宫","Palace"],
       place: ["北京 · 故宫午门", "Beijing · Meridian Gate"],
+      story: ["2018 年，来北京上大学。从故宫午门出发，下一站是北语的梧桐大道。", "I came to Beijing for university in 2018. From the Meridian Gate, the next stop is the tree-lined avenue at BLCU."]
+    },
+    {
+      year: "2018", period: "2018.09 – 2022.06",
+      stop: ["北语","BLCU"],
+      place: ["北语 · 梧桐大道", "BLCU · Wutong Avenue"],
       title: ["北京语言大学 · 计算机科学与技术本科", "Beijing Language and Culture University · Computer Science"],
-      story: ["在北京语言大学读计算机科学与技术，方向是语言智能。毕业后修读了国际贸易与政治第二学位。", "Computer science with a focus on language intelligence at BLCU, followed by a second degree program in International Trade and Politics."]
+      story: ["在北语读计算机科学与技术，方向是语言智能。毕业设计用实验室的汉语语料做了一个分词和情感识别网站。课余打篮球、羽毛球和排球。", "I studied computer science with a focus on language intelligence. For my final project, I built a Chinese word segmentation and sentiment analysis website. After class, I played basketball, badminton and volleyball."],
+      background: ["在北京语言大学读计算机科学与技术，方向是语言智能。用语言智能实验室的汉语语料库做了一个中文分词和情感识别网站，作为本科毕业设计。毕业后修读了国际贸易与政治第二学位。", "I studied computer science with a focus on language intelligence. For my final project, I built a site for Chinese word segmentation and sentiment analysis using a corpus from the language intelligence lab. I later pursued a second degree in International Trade and Politics."]
     },
     {
       year: "2022", period: "2022.09 – 2022.11",
@@ -34,11 +41,12 @@ window.PORTFOLIO_CONTENT = {
       stop: ["独立开发","Studio"],
       place: ["独立开发 · 夜间工作室", "Independent projects · Night studio"],
       title: ["独立开发 · 问山河、糖宠照护、手表助手", "Independent projects · Wenshanhe, Pet Diabetes Care and Watch Assistant"],
-      story: ["用问山河选目的地，给宠物记照护日记，或把手表里的睡眠和运动记录放在一起看。", "Travel cards for the next trip, a care diary for pets, and a weekly view of sleep and activity from a watch."],
+      story: ["用问山河选目的地，给宠物记照护日记，也把手表里的训练、睡眠和心率记录做成了个人看板。", "Travel cards for the next trip, a care diary for pets, and a personal dashboard for workouts, sleep and heart rate."],
       url: "#projects"
     }
   ],
   routes: [
+    ["从故宫午门到学院路，去北语看一看。", "From the Meridian Gate to the BLCU campus on Xueyuan Road."],
     ["从北京语言大学的计算机课堂，到小米的手机影像团队。", "Between computer science at BLCU and the camera team at Xiaomi."],
     ["在北京做手机影像，后来到荷兰莱顿读人工智能。", "I worked on mobile imaging in Beijing before moving to Leiden to study AI."],
     ["沿着莱顿的运河，从课堂走进实验室。", "Along a Leiden canal, from the lecture hall to the imaging lab."],

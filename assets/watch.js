@@ -450,6 +450,8 @@
   }
   $$('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));
   function openSection(){
+    $('#desk').classList.toggle('chart-first',['#week','#sleep'].includes(location.hash));
+    if(location.hash==='#week')selectInsight('peak');
     if(location.hash==='#sleep')selectInsight('sleep');
     switchMode(location.hash==='#cabin'?'cabin':'desk',false);
   }

@@ -110,6 +110,7 @@
     let index=0, route=-1;
     const timeline=$('.stops');
     const scrub=$('.scrub');
+    scrub.max=String(scenes.length-1);
     const tour=$('[data-tour]');
     const update = () => {
       const entry=scenes[index];
@@ -118,7 +119,8 @@
         const from=Math.floor(route/2)+route%2, to=from+(route%2?-1:1);
         label=t(...scenes[from].stop)+' → '+t(...scenes[to].stop);
       }
-      $('.place').innerHTML=svg('map-pin')+label;
+      const sharedYear=index>0&&scenes[index-1].year===entry.year;
+      $('.place').innerHTML=svg('map-pin')+(sharedYear&&route<0?entry.year+' · ':'')+label;
       const story=$('.world-story');
       story.textContent=t(...(route>=0?routes[Math.floor(route/2)]:entry.story));
       if(entry.url&&route<0) {
@@ -133,6 +135,7 @@
       tour.setAttribute('aria-label',tour.title);
       $$('button',timeline).forEach((btn,i)=>{
         press(btn,route<0&&i===index);
+        if(i&&scenes[i-1].year===scenes[i].year)btn.textContent=t(...scenes[i].stop);
         btn.title=scenes[i].year+' · '+t(...scenes[i].place);
         btn.setAttribute('aria-label',btn.title);
       });
@@ -184,7 +187,7 @@
       host.append(d);
       return d;
     }
-    for(const s of [...scenes].reverse()) details(list,s.title,[s.period,s.period],s.story,s.url);
+    for(const s of [...scenes].reverse()) if(s.period) details(list,s.title,[s.period,s.period],s.background||s.story,s.url);
   }
   function setupViewer() {
     const root=$('.viewer'), windowEl=$('.slideview'), boundary=$('input',root);

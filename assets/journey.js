@@ -7,7 +7,8 @@
   const lite=navigator.connection?.saveData || ['2g','slow-2g'].includes(navigator.connection?.effectiveType);
   const engine=$('[data-render]'), reset=$('[data-reset]'), expand=$('[data-expand]');
   const region=stage.closest('.intro'), range=$('.scrub'), tour=$('[data-tour]');
-  const posters=['beijing','xiaomi','rapenburg','microscopy','night'];
+  const posters=['beijing','blcu','xiaomi','rapenburg','microscopy','night'];
+  const lastStop=posters.length-1;
   const TAU=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
   const curve=x=>x*x*(3-2*x);
   const smooth=(x,y,t)=>x+(y-x)*t;
@@ -23,6 +24,8 @@
   const points=[
     [['cat','paw-print','树下的猫洞','Cat passage',[3.51,.81,1.21],[1.07,.93,.78],[.677,.668]],
      ['light','lamp','点灯','Lanterns',[-4.07,2.2,1.98],[.643,1.05,.62],[.235,.464]]],
+    [['corpus','book-open','语料本','Notebook',[-3.46,1.16,.37],[1.05,.89,.68],[.3075,.54]],
+     ['court','volleyball','课后球场','Ball court',[4.44,1.43,.07],[1.56,1.51,1.04],[.739,.572]]],
     [['phone','smartphone','拆开手机','Explore the phone',[-3.34,2.65,-.35],[1.25,2.27,.56],[.305,.41]],
      ['camera','camera','拍张照','Postcard',[3.493,1.76,-.413],[1.16,1.05,.76],[.69,.514]]],
     [['mill','wind','风车','Windmill',[-5.17,3.51,-1.38],[1.53,1.7,1.19],[.214,.298]],
@@ -36,9 +39,86 @@
      ['pet','dog','糖宠照护','Pet diary',[-3.788,1.33,3.827],[.95,1.14,.696],[.225,.628],'pet-diabetes.html']]
   ];
   let lamps=false;
-  const actors={lantern:0,x:0,z:0,away:0,hide:0,peek:0,catStride:0,wind:0,yaw:null,stroke:0,greeting:0,gazeX:0,gazeY:0,accent:null};
+  const actors={lantern:0,x:0,z:0,away:0,hide:0,peek:0,catStride:0,wind:0,yaw:null,stroke:0,greeting:0,gazeX:0,gazeY:0,accent:null,sport:0,shot:1};
   const actions=$('.activities'), mill=$('.mill');
   const tr=(cn,en)=>document.documentElement.lang==='en'?en:cn;
+  const ticket=$('.clue-ticket'),message=$('#scene-clue');
+  const clues=[
+    ['cat','树下藏着猫洞','A cat tunnel!'],
+    ['court','下课打什么球？','Three sports!'],
+    ['camera','相机会冲印照片','A photo to keep'],
+    ['clock','钟里藏着谁？','Inside the clock'],
+    ['channels','试试叠加荧光','Layers of light'],
+    ['watch','屏幕通往小屋','A hidden cabin']
+  ];
+  let scratch,clueTimer,revealedByDrag=false;
+  function clue(open){
+    const [key,cn,en]=clues[stop];
+    ticket.setAttribute('aria-expanded',String(open));
+    ticket.setAttribute('aria-label',open?tr(cn,en)+tr('，收起线索',', hide clue'):tr('揭开彩蛋线索','Reveal hidden clue'));
+    ticket.title=open?tr('收起线索','Hide clue'):tr('刮开彩蛋线索','Scratch for a clue');
+    message.textContent=open?tr(cn,en):'';
+    if(!open){
+      ticket.style.removeProperty('--left');
+      ticket.style.removeProperty('--right');
+    }
+    clearTimeout(clueTimer);
+    for(const {id,pin} of pickList)pin.classList.toggle('hinted',open&&id===key);
+    if(open)clueTimer=setTimeout(()=>$('.pin.hinted')?.classList.remove('hinted'),2800);
+  }
+  ticket.onpointerdown=e=>{
+    if(e.button!==0||!e.isPrimary)return;
+    revealedByDrag=false;
+    if(ticket.getAttribute('aria-expanded')==='true')return;
+    const r=ticket.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*100;
+    scratch={id:e.pointerId,min:x,max:x,rect:r};
+    ticket.setPointerCapture(e.pointerId);
+  };
+  ticket.onpointermove=e=>{
+    if(e.pointerId!==scratch?.id)return;
+    const x=clamp((e.clientX-scratch.rect.left)/scratch.rect.width*100,0,100);
+    scratch.min=Math.min(scratch.min,x);scratch.max=Math.max(scratch.max,x);
+    if(scratch.max-scratch.min<3)return;
+    if(!message.textContent)message.textContent=tr(...clues[stop].slice(1));
+    ticket.style.setProperty('--left',Math.max(0,scratch.min-9)+'%');
+    ticket.style.setProperty('--right',Math.min(100,scratch.max+9)+'%');
+  };
+  // A touch swipe may not synthesize a click. On mouse, consume the follow-up click.
+  ticket.onpointerup=e=>{
+    if(e.pointerId!==scratch?.id)return;
+    revealedByDrag=scratch.max-scratch.min>=3;
+    scratch=null;
+    if(revealedByDrag)clue(true);
+  };
+  ticket.onpointercancel=e=>{
+    if(e.pointerId===scratch?.id){scratch=null;clue(false);}
+  };
+  ticket.onclick=e=>{
+    if(revealedByDrag&&e.detail){revealedByDrag=false;return;}
+    clue(ticket.getAttribute('aria-expanded')!=='true');
+  };
+  const notebook=document.getElementById('corpus'),court=$('.court-tools');
+  const examples=[
+    ['我|喜欢|梧桐|树下|的|阳光','I love the sunlight under the plane trees.','积极','Positive'],
+    ['今天|下午|有|排球|课','There’s a volleyball class this afternoon.','中性','Neutral'],
+    ['下雨|了|，|没|打成|篮球|，|真|遗憾','It rained, so we couldn’t play basketball. What a shame.','消极','Negative']
+  ];
+  let example=0;
+  function showSentence(){
+    const [words,en,cnTone,enTone]=examples[example],tokens=words.split('|');
+    notebook.querySelector('output').textContent=(example+1)+' / '+examples.length;
+    notebook.querySelector('blockquote').textContent=tokens.join('')+'。';
+    notebook.querySelector('.translation').textContent=en;
+    notebook.querySelector('.tokens').replaceChildren(...tokens.map(word=>{
+      const tag=document.createElement('span');tag.textContent=word;return tag;
+    }));
+    notebook.querySelector('.sentiment strong').textContent=tr(cnTone,enTone);
+  }
+  for(const b of notebook.querySelectorAll('[data-sentence]'))b.onclick=()=>{
+    example=(example+Number(b.dataset.sentence)+examples.length)%examples.length;
+    showSentence();
+  };
   let goalX=0,goalZ=0,walkTo=false,wind=1,catTime=0,away=false,hideCat=false;
   let distance=1,zoom=1,pan=0,panZ=0,focalX=0,focalZ=0,castRay,ndc,floor,hitbox,intersection;
   let wayPoint,anchorId=-1,pickList=[],pinGroup=null;
@@ -156,7 +236,7 @@
         }
         await src.decode();
       }catch{src=still;}
-      if(stop!==1||scrub||run||document.querySelector('dialog[open]'))return;
+      if(stop!==2||scrub||run||document.querySelector('dialog[open]'))return;
     }
     const raw=document.createElement('canvas');
     if(src===canvas)draw();
@@ -205,11 +285,34 @@
   function palacePoster(){
     if(!ready&&stop===0)still.src='assets/journey/'+(lamps?(hideCat?'lanterns-hide':'lanterns'):(hideCat?'hide':'beijing'))+'.webp';
   }
+  function playSport(index){
+    actors.sport=index;actors.shot=motion.matches ? .45 : 0;
+    court.querySelectorAll('[data-sport]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sport===index)));
+    if(!ready)still.src='assets/journey/'+['blcu','blcu-badminton','blcu-volleyball'][index]+'.webp';
+    wake();
+  }
+  function showCourt(open){
+    court.hidden=!open;
+    $('[data-object=court]')?.setAttribute('aria-expanded',String(open));
+    if(open){
+      if(!ready&&!failed&&!lite&&!motion.matches)start();
+      playSport(actors.sport);
+      if(ready&&!motion.matches)aimAt(3.04,0,1.5);
+    }else if(ready)aimAt(0,0,1);
+  }
+  for(const b of court.querySelectorAll('[data-sport]'))b.onclick=()=>playSport(+b.dataset.sport);
+  function closeCourt(){
+    showCourt(false);
+    $('[data-object=court]')?.focus({preventScroll:true});
+  }
+  $('[data-shut-court]').onclick=closeCourt;
   function act(id,origin){
     if(run||scrub)return;
     halt();
     if(id==='scope') document.dispatchEvent(new CustomEvent('journey:inspect',{detail:origin}));
     if(id==='history')document.querySelector('dialog.history').showModal();
+    if(id==='corpus'){showSentence();notebook.showModal();}
+    if(id==='court')showCourt(court.hidden);
     if(['easel','clock','channels'].includes(id))document.getElementById(id).showModal();
     if(id==='camera')takePhoto();
     if(id==='light'){
@@ -242,6 +345,7 @@
       if(id==='light')link.setAttribute('aria-pressed',String(lamps));
       if(id==='cat')link.setAttribute('aria-pressed',String(hideCat));
       if(id==='mill')link.setAttribute('aria-expanded',String(!mill.hidden));
+      if(id==='court')link.setAttribute('aria-expanded',String(!court.hidden));
       pin.title=label;
       pin.setAttribute('aria-label',label);
     }
@@ -260,10 +364,15 @@
     pinGroup.className='pins';
     view.append(pinGroup);
     pickList=[];
+    scratch=null;
+    clue(false);
+    ticket.disabled=anchorId<0;
     if(anchorId<0)return;
     for(const [id,glyph,cn,en,loc,box,uv,href] of points[anchorId]){
       const link=document.createElement(href?'a':'button');
       link.dataset.object=id;
+      if(id==='court')link.setAttribute('aria-controls','court-tools');
+      if(id==='corpus')link.setAttribute('aria-haspopup','dialog');
       if(href){link.href=href;if(href.startsWith('https:')){link.target='_blank';link.rel='noopener';}}
       link.innerHTML=window.studioIcons[glyph]+'<span></span>'+(href?window.studioIcons['arrow-up-right']:'');
       link.onclick=()=>act(id,link);
@@ -304,6 +413,9 @@
   }
   function enterTravel(){
     region.classList.remove('lantern-hour');
+    if(!court.hidden)showCourt(false);
+    if(!ready&&actors.sport&&stop===1)still.src='assets/journey/blcu.webp';
+    actors.sport=0;actors.shot=1;
     if(!mill.hidden)shutMill();
     if((hideCat||lamps)&&!ready&&stop===0)still.src='assets/journey/beijing.webp';
     lamps=false;
@@ -313,6 +425,7 @@
     labelActions();
   }
   function stepActors(ms,speed){
+    if(actors.shot<1&&!motion.matches)actors.shot=Math.min(1,actors.shot+ms/2100);
     const a=actors, dx=goalX-a.x,dz=goalZ-a.z,remaining=Math.hypot(dx,dz);
     const stride=motion.matches?remaining:Math.min(ms*.0045,remaining);
     if(remaining>.001){
@@ -349,7 +462,7 @@
     if(Math.abs(a.lantern-Number(lamps))<.002)a.lantern=Number(lamps);
     const old=zoom;zoom=smooth(zoom,distance,k);
     pan=smooth(pan,focalX,k);panZ=smooth(panZ,focalZ,k);
-    return a.lantern!==Number(lamps)||!!a.greeting||!!a.stroke||remaining>.002||Math.abs(zoom-old)>.0001||Math.abs(a.away-Number(away))>.001||
+    return a.shot<1||a.lantern!==Number(lamps)||!!a.greeting||!!a.stroke||remaining>.002||Math.abs(zoom-old)>.0001||Math.abs(a.away-Number(away))>.001||
       (hideCat?a.peek<1:a.hide>0)||wind>1;
   }
   function setDistance(dir){
@@ -357,7 +470,10 @@
     aimAt(next<1.15?0:actors.x,next<1.15?0:actors.z,next);
   }
   stage.querySelectorAll('[data-distance]').forEach(b=>b.onclick=()=>setDistance(.21*Number(b.dataset.distance)));
-  document.addEventListener('portfolio:language',labelActions);
+  document.addEventListener('portfolio:language',()=>{
+    labelActions();clue(ticket.getAttribute('aria-expanded')==='true');
+    if(notebook.open)showSentence();
+  });
   landmarks();
   async function performers() {
     const [joints,b64]=window.journeyCast;
@@ -474,6 +590,7 @@
   // needed for the base and skyline when the visitor tilts the camera.
   const peaks=[
     [[-4.9,5.5,-3.2],[3.7,6.47,-3.4],[-3.1,5.48,-2.31],[3.1,5.48,-2.31],[-5,4.37,-3],[5,4.37,-3]],
+    [[-4.6,5.74,-2.94],[4.6,5.74,-2.94],[0,5.11,-3.85],[-2.2,5.87,-.16],[2.2,5.87,-.16]],
     [[-4.9,5.91,-3.2],[3.7,6.58,-3.4],[0,5.5,-3.6]],
     [[-2.33,6.72,-2.49],[3.7,6.47,-3.4],[-5.17,5.52,-1.33],[-6.8,4.6,-1.33]],
     [[-5.5,4.55,-3.61],[5.5,4.55,-3.61],[-1,5.64,-1.4],[3,5.64,-1.4]],
@@ -485,12 +602,12 @@
     let extent=bottom+.21;
     for(const [x,y,z] of peaks[index])
       extent=Math.max(extent,(y-lookY)*flat-(x*sx+z*cz)*rise+.23);
-    return Math.min(1,camera.top/extent);
+    return Math.min(index===1 ? .936 : 1,camera.top/extent);
   }
   let night=-1,dusk=-1;
   function draw(){
     const cx=position*map.spacing,between=Math.sin(Math.PI*position)**2;
-    const nighttime=curve(clamp(position-3,0,1));
+    const nighttime=curve(clamp(position-(lastStop-1),0,1));
     const glow=actors.lantern*(1-clamp(position,0,1));
     if(night!==nighttime||glow!==dusk){
       dusk=glow;
@@ -536,9 +653,9 @@
   }
   function setPosition(value){
     const old=position;
-    position=clamp(value,0,4);
+    position=clamp(value,0,lastStop);
     range.value=String(position);
-    stage.style.setProperty('--progress',(position*25)+'%');
+    stage.style.setProperty('--progress',(position*100/lastStop)+'%');
     const next=Math.round(position);
     const crossing=ready && Math.abs(position-next)>.264?Math.floor(position):-1;
     const route=crossing<0?-1:crossing*2+Number(old>position);
@@ -569,7 +686,7 @@
   }
   function go(p,auto=false){
     if(!auto)autoplay(false);
-    const destination=clamp(Math.round(p),0,4);
+    const destination=clamp(Math.round(p),0,lastStop);
     const gap=Math.abs(position-destination);
     if(!gap){run=null;wake();return;}
     resetView();
@@ -597,7 +714,7 @@
       if(t>=1){run=null;if(riding)after=3100;}
     }else if(riding){
       after-=ms;
-      if(after<=0){if(stop===4)autoplay(false);else go(stop+1,true);}
+      if(after<=0){if(stop===lastStop)autoplay(false);else go(stop+1,true);}
     }
     const dx=position-prev;
     if(Math.abs(dx)>.0002)direction=dx>0?1:-1;
@@ -622,10 +739,10 @@
   tour.addEventListener('click',()=>{
     if(riding){halt();return;}
     run=null;
-    if(position===4){setPosition(0);prev=0;resetView();}
+    if(position===lastStop){setPosition(0);prev=0;resetView();}
     autoplay(true);
     if(position===0)after=1500;
-    else go(Math.min(4,Math.floor(position)+1),true);
+    else go(Math.min(lastStop,Math.floor(position)+1),true);
     wake();
   });
   // A tap chooses a stop; dragging previews an exact position, even in reverse.
@@ -644,7 +761,7 @@
     go(position);
   }
   function coordinate(x){
-    return clamp((x-pointer.left)*4/pointer.width,0,4);
+    return clamp((x-pointer.left)*lastStop/pointer.width,0,lastStop);
   }
   range.addEventListener('pointerdown',e=>{
     if(e.button!==0 || pointer)return;
@@ -677,7 +794,7 @@
   range.addEventListener('blur',()=>{pointer=null;release();});
   range.addEventListener('keydown',e=>{
     const anchor=run?.to??stop;
-    const targets={ArrowLeft:anchor-1,ArrowDown:anchor-1,ArrowRight:anchor+1,ArrowUp:anchor+1,Home:0,End:4,PageUp:anchor+1,PageDown:anchor-1};
+    const targets={ArrowLeft:anchor-1,ArrowDown:anchor-1,ArrowRight:anchor+1,ArrowUp:anchor+1,Home:0,End:lastStop,PageUp:anchor+1,PageDown:anchor-1};
     if(e.key in targets){e.preventDefault();go(targets[e.key]);}
   });
   const pointers=new Map();
@@ -771,6 +888,7 @@
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
     if(!mill.hidden){shutMill();return;}
+    if(!court.hidden){closeCourt();return;}
     if(mode)immersive(false);
   });
   document.addEventListener('close',()=>{last=0;wake();},true);
