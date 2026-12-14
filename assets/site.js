@@ -2,7 +2,7 @@
   'use strict';
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const { scenes, charts, skills, destinations } = window.PORTFOLIO_CONTENT;
+  const { scenes, routes, destinations } = window.PORTFOLIO_CONTENT;
   const t = (zh, en) => document.documentElement.lang === 'en' ? en : zh;
   const icons = window.studioIcons;
   const svg = name => icons[name];
@@ -11,12 +11,6 @@
   const switchers = [];
   const mobile = $('.menu');
   const nav = $('#nav');
-  // ES modules in the standalone demo require HTTP, even for a local preview.
-  if (location.protocol === 'file:') {
-    for(const a of $$('a[href^="pet-diabetes-care-log/"]')) {
-      a.href = new URL(a.getAttribute('href'), 'https://xinlei99.com/').href;
-    }
-  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   // Jump to deep links before enabling smooth in-page navigation. Otherwise
   // the initial animated scroll can start the 3D module on a product visit.
@@ -44,6 +38,7 @@
     $$('[data-lang]').forEach(btn=>press(btn,btn.dataset.lang===lang));
     $$('button[aria-label],a.round').forEach(el=>{el.title=el.getAttribute('aria-label');});
     switchers.forEach(refresh=>refresh());
+    document.dispatchEvent(new CustomEvent('portfolio:language'));
   }
   $$('[data-lang]').forEach(b=> b.onclick = () => {
     localize(b.dataset.lang);
@@ -77,7 +72,6 @@
   }
   const contact=$('.contact');
   $('[data-contact-open]').onclick=()=>{menu(false);contact.showModal();};
-  if($('.workbench'))$('.workbench').onclick=()=>$('.lightbox').showModal();
   $$('dialog').forEach(dialog=>{
     $('[data-close]',dialog).onclick=()=>dialog.close();
     dialog.onclick=e=>{
@@ -113,22 +107,32 @@
   });
   function setupWorld() {
     const stage=$('.world');
-    let index=3;
+    let index=0, route=-1;
     const timeline=$('.stops');
+    const scrub=$('.scrub');
+    const tour=$('[data-tour]');
     const update = () => {
       const entry=scenes[index];
-      $('.place').innerHTML=svg('map-pin')+t(...entry.place);
+      let label=t(...entry.place);
+      if(route>=0){
+        const from=Math.floor(route/2)+route%2, to=from+(route%2?-1:1);
+        label=t(...scenes[from].stop)+' → '+t(...scenes[to].stop);
+      }
+      $('.place').innerHTML=svg('map-pin')+label;
       const story=$('.world-story');
-      story.textContent=t(...entry.story);
-      if(entry.url) {
+      story.textContent=t(...(route>=0?routes[Math.floor(route/2)]:entry.story));
+      if(entry.url&&route<0) {
         const link=document.createElement('a');
         link.href=entry.url;
         link.innerHTML=(entry.url==='#projects'?t('体验产品','Try the products'):t('查看研究','Read the study'))+svg('arrow-up-right');
         story.append(' ',link);
       }
       $('.scene img').alt=t('Leo 和露露 · ','Leo and Lulu · ')+t(...entry.place);
+      scrub.setAttribute('aria-valuetext',route>=0?label:entry.year+' · '+label);
+      tour.title=tour.getAttribute('aria-pressed')==='true'?t('暂停旅程','Pause journey'):t('播放旅程','Play journey');
+      tour.setAttribute('aria-label',tour.title);
       $$('button',timeline).forEach((btn,i)=>{
-        press(btn,i===index);
+        press(btn,route<0&&i===index);
         btn.title=scenes[i].year+' · '+t(...scenes[i].place);
         btn.setAttribute('aria-label',btn.title);
       });
@@ -136,16 +140,19 @@
     scenes.forEach((entry,i)=>{
       const btn=document.createElement('button');
       btn.textContent=entry.year;
-      btn.onclick=()=>{
-        if(index===i)return;
-        index=i;
-        update();
-        stage.dispatchEvent(new CustomEvent('studio:select',{detail:i}));
-        animate($('.place'),[{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],300);
-      };
+      btn.onclick=()=>stage.dispatchEvent(new CustomEvent('journey:go',{detail:i}));
       timeline.append(btn);
     });
     switchers.push(update);
+    stage.addEventListener('journey:station',e=>{
+      const previous=route;
+      index=e.detail.stop;
+      route=e.detail.route;
+      if(previous===route&&route!==-1)return;
+      update();
+      animate($('.place'),[{opacity:.52,transform:'translateY(4px)'},{opacity:1,transform:'none'}],240);
+    });
+    stage.addEventListener('journey:tour',update);
     const audio=$('audio'), sound=$('[data-music]');
     audio.volume=.33;
     sound.onclick=async()=>{
@@ -159,10 +166,9 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();});
     addEventListener('pagehide',()=>audio.pause());
     const list=$('.experience');
-    const toolkit=$('.skills');
     function details(host,title,short,body,link='') {
       const d=document.createElement('details');
-      d.innerHTML='<summary><small></small><strong></strong>'+svg('plus')+'</summary><div class="more"><p></p></div>';
+      d.innerHTML='<summary><small></small><strong></strong>'+svg('chevron-right')+'</summary><div class="more"><p></p></div>';
       if(link){
         const a=document.createElement('a');
         a.className='line-link';a.href=link;
@@ -178,77 +184,16 @@
       host.append(d);
       return d;
     }
-    for(const item of skills){
-      const d=details(toolkit,[item.title,item.enTitle],[item.exampleLabel,item.enExampleLabel],[item.example,item.enExample]);
-      const sentence=document.createElement('span');
-      $('summary',d).append(sentence);
-      switchers.push(()=>sentence.textContent=t(item.summary,item.enSummary));
-      if(item.sample) {
-        const sheet=$('.more',d);
-        const dl=document.createElement('dl');
-        sheet.append(dl);
-        switchers.push(()=>{
-          dl.replaceChildren();
-          for(const [zh,en,result,enResult] of item.sample){
-            const term=document.createElement('dt'),desc=document.createElement('dd');
-            term.textContent=t(zh,en);
-            desc.textContent=t(result,enResult);
-            dl.append(term,desc);
-          }
-        });
-        if(item.href) {
-          const source=document.createElement('a');
-          source.href=item.href;
-          source.target='_blank';
-          source.rel='noopener';
-          source.className='line-link';
-          sheet.append(source);
-          switchers.push(()=>source.innerHTML=t('论文原文','Original paper')+svg('arrow-up-right'));
-        }
-      } else if(item.id==='project-motion-preview') setupStoryboard(d);
-    }
     for(const s of [...scenes].reverse()) details(list,s.title,[s.period,s.period],s.story,s.url);
-  }
-  function setupStoryboard(details) {
-    const preview=document.createElement('div');
-    preview.className='storyboard';
-    preview.innerHTML='<button class="round"></button><div class="shots"></div>';
-    $('.more',details).append(preview);
-    const control=$('button',preview);
-    const steps=[['摇签','Draw'],['揭晓','Reveal'],['翻卡','Flip'],['入册','Save']];
-    const frames=steps.map((_,i)=>{
-      const btn=document.createElement('button');
-      btn.innerHTML='<img loading="lazy" alt="" src="'+asset('mt-siguniang')+'"><span></span>';
-      btn.onclick=()=>{stop();set(i);};
-      $('.shots',preview).append(btn);
-      return btn;
-    });
-    let timer=0,index=0;
-    const set=i=>{
-      index=i;
-      frames.forEach((b,j)=>press(b,j===i));
-    };
-    const refresh=()=>{
-      control.innerHTML=svg(timer?'pause':'play');
-      control.title=timer?t('暂停','Pause'):t('播放分镜','Play storyboard');
-      control.setAttribute('aria-label',control.title);
-      frames.forEach((btn,i)=>$('span',btn).textContent=t(...steps[i]));
-    };
-    const stop=()=>{clearInterval(timer);timer=0;refresh();};
-    control.onclick=()=>{
-      if(timer)return stop();
-      if(index===3)set(0);
-      timer=setInterval(()=>{if(index===3)stop();else set(index+1);},1250);
-      refresh();
-    };
-    details.addEventListener('toggle',()=>{if(!details.open)stop();});
-    set(0);
-    switchers.push(refresh);
   }
   function setupViewer() {
     const root=$('.viewer'), windowEl=$('.slideview'), boundary=$('input',root);
     const original=$('[data-base]'), result=$('[data-mask]');
-    let setup='oracle', field=0, reference=0, revision=0, started=false;
+    const plate=$('.plate'), enlarge=$('[data-show-plate]',root);
+    const placeholder=document.createElement('div');
+    placeholder.setAttribute('aria-hidden','true');
+    let returnTo=enlarge;
+    let setup='e2e', field=0, reference=0, revision=0, started=false;
     const split = () => {
       const value=Number(boundary.value);
       windowEl.style.setProperty('--split',value+'%');
@@ -256,13 +201,52 @@
       windowEl.classList.toggle('left-out',value<29);
       windowEl.classList.toggle('right-out',value>69);
     };
-    boundary.oninput=split;
+    boundary.oninput=()=>{
+      windowEl.getAnimations().forEach(a=>a.cancel());
+      split();
+    };
+    // Keep one comparison state and preserve the page layout while zoomed.
+    enlarge.onclick=()=>openPlate(enlarge);
+    function openPlate(origin,compareLabels=false) {
+      if(plate.open)return;
+      returnTo=origin;
+      started=true;
+      if(compareLabels) {
+        setup='e2e';
+        reference=1;
+        field=1;
+        boundary.value=53;
+        plate.classList.remove('pair');
+        document.querySelectorAll('[data-layout]').forEach(btn=>press(btn,btn.dataset.layout==='split'));
+      }
+      windowEl.getAnimations().forEach(anim=>anim.cancel());
+      placeholder.style.height=root.offsetHeight+'px';
+      root.replaceWith(placeholder);
+      $('.plate-body',plate).append(root);
+      plate.showModal();
+      refresh();
+    }
+    const review=$('[data-review]');
+    if(review)review.onclick=()=>openPlate(review,true);
+    document.addEventListener('journey:inspect',e=>openPlate(e.detail));
+    plate.addEventListener('close',()=>{
+      placeholder.replaceWith(root);
+      refresh();
+      if(returnTo?.isConnected) returnTo.focus({preventScroll:true});
+    });
+    $$('[data-layout]',plate).forEach(btn=>btn.onclick=()=>{
+      plate.classList.toggle('pair',btn.dataset.layout==='pair');
+      $$('[data-layout]',plate).forEach(b=>press(b,b===btn));
+    });
     function refresh() {
       const automatic=setup==='e2e';
-      const source=[t('明场','Input'),t('标注','Labels'),'',t('原版','Baseline')][reference];
-      const target=automatic?'DAPI-CM':t('三通道','3-channel');
+      const source=[t('明场','Input'),t('标注','Labels'),'',automatic?t('常规微调','Standard'):t('原版','Original')][reference];
+      const target=automatic?t('自动分割','Automatic'):t('三通道','3-channel');
+      const comparison=$('[data-compare="3"]');
+      comparison.textContent=automatic?t('常规微调','Standard'):t('原版模型','Original');
       const path=setup+'-'+field+'-';
-      const a=asset(path+reference), b=asset(path+'2');
+      const url=index=>'assets/fields/'+path+index+(plate.open?'-full':'')+'.webp';
+      const a=url(reference), b=url(2);
       if (original.getAttribute('src')!==a || result.getAttribute('src')!==b) {
         const version=++revision;
         const load=url=>{const img=new Image();img.src=url;return img.decode();};
@@ -285,7 +269,6 @@
       result.alt=target;
       $('.image-label').textContent=source;
       $('.image-label.right').textContent=target;
-      $('.metric').textContent=t('测试集 PQ ','Test PQ ')+(automatic?'0.398':'0.691');
       $('.counter span').textContent='0'+(field+1)+' / 03';
       $$('[data-setup]').forEach(b=>press(b,b.dataset.setup===setup));
       $$('[data-compare]').forEach(b=>press(b,Number(b.dataset.compare)===reference));
@@ -317,36 +300,6 @@
     }
     toggles.forEach(btn=>btn.onclick=()=>layer(btn,btn.getAttribute('aria-pressed')!=='true'));
     $('[data-all]').onclick=()=>toggles.forEach(btn=>layer(btn,true));
-    for (const host of $$('[data-plot]')) {
-      const type=host.dataset.plot;
-      for (const [label,score] of charts[type]) {
-        const row=document.createElement('div');
-        row.className='bar-row';
-        row.innerHTML='<span>'+label+'</span><div><i></i></div><b>'+score.toFixed(3)+'</b>';
-        row.style.setProperty('--score',score);
-        if(label==='Three-channel CellSAM'||label==='DAPI-CM')row.classList.add('chosen');
-        host.append(row);
-      }
-      const obs=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){host.classList.add('draw');obs.disconnect();}});
-      obs.observe(host);
-    }
-    let index=1;
-    function scores() {
-      for(const host of $$('[data-plot]')) {
-        $('small',host).textContent=index===1?'PQ @ 0.5':'F1 @ 0.5';
-        $$('.bar-row',host).forEach((row,i)=>{
-          const val=charts[host.dataset.plot][i][index];
-          row.style.setProperty('--score',val);
-          $('b',row).textContent=val.toFixed(3);
-        });
-      }
-      $$('[data-metric]').forEach(b=>press(b,Number(b.dataset.metric)===index));
-      $('[data-explain]').textContent=index===1
-        ?t('PQ 同时衡量细胞有没有找对、轮廓画得准不准。','PQ measures recognition and contour overlap together.')
-        :t('F1 综合精确率和召回率，反映误检和漏检。','F1 balances precision and recall, reflecting extra and missed cells.');
-    }
-    $$('[data-metric]').forEach(b=>b.onclick=()=>{index=Number(b.dataset.metric);scores();});
-    switchers.push(scores);
   }
   function setupProducts() {
     const card=$('.destination'), fan=$('.fan'), draw=$('[data-draw]'), collect=$('[data-collect]');
@@ -377,7 +330,8 @@
       animate(card,[{transform:'scale(1)'},{transform:'translateY(-6%) scale(.95)'},{transform:'scale(1)'}],340);
     };
     const report=$('.report'), reportBtn=$('[data-report]');
-    const counts=[3,2,4,0,2,3,3];
+    const meal=$('[data-meal]');
+    const counts=[3,2,4,0,2,3,2];
     counts.forEach((n,j)=>{
       const el=document.createElement('i');
       el.style.setProperty('--count',n);
@@ -385,12 +339,24 @@
       $('.mini-bars').append(el);
     });
     function show() {
+      const logged=meal.getAttribute('aria-pressed')==='true';
+      counts[6]=logged?3:2;
+      $('.mini-bars i:last-child').style.setProperty('--count',counts[6]);
+      $('span',meal).textContent=logged?t('撤销','Undo'):t('记下 42 g','Log 42 g');
+      meal.setAttribute('aria-label',logged?t('撤销晚餐 42 克','Undo 42 g dinner'):t('记下晚餐 42 克','Log 42 g dinner'));
+      const total=counts.reduce((sum,n)=>sum+n,0);
+      $('[data-summary]').textContent=t('共 '+total+' 条 · 最右列为今天',total+' entries · Today on the right');
       $('.entries').hidden=!report.hidden;
       press(reportBtn,!report.hidden);
       $('span',reportBtn).textContent=report.hidden?t('看复诊摘要','Review week'):t('返回日记','Back to diary');
       $('.page-title strong').textContent=report.hidden?t('照护日记','Pet diary'):t('复诊摘要','Visit summary');
       $('.diary [role=status]').textContent=report.hidden?$('.entries').innerText:report.innerText;
     }
+    meal.onclick=()=>{
+      press(meal,meal.getAttribute('aria-pressed')!=='true');
+      show();
+      $('.diary [role=status]').textContent=meal.getAttribute('aria-pressed')==='true'?t('已记下晚餐 42 克','Dinner logged, 42 g'):t('已撤销','Dinner removed');
+    };
     switchers.push(show);
     reportBtn.onclick=()=>{
       report.hidden=!report.hidden;

@@ -4,18 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="CellSAM · Xin Lei · IEEE BIBM 2026">CellSAM 心肌细胞分割 · 雷鑫 · IEEE BIBM 2026</title>
-    <meta name="description" content="给定标注框和全自动分割的实验对照。雷鑫，莱顿大学，IEEE BIBM 2026 第一作者短论文，B2378。">
+    <meta name="description" content="基于 CellSAM 的人诱导多能干细胞来源心肌细胞全自动实例分割。雷鑫，莱顿大学，IEEE BIBM 2026 第一作者短论文，B2378。">
     <link rel="canonical" href="https://xinlei99.com/cellsam.html">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:title" content="CellSAM 心肌细胞分割 · 雷鑫 · IEEE BIBM 2026">
-    <meta property="og:description" content="给定标注框和全自动分割的实验对照。雷鑫，莱顿大学，IEEE BIBM 2026 第一作者短论文，B2378。">
+    <meta property="og:description" content="基于 CellSAM 的人诱导多能干细胞来源心肌细胞全自动实例分割。雷鑫，莱顿大学，IEEE BIBM 2026 第一作者短论文，B2378。">
     <meta property="og:url" content="https://xinlei99.com/cellsam.html">
-    <meta property="og:image" content="https://xinlei99.com/assets/studio/study.jpg">
+    <meta property="og:image" content="https://xinlei99.com/assets/journey/study.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="assets/studio/logo.png">
     <link rel="apple-touch-icon" href="assets/studio/logo.png">
-    <link rel="stylesheet" href="assets/studio.css?v=studio1">
+    <link rel="stylesheet" href="assets/studio.css?v=field4">
     <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Biology-Prior Prompt Generation and Decoder Adaptation for hiPSC-CM Instance Segmentation","author":[{"@type":"Person","name":"Xin Lei"},{"@type":"Person","name":"Lu Cao"}],"url":"https://xinlei99.com/cellsam.html","creativeWorkStatus":"Accepted","identifier":"B2378"}
@@ -28,7 +28,7 @@
         <nav id="nav" aria-label="主导航" data-en-aria="Main navigation">
           <a href="index.html#research" data-en="Research">研究</a>
           <a href="index.html#projects" data-en="Products">产品</a>
-          <a href="index.html#system" data-en="Tools">工具</a>
+          <a href="index.html#watch" data-en="Watch">手表助手</a>
           <a href="index.html#about" data-en="Journey">经历</a>
         </nav>
         <div class="nav-actions">
@@ -47,51 +47,54 @@
           <a class="back line-link" href="index.html#research"><i data-icon="arrow-left"></i><span data-en="Back to research">返回研究</span></a>
           <div class="feature">
             <div class="feature-text">
-              <div class="pub"><i data-icon="file-check-2"></i>IEEE BIBM 2026 <span data-en="Short Paper · Accepted">短论文 · 已录用</span></div>
+              <div class="pub"><i data-icon="file-check-2"></i><b>IEEE BIBM 2026<a href="https://www.ccf.org.cn/Academic_Evaluation/Cross_Compre_Emerging/" target="_blank" rel="noopener" data-en=" (CCF B conference)">（CCF B 类会议）</a></b> <span data-en="First-author short paper · Accepted">第一作者短论文 · 已录用</span></div>
               <h1>CellSAM</h1>
-              <h3 data-en="Separating individual heart cells under a microscope">显微镜下的心肌细胞实例分割</h3>
+              <h3 data-en="Fully automated cardiomyocyte instance segmentation">心肌细胞全自动实例分割</h3>
+              <p class="study-abstract" data-en="Built on CellSAM, a general-purpose cell segmentation foundation model, this pipeline automatically locates and outlines individual human induced pluripotent stem cell-derived cardiomyocytes (hiPSC-CMs) in microscopy images.">研究对象是由人诱导多能干细胞分化而来的心肌细胞（hiPSC-CMs）。本研究基于通用细胞分割基础模型 CellSAM 构建全自动流程，在显微图像中定位每个细胞并勾画其轮廓。</p>
               <p class="full-title">Biology-Prior Prompt Generation and Decoder Adaptation for hiPSC-CM Instance Segmentation</p>
               <p class="byline"><strong>Xin Lei</strong> <span data-en="(first author)">（第一作者）</span> · Lu Cao<br>Leiden University</p>
+              <p class="stack">Python · PyTorch · CellSAM · CellFinder</p>
               <a class="line-link" href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html#:~:text=B2378" target="_blank" rel="noopener"><span data-en="Acceptance list · B2378">官方录用名单 · B2378</span><i data-icon="arrow-up-right"></i></a>
             </div>
           <figure class="viewer" data-viewer>
             <div class="viewer-top">
               <div role="group" class="regime" aria-label="实验条件" data-en-aria="Experimental setup">
-                <button data-setup="oracle" data-en="Given boxes" aria-pressed="true">给定标注框</button>
-                <button data-setup="e2e" data-en="Automatic" aria-pressed="false">全自动</button>
+                <button data-setup="e2e" data-en="Automatic" aria-pressed="true">全自动</button>
+                <button data-setup="oracle" data-en="Given boxes" aria-pressed="false">给定标注框</button>
               </div>
-              <div class="counter"><button aria-label="上一视野" data-en-aria="Previous field" data-step="-1"><i data-icon="chevron-left"></i></button><span>01 / 03</span><button aria-label="下一视野" data-en-aria="Next field" data-step="1"><i data-icon="chevron-right"></i></button></div>
+              <div class="counter"><button aria-label="上一视野" data-en-aria="Previous field" data-step="-1"><i data-icon="chevron-left"></i></button><span>01 / 03</span><button aria-label="下一视野" data-en-aria="Next field" data-step="1"><i data-icon="chevron-right"></i></button>
+                <button data-show-plate aria-label="放大对照" data-en-aria="Enlarge comparison"><i data-icon="maximize"></i></button>
+              </div>
             </div>
-            <div class="slideview">
-              <img data-base src="assets/studio/oracle-0-0.webp" loading="lazy" alt="明场显微图">
-              <img data-mask src="assets/studio/oracle-0-2.webp" loading="lazy" alt="三通道模型结果">
-              <span class="divider"><i data-icon="chevrons-left-right"></i></span>
-              <input type="range" min="0" max="100" value="43" aria-label="对照分界线" data-en-aria="Comparison divider">
-              <span class="image-label"></span><span class="image-label right"></span>
+            <div class="field-frame">
+              <div class="slideview">
+                <img data-base src="assets/fields/e2e-0-0.webp" loading="lazy" alt="明场显微图">
+                <img data-mask src="assets/fields/e2e-0-2.webp" loading="lazy" alt="模型分割结果">
+                <span class="divider"><i data-icon="chevrons-left-right"></i></span>
+                <input type="range" min="0" max="100" value="43" aria-label="对照分界线" data-en-aria="Comparison divider">
+                <span class="image-label"></span><span class="image-label right"></span>
+              </div>
             </div>
             <figcaption>
-              <div class="options" role="group" aria-label="左侧对照图" data-en-aria="Reference image">
+              <div class="options" role="group" aria-label="对照图来源" data-en-aria="Reference image">
                 <button data-compare="0" aria-pressed="true" data-en="Input">原图</button>
                 <button data-compare="1" aria-pressed="false" data-en="Labels">人工标注</button>
                 <button data-compare="3" aria-pressed="false" data-en="Baseline">原版模型</button>
               </div>
-              <span class="metric"></span>
+              <span class="drag-tip"><i data-icon="chevrons-left-right"></i><span data-en="Drag to compare">左右拖动对比</span></span>
             </figcaption>
           </figure>
           </div>
-          <div class="credit" data-en="The two setups show different fields from our paper. Colors identify individual cells, not cell types. PQ is the test-set score. Image data: Allen Institute for Cell Science.">两组实验选取了不同的示例视野。颜色区分单个细胞，不代表细胞类型。PQ 为测试集得分。图像截自论文，数据源自 Allen Institute for Cell Science。</div>
+          <div class="credit" data-en="The two experiments use different microscope fields. Colors distinguish cells, not cell types. Images from the paper, based on Allen Institute for Cell Science data.">图像取自论文，数据来自 Allen Institute for Cell Science。两组实验展示不同视野，颜色用来区分单个细胞。</div>
         </div>
       </section>
       <article class="article">
         <section>
-          <div class="section-no"><span>01</span> QUESTION</div>
-          <h2 data-en="Was the contour wrong, or was the cell never found?">是轮廓画错了，还是细胞没找到？</h2>
-          <p data-en="My master’s thesis studied heart muscle cells derived from human induced pluripotent stem cells (hiPSC-CMs). When neighboring cells adhere, a faint edge can lead a model to combine them into one object. A single score does not tell us where it failed.">硕士期间，我研究人诱导多能干细胞来源的心肌细胞（hiPSC-CM）。相邻细胞会粘在一起，边缘又很淡，模型容易把两个细胞当成一个。只看最后一个分数，很难找到错误发生在哪一步。</p>
-          <p data-en="I first supplied CellSAM with the correct bounding boxes to isolate its ability to trace a cell. Then I removed those boxes and let the detector find each cell before segmentation.">我先把人工标注的正确位置框交给 CellSAM，只考察模型描出轮廓的能力。第二次去掉位置提示，让检测器自己找细胞，再交给分割模型。</p>
-        </section>
-        <section>
-          <div class="section-no"><span>02</span> METHOD</div>
-          <h2 data-en="Three views of the same field">从三个通道看同一个视野</h2>
+          <div class="section-no"><span>01</span> SEGMENTATION</div>
+          <h2 data-en="Why individual cell boundaries matter">为什么要分清每个心肌细胞的边界？</h2>
+          <p><span data-en="Researchers use hiPSC-CMs to ">研究人员利用 hiPSC-CMs 在体外</span><a class="citation" href="https://alleninstitute.org/news/disease-cell-line-collection-released-to-accelerate-discovery" target="_blank" rel="noopener" data-en="model heart muscle diseases">模拟心肌病</a><span data-en=" and ">，也用它们</span><a class="citation" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11842287/" target="_blank" rel="noopener" data-en="study drug-induced cardiotoxicity">评估药物的心脏毒性</a><span data-en=". An ">。</span><a class="citation" href="https://www.nature.com/articles/s41591-026-04605-1" target="_blank" rel="noopener" data-en="early clinical trial">一项早期临床试验</a><span data-en=" has also investigated these cells in people with advanced ischemic heart failure.">也已探索这类细胞在晚期缺血性心力衰竭治疗中的应用。</span></p>
+          <p><span data-en="This study focuses on microscopy. Comparing cell size, shape and ">本研究聚焦于显微图像分析。要批量比较单个细胞的面积、形状和</span><a class="citation" href="https://www.sciencedirect.com/science/article/pii/S2405471221001563" target="_blank" rel="noopener" data-en="sarcomere organization">肌节排列</a><span data-en=" across many images requires knowing which structures belong to each cell.">，首先得确定每个细胞的边界。</span></p>
+          <p data-en="In dense cultures, neighboring cells often share a faint boundary in brightfield images. Fluorescence channels reveal the nuclei and the arrangement of muscle fibers, helping distinguish cells in contact.">在密集培养的样本中，细胞常常紧密相连，明场图像中的边界难以辨认。两个荧光通道分别呈现心肌纤维和细胞核，为区分相邻细胞提供线索。</p>
           <figure class="channels">
             <div class="light-table">
               <img src="assets/studio/bf.webp" loading="lazy" width="220" height="220" alt="明场" data-en-alt="Brightfield">
@@ -109,38 +112,37 @@
               <small data-en="Matched crops from the paper. Fluorescence is brightened in the overlay.">取自论文中同一视野的局部。叠加时提亮了荧光信号。</small>
             </figcaption>
           </figure>
-          <p data-en="I focused training on the CellSAM mask decoder. Brightfield shows morphology, α-Actinin-2 highlights heart muscle structure, and DAPI locates nuclei. In the biology-guided route, I checked nuclear candidates against the structural channel before refining boxes with CellFinder.">我重点调整 CellSAM 的掩膜解码器。明场图像提供形态信息，α-Actinin-2 显示心肌结构，DAPI 显示细胞核。在生物先验路线中，我先从核信号找候选区域，再用心肌结构筛选，最后用 CellFinder 修正位置框。</p>
-          <div class="split-strip">
-            <div><b>334</b><span data-en="Training fields">训练图像</span></div>
-            <div><b>71</b><span data-en="Validation fields">验证图像</span></div>
-            <div><b>73</b><span data-en="Held-out fields">测试图像</span></div>
-          </div>
-          <p data-en="I split the data by sample, not by local patches. This kept fragments from the same field out of different splits. The validation set was used for model selection.">数据按样本划分，避免同一视野的不同局部同时进入训练集和测试集。模型选择在验证集完成。</p>
+          <p><span data-en="The study kept both encoders of ">研究冻结了 </span><a class="citation" href="https://www.nature.com/articles/s41592-025-02879-w" target="_blank" rel="noopener">CellSAM</a><span data-en=" frozen and used manual annotations to fine-tune its mask decoder. Adding LoRA to the image encoder did not improve on this three-channel baseline in validation."> 的图像编码器和提示编码器，用人工标注对掩膜解码器进行监督微调。在验证集上，额外用 LoRA 微调图像编码器未带来进一步提升。</span></p>
         </section>
         <section>
-          <div class="section-no"><span>03</span> RESULTS</div>
-          <h2 data-en="What changes without the boxes?">拿掉标注框后，结果怎样？</h2>
-          <p data-en="Both charts summarize the same 73 held-out images on a 0–1 scale. Match threshold: IoU ≥ 0.5.">两张图使用相同的 73 张测试图像，分值范围均为 0 到 1。预测与标注的重合度（IoU）至少达到 0.5 才算匹配。</p>
-          <div class="score-head">
-            <div role="group" aria-label="指标" data-en-aria="Metric">
-              <button data-metric="1" aria-pressed="true">PQ</button>
-              <button data-metric="2" aria-pressed="false">F1</button>
-            </div>
-            <span data-explain role="status"></span>
-          </div>
-          <div class="chart" data-plot="oracle"><h3 data-en="Given boxes">给定标注框</h3><small>PQ @ 0.5</small></div>
-          <div class="chart" data-plot="e2e"><h3 data-en="Fully automatic">全自动定位与分割</h3><small>PQ @ 0.5</small></div>
-          <p data-en="With correct positions, the released model scored 0.434 PQ. My three-channel adaptation reached 0.691. In automatic inference, even the highest-scoring route reached 0.417. Missed and shifted boxes limited what the decoder could recover.">位置已知时，原版 CellSAM 得到 0.434 PQ，三通道适配后达到 0.691。全自动流程中，得分最高的路线为 0.417。位置框漏掉了细胞，或偏到了相邻细胞上，后面的解码器就很难补救。</p>
+          <div class="section-no"><span>02</span> AUTOMATIC SEGMENTATION</div>
+          <h2 data-en="Automatic outlines without hand-drawn boxes">推理时无需人工逐个画框</h2>
+          <p data-en="A missing or misplaced box can cause a cell to be missed even when the model can trace its outline. DAPI-CM combines nuclear positions with evidence of cardiac muscle structure to generate candidate boxes. CellFinder refines the boxes before CellSAM predicts each mask.">即使模型能画准轮廓，定位框缺失或偏移也会导致漏检。DAPI-CM 结合细胞核位置与心肌结构自动生成候选框，经 CellFinder 校正后，由 CellSAM 输出各个细胞的分割掩膜。</p>
+          <p data-en="With the segmentation model and test set held fixed, this approach scored &lt;strong&gt;about 50% higher&lt;/strong&gt; in panoptic quality (PQ) than a conventionally fine-tuned detector. PQ reflects both correct detection and agreement with annotated outlines.">保持分割模型和测试集不变，与采用常规微调检测器的方案相比，全自动分割的综合指标（PQ）<strong>相对提高约 50%</strong>。该指标同时衡量细胞检出情况及轮廓与标注的吻合程度。</p>
         </section>
-        <section id="agent-workflow">
-          <div class="section-no"><span>04</span> DECISION</div>
-          <h2 data-en="Why I chose 0.398 over 0.417">为什么选择 0.398，而不是 0.417？</h2>
-          <p data-en="The adaptive detector had higher recall (0.703). I selected the DAPI-CM route (recall 0.649) because each nuclear candidate also needed supporting evidence of heart muscle structure. I accepted more misses in exchange for an explicit, inspectable biological criterion.">自适应检测路线的召回率更高，达到 0.703。我最终选择的 DAPI-CM 路线召回率为 0.649，但每个核候选区域还必须有心肌结构信号的支持。代价是漏掉更多目标，换来的是一条研究者可以逐一检查的生物学筛选条件。</p>
-          <p data-en="I used AI assistants to organize run configurations and audit the split, prompts and metrics against experiment logs. My next experiment would prioritize missing and shifted boxes over another round of decoder tuning.">我用 AI 助手整理实验配置，再对照日志逐项检查数据划分、提示来源和评估指标。下一轮我会优先查漏检和偏移的位置框，弄清哪些细胞在分割前就被排除了。</p>
+        <section id="annotation-review">
+          <div class="section-no"><span>03</span> ANNOTATION REVIEW</div>
+          <h2 data-en="Reviewing possible gaps in manual labels">辅助复核人工标注</h2>
+          <p data-en="The study flagged predicted cells with visible cardiac muscle structure but no matching manual annotation for expert review.">部分模型预测与人工标注不匹配，但原图中可见心肌结构。研究将这些区域列为疑似漏标，供人工复核。</p>
+          <button class="line-link" data-review><span data-en="Compare human and model outlines">对照人工标注与模型结果</span><i data-icon="maximize"></i></button>
           <a class="accent-button" href="index.html#projects"><span data-en="Explore products">继续看产品</span><i data-icon="arrow-right"></i></a>
         </section>
       </article>
     </main>
+    <dialog class="plate" aria-labelledby="plate-title">
+      <div class="plate-header">
+        <h2 id="plate-title" data-en="CellSAM · Microscope fields">CellSAM · 显微视野对照</h2>
+        <button class="round" data-close aria-label="关闭对照图" data-en-aria="Close comparison" autofocus><i data-icon="x"></i></button>
+      </div>
+      <div class="plate-body"></div>
+      <div class="plate-footer">
+        <div class="plate-layout" role="group" aria-label="对照方式" data-en-aria="Comparison layout">
+          <button data-layout="split" data-en="Slider" aria-pressed="true">滑动对照</button>
+          <button data-layout="pair" data-en="Both images" aria-pressed="false">双图对照</button>
+        </div>
+        <small data-en="Each color marks a different cell.">不同颜色区分单个细胞。</small>
+      </div>
+    </dialog>
     <footer id="contact">
       <div class="wrap foot-row">
         <div><h2 data-en="Get in touch">联系我</h2><a href="https://github.com/leoxin99" target="_blank" rel="noopener">github.com/leoxin99 <i data-icon="arrow-up-right"></i></a></div>
@@ -162,8 +164,8 @@
     </dialog>
     <div class="toast" role="status"></div>
     <script src="assets/config.js"></script>
-    <script src="assets/studio/icons.js"></script>
-    <script src="assets/content.js?v=studio1"></script>
-    <script src="assets/site.js?v=studio1"></script>
+    <script src="assets/studio/icons.js?v=field4"></script>
+    <script src="assets/content.js?v=field4"></script>
+    <script src="assets/site.js?v=field4"></script>
   </body>
 </html>

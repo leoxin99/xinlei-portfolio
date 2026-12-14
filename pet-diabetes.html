@@ -11,11 +11,11 @@
     <meta property="og:title" content="糖宠照护 · 雷鑫">
     <meta property="og:description" content="糖尿病犬猫日常记录与复诊沟通工具。记录血糖、进食、用药和日常观察，在浏览器内生成复诊材料。">
     <meta property="og:url" content="https://xinlei99.com/pet-diabetes.html">
-    <meta property="og:image" content="https://xinlei99.com/assets/studio/pet.jpg">
+    <meta property="og:image" content="https://xinlei99.com/assets/studio/pet-diary.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="assets/studio/logo.png">
     <link rel="apple-touch-icon" href="assets/studio/logo.png">
-    <link rel="stylesheet" href="assets/studio.css?v=studio1">
+    <link rel="stylesheet" href="assets/studio.css?v=field4">
     <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
   </head>
   <body id="top">
@@ -25,7 +25,7 @@
         <nav id="nav" aria-label="主导航" data-en-aria="Main navigation">
           <a href="index.html#research" data-en="Research">研究</a>
           <a href="index.html#projects" data-en="Products">产品</a>
-          <a href="index.html#system" data-en="Tools">工具</a>
+          <a href="index.html#watch" data-en="Watch">手表助手</a>
           <a href="index.html#about" data-en="Journey">经历</a>
         </nav>
         <div class="nav-actions">
@@ -46,31 +46,27 @@
             <div class="feature-text">
               <div class="section-no"><span>01</span> PRODUCT DESIGN</div>
               <h1 data-en="Pet Diabetes Care">糖宠照护</h1>
-              <h3 data-en="What happened between visits?">两次复诊之间，发生了什么？</h3>
-              <p data-en="A diary for dog and cat owners that turns everyday observations into a timeline for the vet.">我为照护糖尿病犬猫的家长做了一本日记，把平时零散的血糖、饮食和用药记录按时间排好，复诊时带给兽医。</p>
+              <p data-en="I didn’t know dogs could get diabetes until a toy poodle close to me was diagnosed. At first, I wasn’t even sure what to tell the vet at the next visit.">身边的一只泰迪确诊后，我才知道狗也会得糖尿病。那阵子最没底的，是不知道在家该留意什么，复诊时又该怎么跟医生说。</p>
+              <p data-en="I used AI to help build a diary for people new to caring for a diabetic dog or cat. It keeps daily observations and questions for the vet together.">我用 AI 辅助开发了这本日记，也想把它留给刚开始照顾糖尿病犬猫的人。</p>
               <a class="accent-button" href="pet-diabetes-care-log/index.html"><span data-en="Open the app">打开糖宠照护</span><i data-icon="arrow-up-right"></i></a>
             </div>
-            <img class="app-shot" src="assets/pet-diabetes-preview.png" alt="糖宠照护今日页" data-en-alt="Pet Diabetes Care daily dashboard">
+            <a href="pet-diabetes-care-log/index.html"><img class="app-shot" src="assets/studio/pet-diary.webp" width="1280" height="886" alt="糖宠照护示例：豆包的七天日记与复诊清单" data-en-alt="Sample week and vet notes in Pet Diabetes Care"></a>
           </div>
         </div>
       </section>
-      <article class="article">
+      <article class="article care-story">
         <section id="progress">
-          <div class="section-no"><span>02</span> INTERACTION</div>
-          <h2 data-en="Keep plans and observations separate">把计划和实际记录分开</h2>
-          <p data-en="Scheduling a dose does not mean it was given. The dashboard keeps plans separate from what the owner confirms. Food, glucose, medication and symptoms go on a dated timeline for one pet at a time.">计划里有一条用药提醒，不代表这次用药已经完成。今日页把安排和已发生的事实分开，家长确认后才留下记录。每只宠物有自己的时间线，切换宠物时记录和报告一起切换。</p>
+          <h2 data-en="The first few days">刚确诊的几天</h2>
+          <p data-en="One question I kept coming back to was what to write down between visits. The diary starts with three questions for the vet. You can save the ones that matter and find reading from Cornell for dogs or cats.">“在家要记些什么？”这类问题，往往到了医院才想起来。我把三个常见问题放在建档页，没注册、没填资料也能看。犬和猫的资料分开列，能直接读到康奈尔大学兽医学院的原文。</p>
         </section>
         <section id="validation">
-          <div class="section-no"><span>03</span> REPORT</div>
-          <h2 data-en="Missing data is not a zero">没记的那一天，不能算成零</h2>
-          <p data-en="I designed 7, 30 and 90-day summaries to show coverage and incomplete fields. Mixed units stay separate. The owner can export CSV or print a report with the original entries and questions for the vet.">我把记录覆盖了多少天、哪些字段缺失放在趋势旁边。可以按 7、30 或 90 天回看，不同单位分开统计。复诊前，家长能导出 CSV，也能打印带有原始记录和问题的报告。</p>
+          <h2 data-en="After dinner">晚饭后，记一笔</h2>
+          <p data-en="If dinner was the usual food, you can reuse its name and enter how much was eaten. Missed yesterday? Pick the date to add it later. Treatment details never carry over.">还是昨天那款狗粮，点一下就能沿用名字，只填这顿吃了多少。昨天忘了记，点回昨天就能补上。用药不沿用上次的记录，每次都要单独确认。</p>
         </section>
         <section>
-          <div class="section-no"><span>04</span> ENGINEERING</div>
-          <h2 data-en="Why a local-first app?">为什么把记录留在本地？</h2>
-          <p data-en="There is no account to create or server to send health records to. Clearing the browser can erase the data, so I added JSON backup and restore, with schema checks and duplicate detection. The app organizes observations; treatment decisions stay with the veterinarian.">不需要注册账号，也不需要上传健康数据。但清理浏览器可能丢失记录，所以我加入 JSON 备份和恢复，导入前先检查格式和重复记录。产品只整理事实，诊疗决定由兽医负责。</p>
-          <p class="stack">React · TypeScript · Vite · Zod · Chart.js</p>
-          <a class="accent-button" href="pet-diabetes-care-log/index.html"><span data-en="Open the app">开始记录</span><i data-icon="arrow-up-right"></i></a>
+          <h2 data-en="At the next appointment">下次复诊</h2>
+          <p data-en="The report puts your questions first, then shows the readings and daily notes in order. You can print it or save a PDF. The diary stays in this browser, so export a backup before changing devices.">打开复诊记录，先看到这段时间想问的事，再往下是血糖曲线和每一天的记录。可以打印，也可以存成 PDF。日记只存在当前浏览器里，换设备前记得导出备份。</p>
+          <a class="accent-button" href="pet-diabetes-care-log/index.html"><span data-en="Open the diary">打开日记</span><i data-icon="arrow-up-right"></i></a>
         </section>
       </article>
     </main>
@@ -95,8 +91,8 @@
     </dialog>
     <div class="toast" role="status"></div>
     <script src="assets/config.js"></script>
-    <script src="assets/studio/icons.js"></script>
-    <script src="assets/content.js?v=studio1"></script>
-    <script src="assets/site.js?v=studio1"></script>
+    <script src="assets/studio/icons.js?v=field4"></script>
+    <script src="assets/content.js?v=field4"></script>
+    <script src="assets/site.js?v=field4"></script>
   </body>
 </html>

@@ -4,18 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-en="Xin Lei · Research & Products">雷鑫 Xin Lei · 研究与产品</title>
-    <meta name="description" content="雷鑫，莱顿大学人工智能硕士。IEEE BIBM 2026 第一作者论文、问山河、糖宠照护与我的开发工具。">
+    <meta name="description" content="雷鑫，莱顿大学人工智能硕士。IEEE BIBM 2026 第一作者论文、问山河、糖宠照护与手表助手。">
     <link rel="canonical" href="https://xinlei99.com/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
     <meta property="og:title" content="雷鑫 Xin Lei · 研究与产品">
-    <meta property="og:description" content="雷鑫，莱顿大学人工智能硕士。IEEE BIBM 2026 第一作者论文、问山河、糖宠照护与我的开发工具。">
+    <meta property="og:description" content="雷鑫，莱顿大学人工智能硕士。IEEE BIBM 2026 第一作者论文、问山河、糖宠照护与手表助手。">
     <meta property="og:url" content="https://xinlei99.com/">
-    <meta property="og:image" content="https://xinlei99.com/assets/studio/cover.jpg">
+    <meta property="og:image" content="https://xinlei99.com/assets/journey/cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="assets/studio/logo.png">
     <link rel="apple-touch-icon" href="assets/studio/logo.png">
-    <link rel="stylesheet" href="assets/studio.css?v=studio1">
+    <link rel="stylesheet" href="assets/studio.css?v=field4">
+    <link rel="stylesheet" href="assets/explore.css?v=field5">
     <link rel="stylesheet" href="assets/wenshanhe/player.css?v=4">
     <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
     <script type="application/ld+json">
@@ -29,7 +30,7 @@
         <nav id="nav" aria-label="主导航" data-en-aria="Main navigation">
           <a href="#research" data-en="Research">研究</a>
           <a href="#projects" data-en="Products">产品</a>
-          <a href="#system" data-en="Tools">工具</a>
+          <a href="#watch" data-en="Watch">手表助手</a>
           <a href="#about" data-en="Journey">经历</a>
         </nav>
         <div class="nav-actions">
@@ -46,13 +47,14 @@
       <section class="intro" aria-labelledby="hero-title">
         <div class="wrap intro-grid">
           <div class="intro-copy">
-            <p class="kick"><i></i> AI RESEARCH &amp; PRODUCT</p>
+            <p class="kick"><i></i> LEIDEN&nbsp; / &nbsp;BEIJING</p>
             <h1 id="hero-title">Leo<span>.</span><strong data-en="Xin Lei">雷鑫</strong></h1>
-            <p class="lead" data-en="I study computer vision and build tools for everyday life.">做计算机视觉研究，<br>也做日常用得上的产品。</p>
-            <p class="blurb" data-en="MSc in AI from Leiden University. I research heart cell segmentation and build tools for travelers and pet owners.">莱顿大学人工智能硕士。研究心肌细胞分割，也为旅行者和养宠人做工具。</p>
-            <a class="headline-news" href="cellsam.html"><i data-icon="file-check-2"></i><span data-en="IEEE BIBM 2026 · First-author paper accepted">IEEE BIBM 2026 · 第一作者论文录用</span><i data-icon="arrow-up-right"></i></a>
+            <p class="blurb" data-en="I studied computer science at Beijing Language and Culture University, focusing on language intelligence. For my MSc in AI at Leiden University, I worked on visual foundation models for biological images.">本科在北京语言大学读计算机，方向是语言智能。后来去莱顿大学读人工智能硕士，研究怎么用视觉大模型分析生物图像。</p>
+            <p class="blurb" data-en="I use AI agents to build small tools for my day-to-day work and life. I made Wenshanhe to pick weekend trips and Watch Assistant to see how I slept after a run.">平时用 AI 智能体做些工作和生活里用得上的小工具。周末拿不定主意去哪儿，就做了问山河。想知道跑步那晚睡得怎么样，又做了手表助手。</p>
+            <p class="blurb" data-en="I like working out, climbing and hiking. I have a British Longhair named Lulu.">喜欢健身、攀岩和徒步。养了一只英国长毛猫露露。</p>
+            <a class="headline-news" href="cellsam.html"><i data-icon="file-check-2"></i><span data-en="IEEE BIBM 2026 · Short paper accepted">IEEE BIBM 2026 · 第一作者短论文录用</span><i data-icon="arrow-up-right"></i></a>
             <div class="hero-actions">
-              <a class="accent-button" href="#research"><i data-icon="microscope"></i><span data-en="Research">探索研究</span><i data-icon="arrow-down"></i></a>
+              <a class="accent-button" href="#research"><i data-icon="microscope"></i><span data-en="See the study">看研究</span><i data-icon="arrow-down"></i></a>
               <a class="line-link" href="#projects"><span data-en="Products">体验产品</span><i data-icon="arrow-down-right"></i></a>
             </div>
           </div>
@@ -60,20 +62,33 @@
             <div class="world-controls">
               <button class="round" data-music aria-label="背景音乐 · Canal, 06:40" data-en-aria="Music · Canal, 06:40" aria-pressed="false"><i data-icon="volume-x"></i><i data-icon="volume-2"></i></button>
               <button class="round" data-render aria-label="启动 3D" data-en-aria="Start 3D"><i data-icon="box"></i></button>
+              <button class="round" data-distance="-1" aria-label="拉远" data-en-aria="Zoom out"><i data-icon="zoom-out"></i></button>
+              <button class="round" data-distance="1" aria-label="拉近" data-en-aria="Zoom in"><i data-icon="zoom-in"></i></button>
               <button class="round" data-reset aria-label="重置视角" data-en-aria="Reset view" hidden><i data-icon="rotate-ccw"></i></button>
-              <button class="round" data-expand aria-label="全屏场景" data-en-aria="Full screen scene" aria-pressed="false"><i data-icon="maximize"></i><i data-icon="minimize"></i></button>
+              <button class="round enter" data-expand aria-label="全屏场景" data-en-aria="Full screen scene" aria-pressed="false"><i data-icon="maximize"></i><i data-icon="minimize"></i><span>进入场景</span></button>
             </div>
             <audio loop preload="none" data-track="assets/studio/canal.mp3"></audio>
-            <div class="scene" tabindex="0" role="group" aria-label="Leo 和露露的 3D 工作室" data-en-aria="Leo and Lulu’s 3D studio" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home">
-              <img src="assets/studio/lab.webp" alt="Leo 和露露在研究室" width="1152" height="912" fetchpriority="high">
+            <div class="scene" tabindex="0" role="group" aria-label="Leo 和露露的 3D 旅程" data-en-aria="Leo and Lulu’s 3D journey" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home">
+              <img src="assets/journey/beijing.webp" alt="Leo 和露露在北京故宫午门前" width="1280" height="912" fetchpriority="high">
             </div>
             <div class="world-caption">
-              <span class="place" aria-live="polite"></span>
+              <div class="where"><span class="place" aria-live="polite"></span><div class="activities"></div></div>
+              <div class="mill" hidden>
+                <div><strong>De Valk · 1743</strong><p data-en="This flour mill is the last surviving windmill on Leiden’s old ramparts. Its sails once powered the stones that ground grain.">这是莱顿老城墙上仅存的风车。风帆带动磨盘，把谷物磨成面粉。</p><a href="https://gemeente.leiden.nl/over-gemeente-leiden/molen-de-valk/" target="_blank" rel="noopener"><span data-en="City of Leiden">莱顿市档案</span><i data-icon="arrow-up-right"></i></a></div>
+                <div class="wind"><button data-wind="0" aria-pressed="false" data-en="Still">无风</button><button data-wind="1" aria-pressed="false" data-en="Breeze">微风</button><button data-wind="2" aria-pressed="true" data-en="Gust">强风</button></div>
+                <button class="round" data-shut aria-label="收起" data-en-aria="Close"><i data-icon="x"></i></button>
+              </div>
               <p class="world-story"></p>
-              <div class="stops" role="group" aria-label="经历时间轴" data-en-aria="Career timeline"></div>
+              <div class="track">
+                <button class="round" data-tour aria-label="播放旅程" data-en-aria="Play journey" aria-pressed="false"><i data-icon="play"></i><i data-icon="pause"></i></button>
+                <div class="rail">
+                  <div class="route"><input type="range" class="scrub" min="0" max="4" step=".001" value="0" aria-label="旅行时间轴" data-en-aria="Journey timeline"></div>
+                  <div class="stops" role="group" aria-label="经历年份" data-en-aria="Journey years"></div>
+                </div>
+              </div>
             </div>
           </div>
-          <img class="photo" src="assets/hero/portrait.webp" alt="雷鑫 · Xin Lei" width="60" height="75">
+          <img class="photo" src="assets/hero/portrait.webp" alt="雷鑫 · Xin Lei" width="88" height="110">
         </div>
       </section>
 
@@ -81,10 +96,14 @@
         <div class="wrap feature">
           <div class="feature-text">
             <div class="section-no"><span>01</span> RESEARCH</div>
-            <div class="pub"><i data-icon="file-check-2"></i>IEEE BIBM 2026 <span data-en="Accepted · First author">已录用 · 第一作者</span></div>
+            <div class="pub"><i data-icon="file-check-2"></i><b>IEEE BIBM 2026<a href="https://www.ccf.org.cn/Academic_Evaluation/Cross_Compre_Emerging/" target="_blank" rel="noopener" data-en=" (CCF B conference)">（CCF B 类会议）</a></b> <span data-en="First-author short paper · Accepted">第一作者短论文 · 已录用</span></div>
             <h2>CellSAM</h2>
-            <h3 data-en="Where does one heart cell end and the next begin?">两颗心肌细胞紧挨着，边界在哪？</h3>
-            <p data-en="I adapted CellSAM to read three microscopy channels. Testing with and without labeled positions revealed where cells went missing.">我用明场、心肌结构和细胞核三路图像改进模型。再把“找到细胞”和“画出轮廓”拆开测试，看看细胞是在哪一步被漏掉的。</p>
+            <h3 data-en="Fully automated cardiomyocyte segmentation">心肌细胞全自动实例分割</h3>
+            <div class="findings">
+              <p data-en="This study built a fully automated pipeline using CellSAM, a general-purpose cell segmentation foundation model, to outline individual cardiomyocytes derived from human induced pluripotent stem cells (hiPSC-CMs).">本研究基于通用细胞分割基础模型 CellSAM，建立了人诱导多能干细胞来源的心肌细胞（hiPSC-CMs）全自动实例分割流程。</p>
+              <p data-en="In dense cultures, cell boundaries are hard to distinguish. Nuclear and muscle structure signals help locate each cell without hand-drawn boxes, so researchers can compare individual cell shapes.">密集生长的心肌细胞边界难以辨认。模型结合细胞核和心肌结构自动定位，无需人工逐个画框，便于批量比较单个细胞的形态。</p>
+              <p data-en="On the same test set, segmentation quality was &lt;strong&gt;about 50% higher&lt;/strong&gt; than with a conventionally fine-tuned detector. The results also flag possible gaps in manual annotations.">在同一测试集上，分割得分比采用常规微调检测器的方案<strong>高约 50%</strong>。分割结果还可提示人工标注中的疑似漏标。</p>
+            </div>
             <div class="research-actions">
               <a class="accent-button" href="cellsam.html"><span data-en="Read the study">查看研究详情</span><i data-icon="arrow-up-right"></i></a>
               <a class="line-link" href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html#:~:text=B2378" target="_blank" rel="noopener"><span data-en="Acceptance list">录用名单</span><i data-icon="arrow-up-right"></i></a>
@@ -93,25 +112,29 @@
           <figure class="viewer" data-viewer>
             <div class="viewer-top">
               <div role="group" class="regime" aria-label="实验条件" data-en-aria="Experimental setup">
-                <button data-setup="oracle" data-en="Given boxes" aria-pressed="true">给定标注框</button>
-                <button data-setup="e2e" data-en="Automatic" aria-pressed="false">全自动</button>
+                <button data-setup="e2e" data-en="Automatic" aria-pressed="true">全自动</button>
+                <button data-setup="oracle" data-en="Given boxes" aria-pressed="false">给定标注框</button>
               </div>
-              <div class="counter"><button aria-label="上一视野" data-en-aria="Previous field" data-step="-1"><i data-icon="chevron-left"></i></button><span>01 / 03</span><button aria-label="下一视野" data-en-aria="Next field" data-step="1"><i data-icon="chevron-right"></i></button></div>
+              <div class="counter"><button aria-label="上一视野" data-en-aria="Previous field" data-step="-1"><i data-icon="chevron-left"></i></button><span>01 / 03</span><button aria-label="下一视野" data-en-aria="Next field" data-step="1"><i data-icon="chevron-right"></i></button>
+                <button data-show-plate aria-label="放大对照" data-en-aria="Enlarge comparison"><i data-icon="maximize"></i></button>
+              </div>
             </div>
-            <div class="slideview">
-              <img data-base src="assets/studio/oracle-0-0.webp" loading="lazy" alt="明场显微图">
-              <img data-mask src="assets/studio/oracle-0-2.webp" loading="lazy" alt="三通道模型结果">
-              <span class="divider"><i data-icon="chevrons-left-right"></i></span>
-              <input type="range" min="0" max="100" value="43" aria-label="对照分界线" data-en-aria="Comparison divider">
-              <span class="image-label"></span><span class="image-label right"></span>
+            <div class="field-frame">
+              <div class="slideview">
+                <img data-base src="assets/fields/e2e-0-0.webp" loading="lazy" alt="明场显微图">
+                <img data-mask src="assets/fields/e2e-0-2.webp" loading="lazy" alt="模型分割结果">
+                <span class="divider"><i data-icon="chevrons-left-right"></i></span>
+                <input type="range" min="0" max="100" value="43" aria-label="对照分界线" data-en-aria="Comparison divider">
+                <span class="image-label"></span><span class="image-label right"></span>
+              </div>
             </div>
             <figcaption>
-              <div class="options" role="group" aria-label="左侧对照图" data-en-aria="Reference image">
+              <div class="options" role="group" aria-label="对照图来源" data-en-aria="Reference image">
                 <button data-compare="0" aria-pressed="true" data-en="Input">原图</button>
                 <button data-compare="1" aria-pressed="false" data-en="Labels">人工标注</button>
                 <button data-compare="3" aria-pressed="false" data-en="Baseline">原版模型</button>
               </div>
-              <span class="metric"></span>
+              <span class="drag-tip"><i data-icon="chevrons-left-right"></i><span data-en="Drag to compare">左右拖动对比</span></span>
             </figcaption>
           </figure>
         </div>
@@ -154,16 +177,16 @@
           <article>
             <div class="diary sandbox">
               <div class="notebook">
-                <div class="page-title"><i data-icon="paw-print"></i><strong data-en="Pet diary">照护日记</strong><small data-en="Example · 7 days">示例 · 7 天</small></div>
+                <div class="page-title"><img src="assets/studio/teddy.webp" width="46" height="46" loading="lazy" alt=""><strong data-en="Pet diary">照护日记</strong><small data-en="Example · 7 days">示例 · 7 天</small></div>
                 <div class="entries">
                   <p><time>08:00</time><i data-icon="utensils"></i><span data-en="Breakfast">早餐</span><b>42 g</b></p>
                   <p><time>08:30</time><i data-icon="droplets"></i><span data-en="Glucose">血糖</span><b>9.2 mmol/L</b></p>
-                  <p><time>09:10</time><i data-icon="footprints"></i><span data-en="Walk">散步</span><b>15 min</b></p>
+                  <p class="sample-dinner"><time>18:30</time><i data-icon="utensils"></i><span data-en="Dinner">晚餐</span><button data-meal type="button" aria-pressed="false"><i data-icon="check"></i><span></span></button></p>
                 </div>
                 <div class="report" hidden>
                   <div class="mini-bars" aria-hidden="true"></div>
                   <p data-en="6 of 7 days logged · 1 gap">记录 6 天，缺 1 天</p>
-                  <small data-en="Entries per day · 17 in total">每日记录数，共 17 条</small>
+                  <small data-summary></small>
                 </div>
               </div>
               <div class="demo-bar">
@@ -172,32 +195,39 @@
               <span class="visually-hidden" role="status"></span>
             </div>
             <h3 data-en="Pet Diabetes Care">糖宠照护</h3>
-            <p data-en="Pet owners can log food, glucose and medication as they happen, then bring a timeline to the vet. Their records stay in the browser.">养宠人平时随手记下血糖、饮食和用药，复诊时可以带给医生一份按时间整理的记录。数据保存在自己的浏览器里。</p>
+            <p data-en="I didn’t know dogs could get diabetes until a toy poodle close to me was diagnosed. I built this diary to keep track of meals and glucose readings, and to remember what to ask the vet.">身边的一只泰迪确诊后，我才知道狗也会得糖尿病。刚开始照护它，吃了多少、血糖测了几次，到了医院很难说全。我做了这本日记，平时随手记，复诊时带着去。</p>
             <div class="links">
               <a class="line-link" href="pet-diabetes-care-log/index.html"><span data-en="Open the app">体验糖宠照护</span><i data-icon="arrow-up-right"></i></a>
-              <a href="pet-diabetes.html" data-en="Product decisions">产品设计思路</a>
+              <a href="pet-diabetes.html" data-en="The story behind it">这本日记的由来</a>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="system" class="tools band">
-        <div class="wrap divided">
-          <div>
-            <div class="section-no"><span>03</span> TOOLKIT</div>
-            <h2 data-en="My toolkit">工具与工作台</h2>
-            <button class="workbench" aria-label="放大个人工作台截图" data-en-aria="Enlarge my workbench">
-              <img loading="lazy" src="assets/workbench-home.webp" alt="个人工作台 · 任务面板" data-en-alt="Personal workbench · Task board">
-              <i data-icon="expand"></i>
-            </button>
-            <p data-en="My workbench brings tasks from different AI conversations into one queue. I track the next step and verify the work myself.">不同 AI 对话里产生的任务，我都放进个人工作台，按优先级排队，逐项验收。</p>
+      <section id="watch" class="watch-feature">
+        <div class="wrap">
+          <div class="watch-copy">
+            <div class="section-no"><span>03</span> WATCH ASSISTANT</div>
+            <h2 data-en="Watch Assistant">手表助手</h2>
+            <p class="watch-lead" data-en="Your workout. And the night that followed.">白天练了多久，夜里睡了多久。</p>
+            <p data-en="See your workout and that night’s sleep on one chart, using records from Garmin or Apple Watch. Pick a day for a closer look, or compare your steps and resting heart rate with last week’s.">佳明或 Apple Watch 记录的运动时长和当晚睡眠，在一张图里就能对照着看。轻点一天，查看当天的记录。也能和上周比一比步数和静息心率。</p>
+            <div class="links">
+              <a class="accent-button" href="watch.html#sleep"><i data-icon="activity"></i><span data-en="Explore the chart">查看对照图</span></a>
+              <a class="line-link" href="watch.html#cabin"><span data-en="Aurora Cabin">极光小屋</span><i data-icon="arrow-up-right"></i></a>
+            </div>
+            <a class="line-link watch-code" target="_blank" rel="noopener" href="https://github.com/leoxin99/watch-asistant"><span>GitHub</span><i data-icon="arrow-up-right"></i></a>
           </div>
-          <div class="skills"></div>
+          <figure class="preview-device">
+            <div class="device-view" role="group" aria-label="手表 3D 模型" data-en-aria="3D watch models" tabindex="0"><img src="assets/journey/watches.webp" width="1152" height="900" loading="lazy" alt="Garmin · Apple Watch"></div>
+            <figcaption>
+              <div class="watch-switch" role="group" aria-label="手表外观" data-en-aria="Watch model">
+                <button data-watch="garmin" aria-pressed="false" data-en="Garmin">佳明</button>
+                <button data-watch="apple" aria-pressed="false">Apple Watch</button>
+              </div>
+              <button class="round" data-home aria-label="视角复位" data-en-aria="Reset"><i data-icon="rotate-ccw"></i></button>
+            </figcaption>
+          </figure>
         </div>
-        <dialog class="lightbox">
-          <button class="round" autofocus data-close aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
-          <img loading="lazy" alt="个人工作台" data-en-alt="My workbench" src="assets/workbench-home.webp">
-        </dialog>
       </section>
 
       <section id="about" class="band wrap divided">
@@ -205,6 +235,117 @@
         <div class="experience"></div>
       </section>
     </main>
+    <dialog class="history" aria-labelledby="history-title">
+      <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+      <figure>
+        <img width="500" height="657" loading="lazy" src="assets/journey/einstein-1921.jpg" alt="1921 年，爱因斯坦在维也纳讲学" data-en-alt="Albert Einstein lecturing in Vienna in 1921">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer.jpg" target="_blank" rel="noopener">F. Schmutzer · Wien, 1921</a></figcaption>
+      </figure>
+      <div>
+        <div class="section-no">LEIDEN &nbsp; / &nbsp; 1920</div>
+        <h2 id="history-title" data-en="Albert Einstein in Leiden">爱因斯坦在莱顿</h2>
+        <p data-en="In 1920 Leiden University appointed Albert Einstein as a special professor. At Paul Ehrenfest’s home on Witte Rozenstraat, physicists met in the attic to talk about their work.">1920 年，爱因斯坦受聘为莱顿大学特聘教授。城里白玫瑰街上，物理学家埃伦费斯特常把同行请到家里的阁楼谈物理，爱因斯坦也是那里的客人。</p>
+        <a class="line-link" href="https://top450.universiteitleiden.nl/en/items/het-ehrenfesthuis" target="_blank" rel="noopener"><span data-en="Leiden University archives">莱顿大学校史</span><i data-icon="arrow-up-right"></i></a>
+      </div>
+    </dialog>
+    <dialog class="history" id="easel" aria-labelledby="easel-title">
+      <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+      <figure>
+        <img width="500" height="665" loading="lazy" src="assets/journey/rembrandt-500.jpg" alt="伦勃朗青年时期的自画像" data-en-alt="Rembrandt’s early self-portrait">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Zelfportret.jpg" target="_blank" rel="noopener">Rembrandt · Rijksmuseum</a></figcaption>
+      </figure>
+      <div>
+        <div class="section-no">LEIDEN &nbsp; / &nbsp; 1620</div>
+        <h2 id="easel-title" data-en="Rembrandt van Rijn">伦勃朗的学生登记簿</h2>
+        <p data-en="Rembrandt (1606–1669) was born in Leiden. His name appears in the university’s register on 20 May 1620, under literature. Whether he ever attended a lecture is less certain. He trained as a painter in the city before moving to Amsterdam, where he would paint The Night Watch.">伦勃朗（1606–1669）出生在莱顿。1620 年 5 月 20 日，他在莱顿大学登记攻读文学。究竟有没有去听过课，至今没有定论。他在这座小城学画，后来去了阿姆斯特丹，画下了《夜巡》。</p>
+        <a class="line-link" href="https://webpresentations.universiteitleiden.nl/s/Rembrandt/page/welcome" target="_blank" rel="noopener"><span data-en="Leiden University Libraries">莱顿大学图书馆特展</span><i data-icon="arrow-up-right"></i></a>
+      </div>
+    </dialog>
+    <dialog class="history" id="clock" aria-labelledby="clock-title">
+      <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+      <figure>
+        <img width="500" height="655" loading="lazy" src="assets/journey/huygens-500.jpg" alt="惠更斯，1671 年肖像" data-en-alt="Portrait of Christiaan Huygens, 1671">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Caspar_Netscher_-_Christiaan_Huygens,_the_astronomer,_1671.jpg" target="_blank" rel="noopener">C. Netscher · 1671</a></figcaption>
+      </figure>
+      <div>
+        <div class="section-no">LEIDEN &nbsp; / &nbsp; 1645</div>
+        <h2 id="clock-title" data-en="Christiaan Huygens">惠更斯与摆钟</h2>
+        <p data-en="Dutch physicist Christiaan Huygens (1629–1695) studied law and mathematics at Leiden University from 1645 to 1647. In 1656 he invented the pendulum clock, using the regular swing of a pendulum to keep time.">荷兰物理学家克里斯蒂安·惠更斯（1629–1695）曾在莱顿大学学习法律和数学。1647 年离开莱顿，九年后，他把钟摆有规律的往复运动用来计时，发明了摆钟。</p>
+        <a class="line-link" href="https://mathshistory.st-andrews.ac.uk/DSB/Huygens.pdf" target="_blank" rel="noopener"><span data-en="Scientific biography · PDF">《科学家传记辞典》· PDF</span><i data-icon="arrow-up-right"></i></a>
+      </div>
+    </dialog>
+    <dialog id="channels" class="optics" aria-labelledby="channels-title">
+      <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+      <figure class="channels">
+            <div class="light-table">
+              <img src="assets/studio/bf.webp" loading="lazy" width="220" height="220" alt="明场" data-en-alt="Brightfield">
+              <img src="assets/studio/actn2.webp" loading="lazy" width="220" height="220" alt="α-Actinin-2">
+              <img src="assets/studio/dapi.webp" loading="lazy" width="220" height="220" alt="DAPI">
+            </div>
+            <figcaption>
+              <div class="channels-head">
+                <strong id="channels-title" data-en="Channel overlay">通道叠加</strong>
+                <button class="round" data-all aria-label="还原通道" data-en-aria="Reset channels"><i data-icon="rotate-ccw"></i></button>
+              </div>
+              <button data-layer="0" aria-pressed="true"><i data-icon="eye"></i><i data-icon="eye-off"></i>BF<span data-en="Shape">整体形态</span></button>
+              <button data-layer="1" aria-pressed="true"><i data-icon="eye"></i><i data-icon="eye-off"></i>Actn2<span data-en="Structure">心肌结构</span></button>
+              <button data-layer="2" aria-pressed="true"><i data-icon="eye"></i><i data-icon="eye-off"></i>DAPI<span data-en="Nuclei">细胞核</span></button>
+              <small data-en="Matched crops from the paper. Fluorescence is brightened in the overlay.">取自论文中同一视野的局部。叠加时提亮了荧光信号。</small>
+            </figcaption>
+          </figure>
+    </dialog>
+    <dialog id="postcard" class="optics" aria-labelledby="postcard-title">
+      <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+      <h2 id="postcard-title" data-en="A postcard from Beijing">来自北京的明信片</h2>
+      <canvas width="1080" height="850" aria-label="小米影像实验室明信片预览" data-en-aria="Xiaomi lab postcard preview"></canvas>
+      <label for="ev"><i data-icon="sun"></i><span data-en="Exposure">曝光补偿</span><output for="ev">0.0 EV</output></label>
+      <input type="range" min="-2" max="2" step="0.1" id="ev" value="0">
+      <button type="button" class="ink-button" data-develop><i data-icon="download"></i><span data-en="Save postcard">保存明信片</span></button>
+      <p role="status"></p>
+    </dialog>
+    <dialog class="handset" aria-labelledby="phone-title">
+      <header class="device-head">
+        <div>
+          <div class="device-code">XIAOMI &nbsp; / &nbsp; 18 PRO MAX</div>
+          <h2 id="phone-title" data-en="Inside a phone">手机结构拆解</h2>
+        </div>
+        <button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button>
+      </header>
+      <div class="phone-model">
+        <div class="device-view" tabindex="0" role="group" aria-label="旋转手机模型" data-en-aria="Rotate phone model"><img src="assets/journey/phone.webp" loading="lazy" alt="Xiaomi 18 Pro Max"></div>
+        <div class="device-tools">
+          <button class="round" data-rotate aria-label="自动旋转" data-en-aria="Turntable" aria-pressed="false"><i data-icon="orbit"></i></button>
+          <button class="round" data-zoom="1" aria-label="放大" data-en-aria="Zoom in"><i data-icon="plus"></i></button>
+          <button class="round" data-zoom="-1" aria-label="缩小" data-en-aria="Zoom out"><i data-icon="minus"></i></button>
+          <button class="round" data-home aria-label="复位" data-en-aria="Reset"><i data-icon="rotate-ccw"></i></button>
+        </div>
+        <div class="phone-explode">
+          <button class="disassemble"><i data-icon="layers-3"></i><span data-en="Explode">拆开</span></button>
+          <input type="range" min="0" max="100" value="0" aria-label="拆解进度" data-en-aria="Exploded view">
+        </div>
+        <p class="no-device" hidden data-en="3D unavailable · Still view">当前环境仅显示静态结构图</p>
+      </div>
+      <div class="phone-sheet">
+        <div class="phone-parts" role="group" aria-label="部件" data-en-aria="Components"></div>
+        <div class="phone-note" aria-live="polite"><h3></h3><p></p><button class="part-detail" hidden></button></div>
+        <p class="phone-source"><span data-en="Concept model, not a teardown.">结构示意，非实机拆解。</span>
+        <a href="https://www.mi.com/prod/xiaomi-18-pro-max/specs" target="_blank" rel="noopener"><span data-en="Specifications">机型资料</span><i data-icon="arrow-up-right"></i></a></p>
+      </div>
+    </dialog>
+    <dialog class="plate" aria-labelledby="plate-title">
+      <div class="plate-header">
+        <h2 id="plate-title" data-en="CellSAM · Microscope fields">CellSAM · 显微视野对照</h2>
+        <button class="round" data-close aria-label="关闭对照图" data-en-aria="Close comparison" autofocus><i data-icon="x"></i></button>
+      </div>
+      <div class="plate-body"></div>
+      <div class="plate-footer">
+        <div class="plate-layout" role="group" aria-label="对照方式" data-en-aria="Comparison layout">
+          <button data-layout="split" data-en="Slider" aria-pressed="true">滑动对照</button>
+          <button data-layout="pair" data-en="Both images" aria-pressed="false">双图对照</button>
+        </div>
+        <small data-en="Each color marks a different cell.">不同颜色区分单个细胞。</small>
+      </div>
+    </dialog>
     <footer id="contact">
       <div class="wrap foot-row">
         <div><h2 data-en="Get in touch">联系我</h2><a href="https://github.com/leoxin99" target="_blank" rel="noopener">github.com/leoxin99 <i data-icon="arrow-up-right"></i></a></div>
@@ -240,10 +381,11 @@
     </dialog>
     <div class="toast" role="status"></div>
     <script src="assets/config.js"></script>
-    <script src="assets/studio/icons.js"></script>
-    <script src="assets/content.js?v=studio1"></script>
-    <script src="assets/site.js?v=studio1-wsh5"></script>
-    <script src="assets/room.js?v=studio1"></script>
+    <script src="assets/studio/icons.js?v=field4"></script>
+    <script src="assets/content.js?v=field4"></script>
+    <script src="assets/site.js?v=field4"></script>
+    <script src="assets/devices.js?v=field4"></script>
+    <script src="assets/journey.js?v=field4"></script>
     <script src="assets/wenshanhe/player.js?v=5"></script>
   </body>
 </html>

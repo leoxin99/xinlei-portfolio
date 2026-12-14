@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07171c">
+  <meta name="description" content="在一张图里对照每天的运动时长和当晚的睡眠，看看步数和静息心率与上周有何不同。支持手表助手整理的佳明和 Apple Watch 记录。">
+  <title>手表助手 · Watch Assistant</title>
+  <link rel="canonical" href="https://xinlei99.com/watch.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="手表助手 · Watch Assistant">
+  <meta property="og:description" content="白天练了多久，夜里睡了多久。用一张图对照运动和当晚的睡眠。">
+  <meta property="og:url" content="https://xinlei99.com/watch.html">
+  <meta property="og:image" content="https://xinlei99.com/assets/journey/watch-cover.jpg">
+  <link rel="icon" href="assets/studio/logo.png">
+  <link rel="stylesheet" href="assets/studio.css?v=trail3">
+  <link rel="stylesheet" href="assets/explore.css?v=field5">
+  <link rel="stylesheet" href="assets/watch.css?v=trail3">
+  <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
+</head>
+<body class="watch-page">
+  <header class="dash-head">
+    <h1><a class="dash-back" href="index.html#watch"><i data-icon="arrow-left"></i><span data-en="Watch Assistant">手表助手</span></a></h1>
+    <div class="dash-mode" role="group" aria-label="视图" data-en-aria="View">
+      <button data-mode="desk" aria-pressed="true"><i data-icon="activity"></i><span data-en="Analysis">数据分析</span></button>
+      <button data-mode="cabin" aria-pressed="false"><i data-icon="house"></i><span data-en="Aurora Cabin">极光小屋</span></button>
+    </div>
+    <div class="dash-actions">
+      <button data-archive><i data-icon="file-up"></i><span data-en="Records">档案</span></button>
+      <button data-lang-switch aria-label="Switch language" title="Switch language">EN</button>
+    </div>
+  </header>
+  <main>
+    <section id="desk" aria-label="数据分析" data-en-aria="Watch analysis">
+      <div class="projection">
+        <div class="device-view" role="group" tabindex="0" aria-label="手表三维投影" data-en-aria="3D watch projection">
+          <img src="assets/journey/watches.webp" width="1152" height="900" alt="Apple Watch · Garmin">
+        </div>
+        <div class="hud-target">
+          <div class="hud-time"></div><div class="hud-label"></div>
+          <div class="hud-icon"><i data-icon="activity"></i></div>
+        </div>
+        <div class="device-tools">
+          <button class="round" data-rotate aria-label="自动旋转" data-en-aria="Turntable" aria-pressed="false"><i data-icon="orbit"></i></button>
+          <button class="round" data-zoom="1" aria-label="放大" data-en-aria="Zoom in"><i data-icon="plus"></i></button>
+          <button class="round" data-zoom="-1" aria-label="缩小" data-en-aria="Zoom out"><i data-icon="minus"></i></button>
+          <button class="round" data-home aria-label="复位" data-en-aria="Reset"><i data-icon="rotate-ccw"></i></button>
+        </div>
+        <div class="watch-switch" role="group" aria-label="手表外观" data-en-aria="Watch model">
+          <button data-watch="garmin" aria-pressed="true" data-en="Garmin">佳明</button>
+          <button data-watch="apple" aria-pressed="false">Apple Watch</button>
+        </div>
+      </div>
+      <div class="readings">
+        <div class="record-head">
+          <button class="origin" aria-haspopup="dialog"><i data-icon="user-round"></i><span></span><i data-icon="chevron-down"></i></button>
+          <div class="week">
+            <button data-week="-1" aria-label="前七天" data-en-aria="Previous seven days"><i data-icon="chevron-left"></i></button>
+            <span></span>
+            <button data-week="1" aria-label="后七天" data-en-aria="Next seven days"><i data-icon="chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="signals" role="group" aria-label="每日指标" data-en-aria="Daily metrics"></div>
+        <section class="trend">
+          <header>
+            <div><h2></h2><small class="unit"></small></div>
+            <p></p>
+            <div class="legend" hidden><span></span><span></span></div>
+          </header>
+          <div class="trace">
+            <canvas aria-hidden="true"></canvas>
+            <div class="days" role="group" aria-label="查看日期" data-en-aria="View day"></div>
+          </div>
+        </section>
+        <section class="reading-note">
+          <div class="insight-tabs" role="group" aria-label="分析方式" data-en-aria="Analysis">
+            <button data-insight="peak" aria-pressed="true" data-en="This week">本周概况</button>
+            <button data-insight="prior" aria-pressed="false" data-en="Previous week">对比上周</button>
+            <button data-insight="sleep" aria-pressed="false" data-en="After exercise">运动后睡眠</button>
+          </div>
+          <p role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section id="cabin" hidden aria-label="极光小屋" data-en-aria="Aurora Cabin">
+      <canvas id="world" tabindex="0" aria-label="特罗姆瑟的海湾与小屋" data-en-aria="Cabin on the Tromsø waterfront"></canvas>
+      <div id="pins"></div>
+      <div class="crew-tools">
+        <button id="perspective" aria-pressed="false" aria-label="第一人称视角" data-en-aria="First-person view" disabled><i data-icon="view"></i></button>
+        <div id="crew" hidden>
+          <button id="prev-actor" aria-label="上一位角色" data-en-aria="Previous character"><i data-icon="chevron-left"></i></button>
+          <span id="actor-name" aria-live="polite"></span>
+          <button id="next-actor" aria-label="下一位角色" data-en-aria="Next character"><i data-icon="chevron-right"></i></button>
+        </div>
+      </div>
+      <div id="walk-pad" aria-hidden="true" hidden><i data-icon="move"></i></div>
+      <div class="cabin-tools">
+        <button id="quest" aria-label="收集星光" data-en-aria="Find stars"><i data-icon="star"></i><span id="count">0 / 3</span></button>
+        <button id="day" aria-label="切换到白天" data-en-aria="Daylight"><i data-icon="sun"></i></button>
+        <button id="sound" aria-pressed="false" aria-label="音效" data-en-aria="Sound"><i data-icon="volume-x"></i></button>
+      </div>
+      <div id="message" role="status" hidden></div>
+      <div class="cabin-nav">
+        <button id="home" aria-pressed="true"><i data-icon="house"></i><span data-en="Cabin">小屋</span></button>
+        <button id="bay" aria-pressed="false"><i data-icon="mountain"></i><span data-en="Bay">海湾</span></button>
+        <button id="health"><i data-icon="activity"></i><span data-en="Projection">健康投影</span></button>
+      </div>
+      <p id="fallback" hidden data-en="3D unavailable. Your records are still available in Analysis.">当前无法显示三维场景，数据分析仍可使用。</p>
+    </section>
+  </main>
+  <dialog id="archives" aria-labelledby="archive-title">
+    <header><h2 id="archive-title" data-en="Watch records">手表档案</h2><button class="round" data-close autofocus aria-label="关闭" data-en-aria="Close"><i data-icon="x"></i></button></header>
+    <div class="people"></div>
+    <p data-en="Explore a sample or import your own archive.json or summary JSON from Watch Assistant. Your records stay in this tab and clear when you reload.">可以先看看示例，也可以导入手表助手导出的 archive.json 或精简版 JSON。个人记录只在这个标签页里使用，刷新即清除。</p>
+    <div class="upload-actions">
+      <button data-import><i data-icon="file-up"></i><span data-en="Import JSON">导入 JSON</span></button>
+      <button data-clear hidden><i data-icon="rotate-ccw"></i><span data-en="Restore sample">恢复示例</span></button>
+    </div>
+    <input type="file" accept="application/json,.json" hidden>
+    <div role="alert"></div>
+    <a class="archive-link" href="https://github.com/leoxin99/watch-asistant/blob/main/docs/fjord.md" target="_blank" rel="noopener"><span data-en="Export format">数据导出格式</span><i data-icon="arrow-up-right"></i></a>
+  </dialog>
+  <script src="assets/studio/icons.js?v=field4"></script>
+  <script src="assets/devices.js?v=field4"></script>
+  <script src="assets/watch.js?v=field5"></script>
+</body>
+</html>
