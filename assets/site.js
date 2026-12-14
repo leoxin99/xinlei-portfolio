@@ -360,7 +360,7 @@
       $$('.card-peek img').forEach((img,i)=>img.src=asset(destinations[(id+2-i)%destinations.length][0]));
       press(collect,saved.has(id));
       $('span',collect).textContent=saved.has(id)?t('已收','Saved'):t('收卡','Save');
-      $('small',collect).textContent=saved.size+'/'+destinations.length;
+      $('small',collect).textContent=String(saved.size);
       $('.travel [role=status]').textContent=t(title,enTitle)+' · '+$('span',collect).textContent;
     };
     switchers.push(display);

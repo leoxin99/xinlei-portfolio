@@ -12,17 +12,15 @@
   function loadFilm() {
     const small = matchMedia('(max-width: 700px)').matches || navigator.connection?.saveData;
     const folder = small ? 'mobile' : 'stream';
-    const fallback = new URL('wenshanhe-' + folder + '.mp4', base).href;
+    const fallback = new URL('wenshanhe-' + folder + '.mp4?v=5', base).href;
     const codec = 'video/mp4; codecs="avc1.' + (small ? '64001e' : '64001f') + ', mp4a.40.2"';
     if (!window.MediaSource?.isTypeSupported(codec) || !window.AbortController) {
       video.src = fallback;
       return;
     }
     const starts = small ?
-      [0, 1.4167, 2.75, 5.4167, 6.75, 8.9167, 10.25, 11.8333, 14.5, 17.75,
-        20.1667, 21.5, 23.9583, 26.1667, 27.5, 28.8333, 31.25, 33.9167, 36.5833] :
-      [0, 2.75, 5.4167, 6.75, 8.9167, 10.25, 11.8333, 14.5, 17.7083,
-        20.0417, 22.7083, 23.9583, 26.1667, 28.8333, 31.25, 35.25];
+      [0, 1.4167, 2.75, 4.0417, 5.375, 6.7083, 8.0417, 9.375, 10.7083, 11.9583, 14.5417, 17.2083, 19.875, 21.2083, 22.5417, 23.875, 25.2083, 27.875, 30.5417, 33.2083, 35.875] :
+      [0, 2.75, 5.375, 6.7083, 9.375, 12, 14.5417, 18.5417, 21.2083, 23.875, 26.5417, 29.2083, 31.875, 35.875];
     const media = new MediaSource();
     const url = URL.createObjectURL(media);
     const cancel = new AbortController();
@@ -67,7 +65,7 @@
     async function fetchPart(i, urgent) {
       pending++;
       waiting.delete(i);
-      const path = new URL(folder + '/' + i + '.m4s', base);
+      const path = new URL('ed5/' + folder + '/' + i + '.m4s', base);
       // A slow neighbour should not cancel a valid seek. Retry only the failing file.
       for (let attempt = 0; attempt < 2 && !cancel.signal.aborted; attempt++) {
         const part = new AbortController();
@@ -146,18 +144,28 @@
     resume = Boolean(music && !music.paused);
     if (resume) music.pause();
     if (!video.hasAttribute('src')) {
-      video.poster = new URL('poster.jpg', base).href;
+      video.poster = new URL('poster.jpg?v=5', base).href;
       video.preload = 'auto';
       loadFilm();
-      const track = document.createElement('track');
-      track.kind = 'subtitles';
-      track.srclang = 'en';
-      track.label = 'English';
-      track.src = new URL('english.vtt', base).href;
-      video.append(track);
+      for (const [lang, label, file] of [
+        ['en', 'English', 'english.vtt'],
+        ['zh-Hans', '中文（含音效）', 'chinese.vtt']
+      ]) {
+        const track = document.createElement('track');
+        track.kind = lang === 'en' ? 'subtitles' : 'captions';
+        track.srclang = lang;
+        track.label = label;
+        track.src = new URL(file + '?v=5', base).href;
+        video.append(track);
+      }
     }
-    const captions = video.textTracks[0];
-    if (captions) captions.mode = document.documentElement.lang === 'en' ? 'showing' : 'disabled';
+    const language = document.documentElement.lang;
+    if (video.dataset.captionLanguage !== language) {
+      for (const track of video.textTracks) {
+        track.mode = language === 'en' && track.language === 'en' ? 'showing' : 'disabled';
+      }
+      video.dataset.captionLanguage = language;
+    }
     dialog.showModal();
     if (play) video.play().catch(() => {
       if (dialog.open) video.focus();
