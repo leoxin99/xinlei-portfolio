@@ -1,0 +1,28 @@
+#wenshanhe { scroll-margin-top: calc(var(--nav) + 1rem) }
+.wsh-heading { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin:24px 0 10px }
+#wenshanhe .wsh-heading h3 { margin:0 }
+.wsh-watch { display:inline-flex; align-items:center; min-height:38px; padding:6px 13px; border-radius:24px; gap:8px; color:#8c331c; background:#fff3ec; font-size:14px; font-weight:750; white-space:nowrap; transition:color .18s,background .18s }
+.wsh-watch svg { color:var(--accent) }
+.wsh-watch time { font:500 12px/1 var(--mono); letter-spacing:.025em; color:#884431 }
+.wsh-watch:hover,.wsh-watch:focus-visible { color:#fff; background:var(--deep) }
+.wsh-watch:is(:hover,:focus-visible) :is(time,svg) { color:inherit }
+#wsh-player { position:fixed; inset:0; margin:auto; width:min(1080px,94vw,calc((100dvh - 128px)*1.7778)); min-width:min(296px,92vw); max-width:96vw; max-height:96dvh; background:#f9f6ed; color:#163e39; padding:0; overscroll-behavior:contain; box-shadow:0 18px 86px #031b1b6b }
+#wsh-player::backdrop { background:#091c1fd1 }
+#wsh-player video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#071d1c; object-fit:contain }
+#wsh-player header,.wsh-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 21px; min-height:52px; line-height:1.35 }
+#wsh-player header strong { font-size:16px; font-weight:800 }
+#wsh-player [data-close] { display:grid; place-items:center; width:44px; height:44px; flex:none; padding:0; margin-right:-11px; border-radius:50% }
+#wsh-player [data-close]:hover { background:#eae6d9 }
+.wsh-meta a { display:inline-flex; align-items:center; gap:6px; min-height:44px; color:#5e655d; font-size:14px }
+.wsh-meta a:last-child { color:#97361c; font-weight:750 }
+.wsh-meta a:hover { text-decoration:underline; text-underline-offset:4px }
+@media(max-width:640px){
+ .wsh-heading{ margin:17px 0 10px; gap:12px }
+ .wsh-watch{ min-height:42px; font-size:13px; padding-inline:12px }
+ #wsh-player header,.wsh-meta{padding-inline:16px}
+ #wsh-player header strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+ #wsh-player[open] {animation:none}
+ .wsh-watch {transition:none}
+}

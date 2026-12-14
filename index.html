@@ -16,6 +16,7 @@
     <link rel="icon" type="image/png" href="assets/studio/logo.png">
     <link rel="apple-touch-icon" href="assets/studio/logo.png">
     <link rel="stylesheet" href="assets/studio.css?v=studio1">
+    <link rel="stylesheet" href="assets/wenshanhe/player.css">
     <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"Person","name":"雷鑫","alternateName":["Xin Lei","Leo"],"url":"https://xinlei99.com/","image":"https://xinlei99.com/assets/profile.jpg","alumniOf":["Leiden University","Beijing Language and Culture University"],"sameAs":["https://github.com/leoxin99"],"knowsAbout":["Computer vision","AI products","Microscopy image analysis"]}
@@ -120,7 +121,7 @@
         <div class="section-no"><span>02</span> PRODUCTS</div>
         <h2 data-en="Products">产品实践</h2>
         <div class="products">
-          <article>
+          <article id="wenshanhe">
             <div class="travel sandbox">
               <div class="fan" aria-hidden="true">
                 <div class="card-peek"><img loading="lazy" src="assets/studio/zhangye.webp" alt=""></div>
@@ -136,8 +137,14 @@
               </div>
               <p class="visually-hidden" role="status"></p>
             </div>
-            <h3 data-en="Wenshanhe">问山河</h3>
-            <p data-en="Draw a destination before making a plan. Save the places you like as illustrated cards, then use the travel notebook to build an itinerary.">还没想好去哪儿？摇出一个目的地，先收下喜欢的山河卡，等决定出发，再用随行簿安排行程。</p>
+            <div class="wsh-heading">
+              <h3 data-en="Wenshanhe">问山河</h3>
+              <a class="wsh-watch" href="assets/wenshanhe/wenshanhe-38s.mp4" aria-haspopup="dialog" aria-controls="wsh-player">
+                <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor" aria-hidden="true"><path d="M1 1.82c0-.89.9-1.36 1.65-.94l9.18 5.19a1.07 1.07 0 0 1 0 1.86l-9.18 5.19C1.9 13.54 1 13.07 1 12.18z"/></svg>
+                <span data-en="Trailer">宣传片</span> <time datetime="PT38S">00:38</time>
+              </a>
+            </div>
+            <p data-en="Not sure where to go? Draw a destination, explore 100 places in 3D and solve visual clues to stamp your album. Start an editable itinerary from a place you love.">还没想好去哪儿？摇一签，飞进三维山河。看景猜地点，给集邮册盖印。遇见喜欢的地方，就从这里安排行程。</p>
             <div class="links">
               <a class="line-link" href="https://wenshanhe.xinlei99.com/" target="_blank" rel="noopener"><span data-en="Open Wenshanhe">打开问山河</span><i data-icon="arrow-up-right"></i></a>
               <a href="https://leoxin99.github.io/PixelTravelMap/dist/italy_france_switzerland_demo.html" target="_blank" rel="noopener" data-en="Sample itinerary">路线示例</a>
@@ -217,11 +224,25 @@
         <div role="status"></div>
       </div>
     </dialog>
+    <dialog id="wsh-player" aria-labelledby="wsh-film-title">
+      <header>
+        <strong id="wsh-film-title" data-en="Wenshanhe · A journey in one draw">问山河 · 一签山河</strong>
+        <button type="button" data-close autofocus aria-label="关闭宣传片" data-en-aria="Close trailer">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 12 12M17 5 5 17"/></svg>
+        </button>
+      </header>
+      <video controls playsinline preload="none" aria-label="问山河宣传片" data-en-aria="Wenshanhe trailer"></video>
+      <div class="wsh-meta">
+        <a href="assets/wenshanhe/credits.html" target="_blank" rel="noopener" data-en="Film credits">影像与配乐</a>
+        <a href="https://wenshanhe.xinlei99.com/" target="_blank" rel="noopener"><span data-en="Play Wenshanhe">去摇一签</span> ↗</a>
+      </div>
+    </dialog>
     <div class="toast" role="status"></div>
     <script src="assets/config.js"></script>
     <script src="assets/studio/icons.js"></script>
     <script src="assets/content.js?v=studio1"></script>
     <script src="assets/site.js?v=studio1"></script>
     <script src="assets/room.js?v=studio1"></script>
+    <script src="assets/wenshanhe/player.js"></script>
   </body>
 </html>
