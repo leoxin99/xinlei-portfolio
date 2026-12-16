@@ -216,3 +216,20 @@
 .watch-page .dash-mode button[aria-pressed=true]{color:var(--electric)}
 .projection .device-view img{object-fit:contain}
 @media(prefers-reduced-motion:reduce){.watch-page *{transition:none!important}}
+
+.dash-actions .wrist-link{display:flex;align-items:center;gap:4px;color:var(--electric);font-size:14px;min-height:38px;font-weight:630}
+.dash-actions .wrist-link svg{width:15px;height:15px}
+#cabin button#fallback{pointer-events:auto;cursor:pointer;z-index:2;top:50%;translate:-50% -50%;min-height:46px;color:var(--electric)}
+@media(max-width:875px) and (min-width:681px){
+  .dash-head .dash-mode{position:static;translate:none;gap:6px}
+  .dash-actions{gap:9px}
+}
+@media(max-width:396px){
+  .dash-actions .wrist-link svg,.dash-actions [data-archive] svg{display:none}
+}
+@media(orientation:landscape) and (max-height:560px) and (max-width:720px){
+  .dash-head .dash-mode{gap:0}
+  .dash-head .dash-mode button,.dash-head [data-archive]{padding-inline:5px}
+  .dash-head .dash-actions{gap:6px}
+  .dash-head .dash-actions svg{display:none}
+}

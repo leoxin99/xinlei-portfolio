@@ -1,6 +1,6 @@
 # 雷鑫 / Xin Lei
 
-[个人网站](https://xinlei99.com/) · [研究](cellsam.html) · [产品](index.html#projects) · [手表助手](watch.html) · [经历](index.html#about)
+[个人网站](https://xinlei99.com/) · [研究](cellsam.html) · [产品](index.html#projects) · [腕记](wrist/) · [手表助手](watch.html) · [经历](index.html#about)
 
 [![Leo 和露露的 3D 旅程](assets/journey/cover.jpg)](https://xinlei99.com/)
 
@@ -18,6 +18,7 @@ Xin Lei, Lu Cao · IEEE BIBM 2026（[CCF B 类会议](https://www.ccf.org.cn/Aca
 
 - [问山河](https://wenshanhe.xinlei99.com/)：摇签发现目的地，收藏山河卡，再用行程助手安排行程。[行程助手源码](https://github.com/leoxin99/PixelTravelMap)
 - [糖宠照护](https://xinlei99.com/pet-diabetes-care-log/)：记录宠物饮食、血糖、用药和日常观察，整理成复诊报告。[产品设计思路](https://xinlei99.com/pet-diabetes.html)
+- [腕记](https://xinlei99.com/wrist/) 可添加到手机主屏幕。支持手表助手单人 JSON、本机逐组修正、合成餐图估算演示及加密副本。公开站不接入私人手表，也不上传真实餐图。
 - [手表助手](watch.html)：旋转两款手表，切换指标或日期，将训练与次日醒来时记录的睡眠对照。也可从[极光小屋](watch.html#cabin)切换档案，或在海湾与小屋之间往返。
 
 手表页默认使用两份合成的示例记录。可从“档案”选择 [Watch Assistant 导出的归档或精简 JSON](https://github.com/leoxin99/watch-asistant/blob/main/docs/fjord.md)，上限 16 MB。原始 FIT、Health XML 等请先在源项目中转换。页面只在内存中处理相关字段，不上传或持久化档案。刷新或恢复示例可清除导入的记录。周均值忽略不可用的日期，图中断线表示缺测。运动后睡眠按运动日与次日起床日匹配，不据此判断因果关系。
@@ -33,6 +34,7 @@ Xin Lei, Lu Cao · IEEE BIBM 2026（[CCF B 类会议](https://www.ccf.org.cn/Aca
 | `assets/site.js`、`assets/studio.css` | 双语、文章图解、产品交互与页面布局 |
 | `assets/journey.js`、`assets/explore.css` | 加载与回退、相机、手势、射线拾取、步行、滑轨与自动旅程 |
 | `assets/devices.js`、`assets/journey/{hardware,handset,wrist}.js` | 按需加载的手表和手机模型、拆分与检查 |
+| `wrist/` | 腕记。静态资源缓存仅覆盖这个目录下的公开文件。发布新版本时更新 `sw.js` 版本号。代码与解剖模型见[来源与许可](wrist/credits.html)。 |
 | `watch.html`、`assets/watch.js`、`assets/watch.css` | 本地档案、运动和睡眠分析、手表投影 |
 | `assets/journey/cabin.js` | 极光小屋及海湾场景，改编自 [Watch Assistant](https://github.com/leoxin99/watch-asistant)（MIT） |
 | `assets/journey/scenery.js` | 五站建筑和四段过渡地形、人物与露露的骨骼动画 |

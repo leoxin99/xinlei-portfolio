@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/studio/logo.png">
   <link rel="stylesheet" href="assets/studio.css?v=field4">
   <link rel="stylesheet" href="assets/explore.css?v=campus1">
-  <link rel="stylesheet" href="assets/watch.css?v=campus1">
+  <link rel="stylesheet" href="assets/watch.css?v=wrist1">
   <script>try{if(localStorage.getItem('portfolio-language')==='en')document.documentElement.lang='en'}catch{}</script>
 </head>
 <body class="watch-page">
@@ -27,6 +27,7 @@
     </div>
     <div class="dash-actions">
       <button data-archive><i data-icon="file-up"></i><span data-en="Records">档案</span></button>
+      <a class="wrist-link" href="wrist/"><span data-en="Wrist">腕记</span><i data-icon="arrow-up-right"></i></a>
       <button data-lang-switch aria-label="Switch language" title="Switch language">EN</button>
     </div>
   </header>
@@ -105,7 +106,7 @@
         <button id="bay" aria-pressed="false"><i data-icon="mountain"></i><span data-en="Bay">海湾</span></button>
         <button id="health"><i data-icon="activity"></i><span data-en="Projection">健康投影</span></button>
       </div>
-      <p id="fallback" hidden data-en="3D unavailable. Your records are still available in Analysis.">当前无法显示三维场景，数据分析仍可使用。</p>
+      <button type="button" id="fallback" hidden data-en="3D unavailable · Open watch">三维场景暂不可用 · 打开手表</button>
     </section>
   </main>
   <dialog id="archives" aria-labelledby="archive-title">
@@ -122,6 +123,6 @@
   </dialog>
   <script src="assets/studio/icons.js?v=field4"></script>
   <script src="assets/devices.js?v=field6"></script>
-  <script src="assets/watch.js?v=campus1"></script>
+  <script src="assets/watch.js?v=wrist1"></script>
 </body>
 </html>

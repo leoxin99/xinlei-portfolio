@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; font-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f5f6fa" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="腕记" />
+    <title>腕记 · 每日睡眠、训练与饮食</title>
+    <meta
+      name="description"
+      content="一眼看懂昨夜睡眠、昨日运动和个人趋势。试用示例，或在本机打开自己的 Garmin 与 Apple Watch 手表助手档案。"
+    />
+    <link rel="canonical" href="https://xinlei99.com/wrist/" />
+    <meta property="og:title" content="腕记 · Wrist" />
+    <meta
+      property="og:description"
+      content="训练结束的时间，和那一晚的睡眠有什么联系？用自己的数据看变化。"
+    />
+    <meta property="og:image" content="https://xinlei99.com/wrist/fjord.png" />
+    <meta property="og:url" content="https://xinlei99.com/wrist/" />
+    <link rel="icon" href="icon.png" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="app.css" />
+    <script defer src="engine.js"></script>
+    <script defer src="atlas.js"></script>
+    <script defer src="figure.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap topbar">
+        <a href="../#watch" class="logo" aria-label="腕记 · 返回个人主页"
+          ><img src="icon.png" alt="" width="38" height="38" />腕记<span>Wrist</span></a
+        >
+        <nav id="tabs" aria-label="主导航"></nav>
+        <div class="actions">
+          <button id="source" data-act="source" aria-haspopup="dialog">示例数据</button>
+          <button id="about" class="round" data-act="about" aria-label="使用说明" aria-haspopup="dialog">
+            ?
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <noscript>腕记使用 JavaScript 在本机处理手表数据。请启用后刷新。</noscript>
+    </main>
+    <footer class="wrap" id="foot">
+      <span id="privacy"></span>
+      <div>
+        <a href="../watch.html#cabin">极光小屋</a><a href="../watch.html#week">交互周报</a
+        ><a href="../#watch">个人主页</a>
+      </div>
+    </footer>
+    <dialog id="sheet" aria-labelledby="sheetTitle">
+      <header>
+        <button class="round" data-act="back" id="back" aria-label="返回"></button>
+        <h2 id="sheetTitle"></h2>
+        <button class="round" data-act="close" id="close" aria-label="关闭" autofocus></button>
+      </header>
+      <div class="sheetBody" id="body"></div>
+    </dialog>
+    <div role="status" aria-live="polite" id="toast" hidden></div>
+    <input type="file" id="file" accept=".json,.wrist,application/json" hidden />
+  </body>
+</html>

@@ -323,3 +323,15 @@ html[lang^=zh] .sentence .translation{display:none}
   .intro:not(.immersive) .world-controls .enter{padding-inline:8px;gap:4px}
   .court-tools [data-sport]{padding:4px}
 }
+
+/* Keep the two companion experiences together under the dashboard on small screens. */
+@media(max-width:560px){
+  .watch-feature .links{column-gap:15px}
+  .watch-feature .links .accent-button{min-height:48px;padding-inline:13px;font-size:15px}
+  .watch-feature .links .line-link{font-size:14px}
+  .watch-feature .links .line-link svg{display:none}
+}
+@media(max-width:360px){
+  .watch-feature .links{column-gap:10px}
+  .watch-feature .links .accent-button{padding-inline:10px}
+}

@@ -412,7 +412,7 @@
     if(Number.isInteger(i)&&i!==person)choose(i);
     chime([392,524,784]);switchMode('desk');
   }
-  $('#health').onclick=()=>openWatch(person);
+  $('#health').onclick=$('#fallback').onclick=()=>openWatch(person);
   function bootCabin(){
     window.Cabin={$:id=>document.getElementById(id),icon:sign,btn,say,tool,chime,names:prettyNames,openWatch,panel:modal,tr};
     return window.Devices.load('three.js').then(()=>window.Devices.load('cabin.js')).then(()=>{
