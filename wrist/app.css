@@ -1685,3 +1685,126 @@ pre {
     scroll-behavior: auto !important;
   }
 }
+
+.auditCard {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.auditCard p {
+  font-size: 13px;
+  margin: 4px 0;
+  color: var(--muted);
+}
+.weekCheck {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.auditStamp {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  padding: 5px 3px;
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  border-radius: 8px;
+  min-width: 0;
+}
+.auditStamp:hover {
+  background: var(--soft);
+}
+.auditStamp span {
+  margin-bottom: 2px;
+}
+.auditStamp i {
+  border-radius: 4px;
+  height: 6px;
+  background: var(--line);
+}
+.auditStamp .nightOk {
+  background: #9786ed;
+}
+.auditStamp .walkOk {
+  background: #35bb8c;
+}
+.auditStamp .queryOk {
+  background: #4d9bf6;
+}
+.auditGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.24fr 1.55fr;
+  gap: 4px;
+  align-items: center;
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.auditGrid > :first-child {
+  text-align: left;
+}
+.auditGrid b {
+  font-weight: 550;
+  color: var(--accent);
+}
+.auditHead {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  padding-bottom: 9px;
+}
+.auditDay {
+  display: block;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  min-height: 48px;
+  text-align: left;
+}
+.auditDay small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.auditDay:hover {
+  background: var(--soft);
+}
+@media (max-width: 355px) {
+  .auditGrid {
+    font-size: 13px;
+  }
+}
+
+.auditLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.auditLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.auditLegend span::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9786ed;
+}
+.auditLegend .auditKey1::before {
+  background: #35bb8c;
+}
+.auditLegend .auditKey2::before {
+  background: #4d9bf6;
+}
+.auditStamp .queryPartial {
+  background: repeating-linear-gradient(-45deg, #83b9ff 0, #83b9ff 3px, transparent 3px, transparent 5px);
+}

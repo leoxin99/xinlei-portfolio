@@ -1,6 +1,6 @@
 // Cache a closed list of public assets only. Opened files and external requests never enter Cache Storage.
 const namespace = 'wrist-static-',
-  version = namespace + '20261217.1'
+  version = namespace + '20261217.2'
 const assets = [
   './',
   './index.html',

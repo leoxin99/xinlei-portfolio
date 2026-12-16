@@ -284,8 +284,7 @@
     ]
     const sessions = all.filter(
       (a) =>
-        filter === 'all' ||
-        (filter === 'other' ? !['strength', 'run'].includes(a.kind) : a.kind === filter),
+        filter === 'all' || (filter === 'other' ? !['strength', 'run'].includes(a.kind) : a.kind === filter),
     )
     const rows = sessions.slice(0, count)
     return `<div class="trainingLayout"><section class="card pad muscle">
@@ -406,6 +405,27 @@
     ${barChart(t)}
     ${info('前 ' + span + ' 天均值　' + t.previousN + ' 个有效日', t.previous)}
     ${t.dayScope ? hint(t.dayScope) : ''}
+    <div class="auditCard">
+      <div class="row"><strong>近 7 日记录核对</strong>${footer('按日查看', 'audit')}</div>
+      <div class="auditLegend">${t.audit.summary
+        .split(' · ')
+        .map((label, i) => `<span class="auditKey${i}">${esc(label)}</span>`)
+        .join('')}</div>
+      <div class="weekCheck" aria-label="最近七个完整日">${t.audit.rows
+        .slice()
+        .reverse()
+        .map((r) =>
+          button(
+            'day',
+            `<span>${esc(r.short.slice(-2))}</span><i class="${r.hasSleep ? 'nightOk' : ''}"></i><i class="${r.hasSteps ? 'walkOk' : ''}"></i><i class="${r.checked ? 'queryOk' : t.partial ? 'queryPartial' : ''}"></i>`,
+            'auditStamp',
+            r.date,
+            r.label + ' ' + (r.flags || (t.partial ? '活动仅限可见' : '记录已核对')),
+          ),
+        )
+        .join('')}</div>
+      ${t.audit.flagged ? hint(t.audit.flagged + ' 天有缺项或修正，点「按日查看」核对。') : ''}
+    </div>
     </section>
     <div class="stack">${insight(t, true)}
     <section class="card pad allDays">
@@ -452,6 +472,7 @@
       source: sourceSheet,
       activity: activitySheet,
       history: historySheet,
+      audit: auditSheet,
       lift: liftSheet,
       food: mealSheet,
       meals: mealList,
@@ -507,6 +528,31 @@
     ${hint('这些记录只能提示关联。睡眠还可能随休息日、训练量、压力和咖啡摄入一起变化。')}
     <h3>可核对的夜晚 · ${t.paired.length}</h3>
     ${t.paired.map((r) => historyButton({ ...r, day: r.label })).join('') || hint('暂时没有时间顺序明确的配对。')}`,
+    )
+  }
+  function auditSheet() {
+    const audit = v.trend.audit
+    const rows = audit.rows
+      .map((r) =>
+        button(
+          'day',
+          `<span class="auditGrid"><b>${esc(r.short)}</b><span>${esc(r.sleep)}</span><span>${esc(r.steps)}</span><span>${esc(r.activity)}</span></span>
+      ${r.flags ? '<small>' + esc(r.flags) + '</small>' : ''}`,
+          'auditDay',
+          r.date,
+          [r.label, '睡眠 ' + r.sleep, '步数 ' + r.steps, '活动 ' + r.activity, r.flags].join(' '),
+        ),
+      )
+      .join('')
+    panel(
+      '近 7 日记录核对',
+      `
+      <h3>${esc(audit.rows[6].short)} 至 ${esc(audit.rows[0].short)}</h3>
+      <p>${esc(audit.summary)}</p>
+      ${hint('只核对所选日期之前的完整日。睡眠按起床日，活动按开始日。点日期可查看明细。')}
+      <div class="auditGrid auditHead"><span>日期</span><span>睡眠</span><span>步数</span><span>活动</span></div>
+      ${rows}
+      ${hint('「—」表示当项缺测。' + audit.description)}`,
     )
   }
   function historySheet() {
@@ -1021,8 +1067,7 @@
   modal.addEventListener('click', (e) => {
     if (e.target !== modal) return
     const r = modal.getBoundingClientRect()
-    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right)
-      modal.close()
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) modal.close()
   })
   window.addEventListener('hashchange', route)
   window.addEventListener('pagehide', () => {
